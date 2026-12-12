@@ -3,7 +3,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../',import.meta.url));
-const text = name=>readFile(resolve(root,name),'utf8');
+// A versão na URL evita combinar um HTML novo com os arquivos antigos do navegador.
+const text = name=>readFile(resolve(root,name.split('?')[0]),'utf8');
 const mime = {'.ttf':'font/ttf','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 async function inline(file){
   return 'data:'+mime[extname(file)]+';base64,'+(await readFile(resolve(root,file))).toString('base64');
