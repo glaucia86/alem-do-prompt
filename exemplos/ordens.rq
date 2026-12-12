@@ -1,0 +1,6 @@
+PREFIX : <urn:fabrica:>
+SELECT DISTINCT ?ordem WHERE {
+  :P418 :fornece ?item .
+  ?ordem :requer ?item .
+  ?ordem :naLinha :L2 .
+}

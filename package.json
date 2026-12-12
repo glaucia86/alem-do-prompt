@@ -1,0 +1,14 @@
+{
+  "name": "alem-do-prompt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Palestra do Tech Leads Club em Reveal.js",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "build:palco": "node scripts/palco.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

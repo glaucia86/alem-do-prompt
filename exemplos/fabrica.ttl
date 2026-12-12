@@ -1,0 +1,18 @@
+@prefix : <urn:fabrica:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:fornece rdfs:domain :Pedido ; rdfs:range :Item .
+:requer rdfs:domain :Ordem ; rdfs:range :Item .
+:paraOrdem rdfs:domain :Reserva ; rdfs:range :Ordem .
+:naLinha rdfs:domain :Ordem ; rdfs:range :Linha .
+
+:P418 a :Pedido ; rdfs:label "P-418" ; :fornece :R7 ; :entrega "2026-12-19"^^xsd:date .
+:R7 a :Item ; rdfs:label "Rolamento R7" .
+:OF52 a :Ordem ; rdfs:label "OF-52" ; :naLinha :L2 ; :requer :R7 ; :demanda :Consumo52 .
+:Consumo52 a :Demanda ; :item :R7 ; :quantidade 80 ;
+    :ate "2026-12-18T08:00:00-03:00"^^xsd:dateTime .
+:OF81 a :Ordem ; rdfs:label "OF-81" ; :naLinha :L3 ; :requer :R7 .
+:RES9 a :Reserva ; rdfs:label "RES-9" ; :paraOrdem :OF81 ; :item :R7 ; :deposito :D1 ; :quantidade 40 .
+:Saldo17 a :Saldo ; :item :R7 ; :deposito :D1 ; :fisico 100 ; :reservado 40 ;
+    :versao 17 ; :lidoEm "2026-12-17T08:39:00-03:00"^^xsd:dateTime .
