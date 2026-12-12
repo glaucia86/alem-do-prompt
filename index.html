@@ -7,12 +7,12 @@
 <title>Além do Prompt, Tech Leads Club</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" media="screen" href="vendor/reveal/reveal.css">
-<link rel="stylesheet" href="styles/keynote.css?v=d1788d82dd">
+<link rel="stylesheet" href="styles/keynote.css?v=637a7f907d">
 </head>
 <body>
 <main class="reveal" aria-label="Além do Prompt">
 <div class="slides">
-<section id="inicio" class="cover" data-title="Além do Prompt">
+<section id="inicio" data-seconds="75" class="cover" data-title="Além do Prompt">
   <div class="face">
     <div class="marquee"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span>Tech Leads Club</span><time datetime="2026-12-17">17 de dezembro de 2026</time></div>
     <h1>Além do<br><em>Prompt</em><span class="cursor" aria-hidden="true">_</span></h1>
@@ -21,7 +21,7 @@
   </div>
 </section>
 
-<section id="caso" class="case" data-title="Quem recebe o reembolso?">
+<section id="caso" data-seconds="80" class="case" data-title="Quem recebe o reembolso?">
   <img class="phones" src="assets/images/fone.webp" alt="Fone de ouvido azul que Ana devolveu à loja">
   <div class="face">
     <div class="label">Loja fictícia &nbsp; / &nbsp; Pedido 42</div>
@@ -31,7 +31,7 @@
   </div>
 </section>
 
-<section id="chamada" class="paper" data-title="O contrato da ferramenta">
+<section id="chamada" data-seconds="110" class="paper" data-title="O contrato da ferramenta">
   <div class="face">
     <h2>Você executaria esta chamada?</h2>
     <p class="lede">O agente propõe um reembolso de R$ 100 para Bruno.</p>
@@ -50,10 +50,10 @@
   </div>
 </section>
 
-<section id="busca" data-title="O que o RAG recuperou">
+<section id="busca" data-seconds="125" data-title="O que o RAG recuperou">
   <div class="face">
     <h2>O que falta na busca?</h2>
-    <p class="lede">Na primeira tentativa, o RAG traz dois trechos para a LLM.</p>
+    <p class="lede">O RAG combina busca e geração. Nesta tentativa, a LLM recebe dois trechos.</p>
     <div class="records">
       <div><span>Política da loja</span><p>O crédito vai para <b>quem fez a compra</b>.</p></div>
       <div><span>Chamado de suporte</span><p><b>Bruno</b> abriu o chamado do pedido 42.</p></div>
@@ -63,7 +63,7 @@
   </div>
 </section>
 
-<section id="cliente" class="cobalt" data-title="Cliente de qual pedido?">
+<section id="cliente" data-seconds="90" class="cobalt" data-title="Cliente de qual pedido?">
   <div class="face">
     <h2>Bruno também é cliente da loja</h2>
     <div class="orders">
@@ -74,7 +74,7 @@
   </div>
 </section>
 
-<section id="ontologia" data-title="O que a ontologia define">
+<section id="ontologia" data-seconds="145" data-title="O que a ontologia define">
   <div class="face">
     <h2>O que é uma ontologia?</h2>
     <p class="lede">Um modelo formal dos conceitos do domínio, das relações e do que elas implicam.</p>
@@ -90,7 +90,7 @@
   </div>
 </section>
 
-<section id="grafo" data-title="O que o grafo de conhecimento registra">
+<section id="grafo" data-seconds="105" data-title="O que o grafo de conhecimento registra">
   <div class="face">
     <h2>O que é um grafo de conhecimento?</h2>
     <p class="lede">Um <i>knowledge graph</i> conecta entidades por relações que expressam fatos do domínio.</p>
@@ -106,7 +106,7 @@
   </div>
 </section>
 
-<section id="comparacao" class="paper" data-title="Ontologia e knowledge graph, lado a lado">
+<section id="comparacao" data-seconds="125" class="paper" data-title="Ontologia e knowledge graph, lado a lado">
   <div class="face">
     <h2>Onde está a diferença?</h2>
     <div class="split compare">
@@ -123,7 +123,23 @@
   </div>
 </section>
 
-<section id="inferencia" data-title="O que o RDFS permite inferir">
+<section id="tripla" data-seconds="95" data-title="Como ler uma tripla RDF">
+  <div class="face">
+    <h2>Como se lê uma tripla RDF?</h2>
+    <p class="lede">Em RDF, uma tripla expressa uma afirmação sobre um recurso.</p>
+    <div class="sentence">
+      <span>Sujeito</span><span>Predicado</span><span>Objeto</span>
+      <code>:ana</code><code><em>:fezPedido</em></code><code>:pedido42 .</code>
+      <p>De quem falamos?</p><p>Qual é a relação?</p><p>Com qual pedido?</p>
+    </div>
+    <div class="sentence second fragment" data-fragment-index="0">
+      <code>:bruno</code><code><em>:atendeuPedido</em></code><code>:pedido42 .</code>
+    </div>
+    <p class="bottom">O pedido é o mesmo. A relação distingue quem comprou de quem atendeu.</p>
+  </div>
+</section>
+
+<section id="inferencia" data-seconds="160" data-title="O que o RDFS permite inferir">
   <div class="face">
     <h2>O que podemos inferir?</h2>
     <p class="lede">Em RDF Schema (RDFS), o domínio de uma propriedade permite inferir o tipo do sujeito.</p>
@@ -136,7 +152,22 @@
   </div>
 </section>
 
-<section id="contexto" class="paper" data-title="O contexto da decisão">
+<section id="escopo" data-seconds="150" class="cobalt" data-title="Uma ontologia de contexto">
+  <div class="face">
+    <h2>Como modelar o contexto?</h2>
+    <p class="lede">Uma ontologia de contexto descreve os papéis e as circunstâncias de uma ação.</p>
+    <table><thead><tr><th>Relação no modelo</th><th>Fato neste atendimento</th></tr></thead>
+      <tbody>
+        <tr><td>O chamado se refere a um pedido.</td><td>O chamado atual trata do pedido 42.</td></tr>
+        <tr><td>Uma pessoa atende esse pedido.</td><td>Bruno atende o pedido 42.</td></tr>
+        <tr><td>O estado do pedido pode mudar.</td><td>O pedido 42 está elegível para crédito agora.</td></tr>
+      </tbody>
+    </table>
+    <p class="bottom">A aplicação confirma o acesso e consulta o estado da venda no momento da decisão.</p>
+  </div>
+</section>
+
+<section id="contexto" data-seconds="155" class="paper" data-title="O contexto da decisão">
   <div class="face">
     <h2>Como o contexto muda a consulta?</h2>
     <p class="lede">O contexto delimita os fatos que importam. Este chamado trata do pedido 42.</p>
@@ -156,7 +187,7 @@
   </div>
 </section>
 
-<section id="validacao" data-title="Como validar os dados com SHACL">
+<section id="validacao" data-seconds="185" data-title="Como validar os dados com SHACL">
   <div class="face">
     <h2>E se faltar o comprador?</h2>
     <p class="lede">Esta loja só processa o crédito quando identifica exatamente um comprador.</p>
@@ -181,7 +212,21 @@ sh:property [
   </div>
 </section>
 
-<section id="processo" class="paper" data-title="Onde validar a proposta do agente">
+<section id="camadas" data-seconds="140" class="paper" data-title="Por que três checagens passam">
+  <div class="face">
+    <h2>Por que Bruno passou até aqui?</h2>
+    <p class="lede">A LLM propôs Bruno. A venda identifica Ana como a única compradora do pedido 42.</p>
+    <div class="checks">
+      <div><span>Formato</span><p>O identificador de Bruno é válido?</p><b>Sim</b></div>
+      <div><span>Inferência RDFS</span><p>Bruno pertence à classe Comprador?</p><b>Sim, pelo pedido 43</b></div>
+      <div><span>Validação SHACL</span><p>O pedido 42 tem um único comprador?</p><b>Sim, Ana</b></div>
+      <div class="fragment" data-fragment-index="0"><span>Regra da loja</span><p>O destinatário coincide com quem fez o pedido 42?</p><b>Não</b></div>
+    </div>
+    <p class="bottom">A verificação decisiva compara o destinatário da proposta com o comprador da venda.</p>
+  </div>
+</section>
+
+<section id="processo" data-seconds="115" class="paper" data-title="Onde validar a proposta do agente">
   <div class="face">
     <h2>Onde o agente deve parar?</h2>
     <p class="lede">O serviço de reembolso controla a gravação na carteira da loja.</p>
@@ -195,7 +240,7 @@ sh:property [
   </div>
 </section>
 
-<section id="simulacao" data-title="Simulação do reembolso" data-transition="fade">
+<section id="simulacao" data-seconds="195" data-title="Simulação do reembolso" data-transition="fade">
   <div class="face">
     <h2>O serviço aceita a proposta?</h2>
     <p class="lede">Pedido 42, crédito integral de R$ 100. Todas as propostas passam na validação de tipos.</p>
@@ -216,7 +261,7 @@ sh:property [
   </div>
 </section>
 
-<section id="api" class="cobalt" data-title="O contrato da ferramenta em produção">
+<section id="api" data-seconds="115" class="cobalt" data-title="O contrato da ferramenta em produção">
   <div class="face">
     <h2>Por que a LLM escolhe quem recebe?</h2>
     <div class="apirow"><span>Proposta inicial</span><code>reembolsar({ pedido: 42, destinatario: "bruno", centavos: 10000 })</code></div>
@@ -225,7 +270,7 @@ sh:property [
   </div>
 </section>
 
-<section id="repeticao" data-title="Um único crédito por pedido">
+<section id="repeticao" data-seconds="135" data-title="Um único crédito por pedido">
   <div class="face">
     <h2>E se a resposta se perder?</h2>
     <p class="lede">A carteira desta loja registra um único crédito integral por pedido.</p>
@@ -237,7 +282,7 @@ sh:property [
   </div>
 </section>
 
-<section id="testes" class="paper" data-title="Testes que isolam a causa do erro">
+<section id="testes" data-seconds="130" class="paper" data-title="Testes que isolam a causa do erro">
   <div class="face">
     <h2>O que deve mudar a decisão?</h2>
     <p class="lede">No cenário inicial, Ana comprou o fone e o serviço preparou R$ 100 para ela.</p>
@@ -253,7 +298,7 @@ sh:property [
   </div>
 </section>
 
-<section id="escolha" data-title="Quando explicitar uma ontologia">
+<section id="escolha" data-seconds="120" data-title="Quando explicitar uma ontologia">
   <div class="face">
     <h2>Quando vale formalizar a ontologia?</h2>
     <div class="split trade">
@@ -266,7 +311,7 @@ sh:property [
   </div>
 </section>
 
-<section id="qwantyco" class="cobalt" data-title="Como escolher a primeira relação">
+<section id="qwantyco" data-seconds="95" class="cobalt" data-title="Como escolher a primeira relação">
   <div class="face">
     <img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco">
     <p class="intro">Uma pergunta para projetos de IA corporativa como a Olív-IA</p>
@@ -275,7 +320,7 @@ sh:property [
   </div>
 </section>
 
-<section id="referencias" class="paper" data-title="As duas palestras de Frank Coyle">
+<section id="referencias" data-seconds="55" class="paper" data-title="As duas palestras de Frank Coyle">
   <div class="face">
     <h2>Frank Coyle, UC Berkeley</h2>
     <p class="lede">Duas palestras do AI Engineer que orientaram o exemplo do reembolso.</p>
@@ -289,9 +334,9 @@ sh:property [
   </div>
 </section>
 
-<section id="perguntas" class="finish" data-title="Perguntas">
+<section id="perguntas" data-seconds="900" class="finish" data-title="Perguntas">
   <div class="face">
-    <div class="label">Perguntas</div>
+    <div class="label">Perguntas &nbsp; / &nbsp; 15 minutos</div>
     <h2>No sistema de vocês,<br>qual ação passaria<br>nos <em>testes de tipo</em><br>e daria errado?</h2>
     <div class="finishlink"><a href="https://github.com/glaucia86/alem-do-prompt" target="_blank" rel="noopener">github.com/glaucia86/alem-do-prompt</a></div>
   </div>
@@ -305,7 +350,7 @@ sh:property [
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/notes.js"></script>
 <script src="js/decisao.js?v=e50bd8843a"></script>
-<script src="js/palco.js?v=9035531f6e"></script>
+<script src="js/palco.js?v=9648d0c808"></script>
 </body>
 </html>
 

@@ -75,6 +75,22 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .factset{margin-top:56px}
 .factset>div{padding:22px 0;grid-template-columns:360px 1fr}
 .factset code{font-size:37px}
+.sentence{display:grid;grid-template-columns:26% 43% 31%;margin-top:78px;align-items:baseline}
+.sentence span{font:28px DM;color:var(--dim);border-bottom:2px solid var(--line);padding:0 0 22px}
+.sentence code{font-size:62px;padding:20px 0 17px}
+.sentence p{color:var(--dim);font-size:35px}
+.sentence.second{margin-top:52px;border-top:2px solid var(--line)}
+#escopo table{font-size:36px;margin-top:99px}
+#escopo th{font:29px DM;text-transform:none;letter-spacing:-.024em;padding-bottom:26px}
+#escopo td{padding:31px 12px 31px 0;letter-spacing:-.036em}
+#escopo td:first-child{width:46%;color:#e3edff}
+#escopo td:last-child{font-weight:700}
+.checks{margin-top:65px}
+.checks>div{display:grid;grid-template-columns:285px 1fr 291px;align-items:center;gap:20px;min-height:98px;border-top:2px solid var(--line)}
+.checks span{font:28px DM;color:var(--dim)}
+.checks b{font-size:33px;text-align:right;letter-spacing:-.036em}
+.checks p{font-size:34px;letter-spacing:-.031em}
+.checks>div:last-child,.checks>div:last-child span{color:var(--hi)}
 .queries{margin-top:70px}
 .queries pre{font-size:32px;margin-top:50px}
 .queries h3{font-size:64px;margin:36px 0 17px}

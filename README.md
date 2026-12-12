@@ -2,7 +2,7 @@
 
 **Como Ontologias, Contexto e Processos Transformam LLMs em IA Corporativa**
 
-Tech Leads Club, 17 de dezembro de 2026. Com Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco.
+Tech Leads Club, 17 de dezembro de 2026. Sessão de 60 minutos, com 45 minutos de palestra e 15 para perguntas. Com Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco.
 
 **[Abrir a palestra no GitHub Pages](https://glaucia86.github.io/alem-do-prompt/)** · [Ontologia e grafo lado a lado](https://glaucia86.github.io/alem-do-prompt/#/comparacao) · [Testar o reembolso](https://glaucia86.github.io/alem-do-prompt/#/simulacao)
 
@@ -31,9 +31,20 @@ npm start
 
 Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avançar ou voltar, **F** para tela cheia e **Esc** para ver o conjunto de slides. Também é possível imprimir o conjunto pelo navegador em formato paisagem, com margens zero e gráficos de fundo.
 
+### Duração e capítulos
+
+| Minuto | Slides | Conteúdo |
+| --- | --- | --- |
+| [00:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1–5 | Uma chamada válida para a pessoa errada e os limites da busca |
+| [08:00](https://glaucia86.github.io/alem-do-prompt/#/ontologia) | 6–10 | Ontologia, grafo de conhecimento, RDF e inferência RDFS |
+| [18:30](https://glaucia86.github.io/alem-do-prompt/#/escopo) | 11–14 | Contexto, SPARQL, SHACL e a regra que detecta o erro |
+| [29:00](https://glaucia86.github.io/alem-do-prompt/#/processo) | 15–19 | Processo, simulação, API, idempotência e testes |
+| [40:30](https://glaucia86.github.io/alem-do-prompt/#/escolha) | 20–22 | Decisões de arquitetura e referências de Frank Coyle |
+| [45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 23 | Perguntas até 60:00 |
+
 ## Reproduzir a decisão
 
-No [slide 13](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
+No [slide 16](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
 
 | Cenário | Decisão | Motivo |
 | --- | --- | --- |
@@ -73,7 +84,7 @@ O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPAR
 | 2 | Vinheta de Pedro Mello |
 | 3 | Vinheta de Alexandre Nascimento |
 | 0 | Ocultar a vinheta |
-| D | Alternar cenários no slide 13 |
+| D | Alternar cenários no slide 16 |
 | Shift + S | Abrir a janela nativa do Reveal.js quando servido por HTTP |
 
 Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. Não há uma divisão fixa entre apresentadores. A imagem circular mostra as iniciais quando não há retrato.

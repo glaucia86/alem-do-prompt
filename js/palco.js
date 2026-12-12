@@ -70,10 +70,23 @@
     void box.offsetWidth;box.hidden=false;
     banner=setTimeout(()=>box.hidden=true,4400);
   }
+  const asClock = seconds => pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+  const plan = slides.map((slide,i) => {
+    const start = slides.slice(0,i).reduce((t,el)=>t+Number(el.dataset.seconds),0);
+    return {start, end:start+Number(slide.dataset.seconds)};
+  });
+  const formatParagraph = text => {
+    const m = /^\[([^\]]+)\]\s*(.*)$/.exec(String(text));
+    return m ? '<p><strong class="beat">'+esc(m[1])+'</strong>'+esc(m[2])+'</p>' : '<p>'+esc(text)+'</p>';
+  };
   function clock(){
     const ms=elapsed+(started?(Date.now()-started):0);
     if(!panel||panel.closed)return;
-    const n=$('#chrono',panel.document);if(n)n.textContent=pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60);
+    const n=$('#chrono',panel.document);
+    if(n){
+      n.textContent=asClock(Math.floor(ms/1000));
+      n.classList.toggle('overtime',ms>=plan[Reveal.getIndices().h].end*1000);
+    }
   }
   function updateTimer(op){
     if(op==='reset'){elapsed=0;started=0}
@@ -90,7 +103,9 @@
     d('#position').textContent=pad(i+1)+' / '+slides.length+(s.querySelector('.fragment')?'    •    '+shown+'/'+new Set($$('.fragment',s).map(el=>el.dataset.fragmentIndex)).size+' destaques':'');
     d('#mode').textContent=n?'Roteiro de palco':'Leitura livre';
     d('#title').textContent=s.dataset.title;
-    d('#duration').textContent=n?n.time:'';
+    const slot=plan[i];
+    d('#duration').textContent=asClock(slot.start)+'–'+asClock(slot.end);
+    clock();
     d('#next').textContent=slides[i+1]?.dataset.title||'Fim da apresentação';
     d('#demo').hidden=s.id!=='simulacao';
     d('#demo').textContent='D  '+Caso.cenarios[preset].nome+'  /  '+$('#route').textContent;
@@ -98,7 +113,7 @@
     d('#jump').value=String(i);
     if(force||noteKey!==s.id){
       noteKey=s.id;
-      d('#body').innerHTML=n?'<div class="cue">'+esc(n.cue)+'</div>'+n.body.map(t=>'<p>'+esc(t)+'</p>').join('')+'<div class="pass">'+esc(n.next)+'</div>':'<p>'+esc(s.dataset.title)+'</p><p>Abra o arquivo de palco que contém o roteiro ou carregue as notas locais em JSON.</p>';
+      d('#body').innerHTML=n?'<div class="cue">'+esc(n.cue)+'</div>'+n.body.map(formatParagraph).join('')+'<div class="pass">'+esc(n.next)+'</div>':'<p>'+esc(s.dataset.title)+'</p><p>Abra o arquivo de palco que contém o roteiro ou carregue as notas locais em JSON.</p>';
       d('#body').scrollTop=0;
     }
   }
@@ -143,6 +158,7 @@
     button:hover,summary:hover,.upload:hover{background:#24375c}button:focus-visible,select:focus-visible{outline:2px solid #9fbfff}
     .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar+.bar{margin-top:9px}
     .spacer{flex:1}#position,#duration,#chrono{font:18px monospace;color:#aad0ff}#chrono{color:white;font-size:25px}
+    #chrono.overtime{color:#ffbe69}.beat{display:block;margin:1.25em 0 .28em;color:#a6c8ff;font-size:.82em;font-weight:600;letter-spacing:.005em}
     #title{margin:10px 0 0;font-size:clamp(22px,3.45vw,38px);letter-spacing:-.035em;line-height:1.12}
     main{overflow-y:auto;min-height:0;padding:23px clamp(18px,4vw,54px) 42px;font-size:25px;line-height:1.43;scrollbar-color:#516599 #0e1325}
     p{margin:0 0 .9em}.cue{font-size:.85em;font-weight:bold;color:#a2c6ff;margin:0 0 .85em}.pass{color:#c1d7ff;border-left:3px solid #679fff;padding-left:16px}
@@ -165,7 +181,7 @@
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
     <h3>Roteiro</h3><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
-    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. D alterna o cenário do reembolso. Compartilhe somente a janela dos slides.</p>
+    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. D alterna o cenário do reembolso. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
     const d=q=>$(q,doc), bind=(q,fn)=>d(q).onclick=()=>{fn();d(q).blur()};
