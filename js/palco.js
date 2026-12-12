@@ -19,11 +19,30 @@
   let scale=25, noteKey='', scheduled={};
   slides.forEach((s,i)=>{
     if(i>0){
-      const tag=document.createElement('div'); tag.className='tag';
+      const tag=document.createElement('button'); tag.className='tag';
+      tag.type='button';
+      tag.title='M · Índice de capítulos';
+      tag.tabIndex=-1;
+      tag.setAttribute('aria-label','Slide '+(i+1)+' de '+slides.length+'. Abrir capítulos');
+      tag.onclick=toggleIndex;
       tag.innerHTML='<b>'+pad(i+1)+'</b> / '+slides.length;s.append(tag);
     }
     $$('.records,.edge,.orders,.procedure,.factset',s).forEach(g=>Array.from(g.children).forEach((child,j)=>child.style.setProperty('--i',j)));
   });
+  // O diagrama troca somente as instâncias, conservando o trajeto das relações.
+  const graph=$('#grafo .network');
+  const previous=$('#ontologia .object').cloneNode(true);
+  previous.classList.add('from-types');
+  previous.setAttribute('aria-hidden','true');
+  graph.append(previous);
+  const motion=$('.edge',graph).cloneNode(true);
+  motion.removeAttribute('marker-end');
+  motion.setAttribute('class','signal');
+  motion.setAttribute('aria-hidden','true');
+  $$('path',motion).forEach(p=>p.setAttribute('pathLength','1'));
+  graph.append(motion);
+  $$('.sentence,.checks,tbody').forEach(group=>Array.from(group.children).forEach((item,j)=>
+    item.style.setProperty('--i',group.matches('.sentence')?j%3:j)));
   function loadNotes() {
     slides.forEach((s,i)=>{
       $('.notes',s)?.remove();
@@ -39,7 +58,22 @@
     const el=$('#notice'); el.textContent=str;el.hidden=false;
     clearTimeout(flash);flash=setTimeout(()=>el.hidden=true,3400);
   }
+  function positionLine(animate=false) {
+    const active=$('#simulacao button[aria-pressed=true]');
+    if(!active||!active.offsetWidth)return;
+    const indicator=$('#simulacao .indicator');
+    const x=active.offsetLeft, w=active.offsetWidth;
+    const oldX=indicator.offsetLeft, oldW=indicator.offsetWidth;
+    indicator.getAnimations().forEach(a=>a.cancel());
+    indicator.style.left=x+'px';indicator.style.width=w+'px';
+    if(!reduced&&animate&&oldW){
+      indicator.animate([{transform:'translateX('+(oldX-x)+'px) scaleX('+(oldW/w)+')'},{transform:'none'}],
+        {duration:340,easing:'cubic-bezier(.2,.8,.16,1)'});
+    }
+  }
   function swap(index,animate=true){
+    const values=$$('.demo dd,.demo .outcome h3,.demo .outcome p');
+    const old=values.map(t=>t.textContent);
     const {pedido,proposta}=Caso.cenarios[index];
     const rota=Caso.decidir(proposta,pedido,Caso.contexto);
     preset=index;
@@ -56,7 +90,14 @@
     $('#anterior').textContent=pedido.creditado?'Sim':'Não';
     $('#route').textContent=textos[rota][0];
     $('#detail').textContent=textos[rota][1];
-    if(animate&&!reduced) $('.outcome').animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
+    $('#route').dataset.state=rota;
+    positionLine(animate);
+    if(animate&&!reduced)values.forEach((t,i)=>{
+      if(old[i]===t.textContent)return;
+      t.getAnimations().forEach(a=>a.cancel());
+      t.animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+        {delay:i<3?0:90,duration:320,fill:'backwards',easing:'cubic-bezier(.2,.84,.24,1)'});
+    });
     refresh();
   }
   $$('[data-preset]').forEach((b,i)=>b.addEventListener('click',()=>{swap(i);b.blur()}));
@@ -75,6 +116,37 @@
     const start = slides.slice(0,i).reduce((t,el)=>t+Number(el.dataset.seconds),0);
     return {start, end:start+Number(slide.dataset.seconds)};
   });
+  const indexPanel=$('#capitulos');
+  const chapters=[
+    ['inicio','O pedido 42 e os limites do RAG'],
+    ['ontologia','Ontologia e grafo de conhecimento'],
+    ['escopo','Contexto, consulta e validação'],
+    ['processo','Da proposta do agente à decisão'],
+    ['simulacao','Demonstração do reembolso'],
+    ['api','Contrato, idempotência e testes'],
+    ['escolha','Escolhas de arquitetura e referências'],
+    ['perguntas','Perguntas da comunidade']
+  ].map(([id,label])=>({i:slides.findIndex(s=>s.id===id),label}));
+  chapters.forEach(({i,label},order)=>{
+    const b=document.createElement('button');
+    b.type='button';b.style.setProperty('--i',order);
+    b.innerHTML='<span>'+asClock(plan[i].start)+'</span>'+esc(label)+'<b>'+pad(i+1)+'</b>';
+    b.onclick=()=>{indexPanel.close();Reveal.slide(i,0,-1)};
+    $('nav',indexPanel).append(b);
+  });
+  function toggleIndex(){
+    if(indexPanel.open){indexPanel.close();return}
+    if(Reveal.isOverview())Reveal.toggleOverview(false);
+    const h=Reveal.getIndices().h;
+    $$('nav>button',indexPanel).forEach((b,i)=>{
+      b.setAttribute('aria-current',String(h>=chapters[i].i&&h<(chapters[i+1]?.i??slides.length)));
+    });
+    indexPanel.showModal();
+    $('[aria-current=true]',indexPanel).focus({preventScroll:true});
+  }
+  $('#close-index').onclick=()=>indexPanel.close();
+  indexPanel.addEventListener('click',ev=>{if(ev.target===indexPanel)indexPanel.close()});
+  indexPanel.addEventListener('close',()=>{if(document.activeElement?.matches('.tag'))document.activeElement.blur()});
   const formatParagraph = text => {
     const m = /^\[([^\]]+)\]\s*(.*)$/.exec(String(text));
     return m ? '<p><strong class="beat">'+esc(m[1])+'</strong>'+esc(m[2])+'</p>' : '<p>'+esc(text)+'</p>';
@@ -126,6 +198,15 @@
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||isReceiver)return;
     const k=event.key.toLowerCase(),e=event.target;
     if(['INPUT','TEXTAREA','SELECT'].includes(e?.tagName))return;
+    if(k==='m'&&!event.shiftKey){
+      event.preventDefault();event.stopImmediatePropagation();
+      if(!event.repeat)toggleIndex();
+      return;
+    }
+    if(indexPanel.open){
+      if(k==='escape'){event.preventDefault();indexPanel.close()}
+      event.stopImmediatePropagation();return;
+    }
     if(e?.tagName==='BUTTON' && [' ','enter'].includes(k))return;
     const inPanel=event.view===panel;
     const s=Reveal.getCurrentSlide();
@@ -181,7 +262,7 @@
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
     <h3>Roteiro</h3><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
-    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. D alterna o cenário do reembolso. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
+    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. D alterna o cenário do reembolso. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
     const d=q=>$(q,doc), bind=(q,fn)=>d(q).onclick=()=>{fn();d(q).blur()};
@@ -241,9 +322,12 @@
       switchVoice(-1);
       const trigger=scheduled[e.currentSlide.id];
       if(trigger!==undefined && trigger!=='')switchVoice(Number(trigger));
-      if(e.currentSlide.id==='simulacao')swap(0,false);
+      if(e.currentSlide.id==='simulacao'){swap(0,false);requestAnimationFrame(()=>positionLine())}
       refresh();
     });
+    if(Reveal.getCurrentSlide().id==='simulacao')positionLine();
+    document.fonts.ready.then(()=>positionLine());
+    Reveal.on('resize',()=>positionLine());
     Reveal.on('fragmentshown',()=>refresh());Reveal.on('fragmenthidden',()=>refresh());
     window.addEventListener('beforeprint',()=>{switchVoice(-1);swap(0,false)});
   });

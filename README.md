@@ -29,7 +29,7 @@ cd alem-do-prompt
 npm start
 ```
 
-Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avançar ou voltar, **F** para tela cheia e **Esc** para ver o conjunto de slides. Também é possível imprimir o conjunto pelo navegador em formato paisagem, com margens zero e gráficos de fundo.
+Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avançar ou voltar, **F** para tela cheia, **M** para escolher um capítulo e **Esc** para ver o conjunto de slides. O número no rodapé também abre o índice. A apresentação acompanha a preferência de movimento reduzido do navegador. Também é possível imprimir o conjunto pelo navegador em formato paisagem, com margens zero e gráficos de fundo.
 
 ### Duração e capítulos
 
@@ -76,7 +76,7 @@ O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPAR
 
 ## Conduzir a apresentação
 
-**S** abre uma janela separada com o tempo, o próximo título, o controle das vinhetas e um leitor de roteiro. Compartilhe somente a janela dos slides. A edição pública não inclui as falas dos apresentadores. Com um roteiro local compatível, abra **Configurar** e carregue o JSON na janela de leitura. Ajuste a fonte com **A−** ou **A+**. Use as setas verticais no leitor para rolar a explicação sem trocar de slide.
+**S** abre uma janela separada com o tempo, o próximo título, o controle das vinhetas e um leitor de roteiro. Compartilhe somente a janela dos slides. A edição pública não inclui as falas dos apresentadores. Com um roteiro local compatível, abra **Configurar** e carregue o JSON na janela de leitura. O intervalo no topo mostra quando aquele slide começa e termina no roteiro de uma hora. Se você ultrapassar o horário previsto, o cronômetro muda de cor. Ajuste a fonte com **A−** ou **A+**. Use as setas verticais no leitor para rolar a explicação sem trocar de slide.
 
 | Tecla | Ação |
 | --- | --- |

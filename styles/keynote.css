@@ -198,3 +198,101 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
   .printdemo{display:block;position:absolute;bottom:49px;width:1260px;font-size:25px;color:var(--dim)}
 }
 @media print{.options{margin:50px 0 57px}.options span{display:none}.options button{color:white}.reveal code,.reveal pre{font-weight:400}}
+
+/* A abertura repete o contorno do Q da marca. O logotipo no topo é o SVG original. */
+.reveal .lettermark{display:block;position:absolute;right:-72px;bottom:-213px;width:668px;height:565px;pointer-events:none;overflow:visible}
+.reveal .finish .lettermark{right:-139px;bottom:-163px;width:675px;height:718px}
+.reveal .cover .face,.reveal .finish .face{pointer-events:none}
+.reveal .face a{pointer-events:auto}
+.reveal .cover h1 em{display:inline-block}
+.reveal .cover .sub>span{display:block;overflow:hidden}
+.reveal .cover .sub i{font-style:normal;display:block}
+.reveal .tag{border:none;background:none;padding:11px 6px;bottom:24px;right:60px;cursor:pointer}
+.reveal .tag:focus-visible{outline:2px solid currentColor}
+.reveal .tag::before{content:"M   Índice";font:18px DM;opacity:0;display:inline-block;margin-right:24px;text-transform:none;color:var(--hi);transition:opacity .2s}
+.reveal .tag:is(:hover,:focus-visible)::before{opacity:1}
+.reveal .tag b{pointer-events:none}
+.reveal .slides .network .from-types,.reveal .slides .network .signal{display:none}
+#chamada pre em:nth-child(2),#contexto .queries pre em,#api code .retained,#api code .omit{position:relative;display:inline-block}
+#chamada pre em:nth-child(2)::after,#contexto pre em::after,#api .omit::after{content:"";position:absolute;bottom:0;left:0;right:0;height:.08em;transform-origin:0 50%;background:currentColor;transform:scaleX(0);transition:transform .45s var(--ease)}
+#chamada:has(.verdict.visible) pre em:nth-child(2)::after,#contexto .queries>div:last-child pre em::after,#api:has(.apirow.visible) .omit::after{transform:scaleX(1)}
+#api .omit::after{bottom:46%;height:3px;background:#ffc993}
+#api .omit{transition:color .45s}
+#api:has(.apirow.visible) .omit{color:#d1defe}
+#api .apirow:first-of-type .retained{font-weight:400}
+#api .apirow.fragment{transition:transform .55s var(--ease) .12s,opacity .36s .12s}
+#api .apirow.fragment:not(.visible){transform:translateY(-24px)}
+#api .bottom.fragment{transition-delay:.24s}
+#api .retained{transition:background-color .35s,color .35s}
+#api:has(.apirow.visible) .apirow:not(.fragment) .retained{color:#fff;background-color:#0f249b}
+#api .apirow.fragment .retained{font-weight:400}
+#api:has(.apirow.visible) .apirow.fragment .retained{background:#f0f6ff;color:#0f34dc;transition-delay:.32s}
+#simulacao .options{margin:57px 0 68px;position:relative;gap:41px;border-bottom:2px solid var(--line)}
+#simulacao .options button{background:transparent;border:0;color:var(--dim);padding:15px 0 20px;min-width:0;text-align:left;position:relative}
+#simulacao .options button[aria-pressed=true]{color:white;text-shadow:.45px 0 currentColor,-.45px 0 currentColor}
+#simulacao .options button:is(:hover,:focus-visible){color:white}
+#simulacao .options .indicator{position:absolute;inset:auto auto -3px 0;height:5px;background:#7db3ff;pointer-events:none;transform-origin:0 0}
+#simulacao .options .indicator:not([style]){display:none}
+#simulacao .demo dd{font-variant-numeric:tabular-nums}
+#simulacao .outcome h3{letter-spacing:-.06em}
+#simulacao .outcome h3[data-state="PROSSEGUIR"]{color:#85d9cd}
+#simulacao .outcome h3[data-state="REVISAR"]{color:#ffd29f}
+#simulacao .outcome h3[data-state="REPETIDO"]{color:#aecbff}
+#simulacao .outcome h3[data-state="DESTINO"]{color:#ffb39a}
+#camadas .checks>div:last-child{font-weight:700}
+.reveal .slides .fragment{transition:opacity .23s ease,transform .43s var(--ease)}
+#capitulos{border:0;color:#edf4ff;background:#080d20;padding:0;margin:auto;max-width:none;max-height:100dvh;width:min(91vw,1020px);font:clamp(17px,2.5vmin,28px) Space}
+#capitulos::backdrop{background:rgba(3,6,20,.86)}
+#capitulos nav{padding:clamp(22px,4vmin,50px)}
+#capitulos header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.3em}
+#capitulos h2{font-size:1.6em;letter-spacing:-.057em;margin:0}
+#capitulos button{color:#c2d5ff;font:inherit;cursor:pointer;background:none;padding:.5em;border:none}
+#capitulos nav>button{display:grid;grid-template-columns:4em 1fr max-content;gap:.5em;align-items:center;width:100%;padding:.77em .3em;text-align:left;color:inherit;letter-spacing:-.022em;border-top:1px solid #455075}
+#capitulos button span{font: .72em DM;color:#aec9ff}
+#capitulos button b{font:400 .67em DM;color:#bec8e0;margin-left:.5em}
+#capitulos nav>button:hover,#capitulos button:focus-visible{background:#163ce0;color:white}
+#capitulos button[aria-current=true] span,#capitulos button[aria-current=true] b{color:white}
+#capitulos button[aria-current=true]{color:#9cc2ff}
+#capitulos button[aria-current=true]:is(:hover,:focus-visible){color:white}
+#capitulos button:focus-visible{outline:2px solid #a4c6ff;outline-offset:-2px}
+@keyframes markTrace{0%{opacity:0;stroke-dashoffset:1}10%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes unfurl{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes offsetIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes eraseType{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-23px)}}
+@keyframes flow{0%{stroke-dashoffset:.11;opacity:0}13%,80%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes underline{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes revealIdentifier{from{opacity:0;transform:translateX(-17px)}to{opacity:1;transform:translateX(0)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .reveal:not(.overview) .present .lettermark path{stroke-dasharray:1;animation:markTrace 1.4s var(--ease) backwards;animation-delay:calc(.05s + .025s * var(--step))}
+  .reveal:not(.overview) .present .lettermark{animation:rise .65s var(--ease) both}
+  .reveal:not(.overview) .present.cover .sub{animation:none}
+  .reveal:not(.overview) .present.cover .sub i{animation:unfurl .69s var(--ease) backwards;animation-delay:calc(.15s + var(--step) * .072s)}
+  .reveal:not(.overview) .present.cover .byline{animation:rise .46s var(--ease) .48s backwards}
+  .reveal:not(.overview) .present.cover h1 em{animation:wipe .68s var(--ease) .05s backwards}
+  .reveal:not(.overview) .present :is(.sentence:not(.second) code,.checks>div:not(.fragment),tbody tr){animation:rise .44s var(--ease) backwards;animation-delay:calc(.07s + .093s * var(--i))}
+  .reveal:not(.overview) .present :is(.sentence:not(.second) code){animation-name:revealIdentifier;animation-duration:.6s}
+  .reveal:not(.overview) #grafo.present .network .edge path{animation:none;stroke-dasharray:none}
+  .reveal:not(.overview) #grafo.present .network .from-types{display:block;animation:eraseType .27s var(--ease) .04s both;fill:#f6f8ff}
+  .reveal:not(.overview) #grafo.present .network .object:not(.from-types){animation:offsetIn .4s var(--ease) .23s both}
+  .reveal:not(.overview) #grafo.present .network .signal{display:block;pointer-events:none}
+  .reveal:not(.overview) #grafo.present .network .signal path{stroke:#f7fbff;stroke-width:7;stroke-dasharray:.11 1.02;animation:flow .98s var(--ease) both;animation-delay:calc(.34s + .2s * var(--i))}
+  .reveal:not(.overview) #comparacao.present .compare>div:last-child{animation:revealIdentifier .42s var(--ease) .22s backwards}
+  .reveal:not(.overview) #contexto.present .queries>div:last-child pre em::after{animation:underline .72s var(--ease) .34s backwards}
+  .reveal:not(.overview) #contexto.present .queries>div:last-child h3{animation:rise .43s var(--ease) .63s backwards;color:var(--hi)}
+  .reveal:not(.overview) #contexto.present .queries>div:last-child p{animation:rise .35s var(--ease) .73s backwards}
+  .reveal:not(.overview) #camadas.present .fragment.visible b{animation:revealIdentifier .48s var(--ease) .09s backwards}
+  .reveal:not(.overview) #processo.present .stop{animation:rise .58s var(--ease) .4s backwards}
+  #speaker:not([hidden]) .portrait{animation:offsetIn .5s var(--ease) .06s backwards}
+  #capitulos[open]{animation:rise .26s var(--ease)}
+  #capitulos nav>button{animation:offsetIn .28s var(--ease) backwards;animation-delay:calc(.028s * var(--i))}
+}
+@media print{
+  #capitulos,.reveal .tag::before{display:none!important}
+  #simulacao .options{margin:31px 0 49px}
+  #simulacao .options .indicator{display:none}
+  #simulacao .options button[aria-pressed=true]{border-bottom:5px solid #80b0ff}
+  #api .omit::after,#chamada pre em:nth-child(2)::after{transform:scaleX(1)}
+  #api .apirow.fragment .retained{background:white;color:#143fe1}
+  .reveal .tag{color:var(--dim)}
+}
+
