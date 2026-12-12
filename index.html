@@ -73,7 +73,7 @@
 <section id="ontologia" data-title="A ontologia do pedido">
   <div class="face">
     <h2>A ontologia do pedido</h2>
-    <p class="lede">A ontologia define tipos e relações. Os registros mostram quais pedidos e ordens usam o R7.</p>
+    <p class="lede">A ontologia define tipos e relações. O grafo liga o R7 aos registros da fábrica.</p>
     <svg class="graph" viewBox="0 0 1432 490" role="img" aria-label="O pedido P-418 fornece R7 e a ordem OF-52 requer R7. A reserva RES-9 separa 40 unidades de R7 para a OF-81.">
       <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80baff"/></marker></defs>
       <g class="edge" stroke="#80baff" stroke-width="3" marker-end="url(#tip)" fill="none">
@@ -234,10 +234,10 @@
     <h2>E se a resposta do ERP se perder?</h2>
     <p class="lede">Outro cenário. O saldo continua na v17 e a aprovação é válida.</p>
     <div class="retry">
-      <div class="left"><div class="label">Chave da intenção de compra</div><strong>REQ-91</strong><p>A mesma chave acompanha cada tentativa de emitir o pedido aprovado.</p></div>
+      <div class="left"><div class="label">Chave da intenção de compra</div><strong>REQ-91</strong><p>A aplicação usa a mesma chave em todas as tentativas.</p></div>
       <div class="events">
-        <p><b>1ª tentativa</b>O ERP grava o pedido PC-77. A aplicação atinge o tempo limite sem receber a resposta.</p>
-        <p><b>Nova tentativa</b>O ERP reconhece REQ-91 e devolve PC-77. A compra continua única.</p>
+        <p><b>1ª tentativa</b>O ERP grava o pedido PC-77. A resposta se perde no caminho.</p>
+        <p><b>Nova tentativa</b>O ERP reconhece REQ-91 e devolve PC-77 sem criar outro pedido.</p>
       </div>
     </div>
     <p class="bottom">Se o ERP não oferecer idempotência, consulte o estado da operação antes de tentar de novo.</p>

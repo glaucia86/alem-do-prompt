@@ -49,7 +49,7 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .domains p{font-size:40px}
 .sumline{display:flex;align-items:center;justify-content:space-between;margin:63px 0 110px;text-align:left}
 .sumline>div{display:flex;flex-direction:column;min-width:300px}
-.sumline strong{font-size:178px;line-height:1.04;letter-spacing:-.09em}
+.sumline strong{font-size:178px;line-height:1.04;letter-spacing:-.046em}
 .sumline span{font-size:31px;letter-spacing:-.025em;margin-top:10px}
 .sumline i{font:77px Space;color:#6e7d9e;position:relative;top:-25px}
 .measure{height:38px;display:flex;position:relative;background:#d3d9ea}
@@ -58,7 +58,7 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .measure span{position:absolute;left:80%;transform:translateX(-50%);white-space:nowrap;top:-55px;font:24px DM}
 .measure span:after{position:absolute;left:50%;content:'';width:3px;height:66px;top:35px;background:var(--ink)}
 .reveal .balance{font-size:42px;font-weight:400;color:var(--ink)}.balance b{color:var(--hi)}
-.graph{display:block;width:100%;height:457px;margin-top:11px;text-anchor:middle}
+.graph{display:block;width:100%;height:457px;margin-top:37px;text-anchor:middle}
 .graph .edge-label{font:28px DM;fill:var(--hi)}.graph .gt{fill:var(--dim)}
 .graph .gv{fill:#f5f8ff;font:bold 57px Space;letter-spacing:-.05em}
 .reveal .duo{display:grid;grid-template-columns:1.32fr 1fr;gap:78px;align-items:start;margin-top:92px}
@@ -87,7 +87,7 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .arch .props{font:28px Space;fill:#394a69;letter-spacing:-.03em}
 .price{margin-top:94px}
 .price div{font-size:42px;letter-spacing:-.035em}
-.price strong{display:block;font-size:205px;letter-spacing:-.095em;line-height:1.1}
+.price strong{display:block;font-size:205px;letter-spacing:-.049em;line-height:1.1}
 .policy{position:absolute;bottom:109px;display:flex;gap:77px;align-items:baseline;padding-top:38px;left:88px;right:88px;border-top:2px solid var(--line)}
 .policy b{font-size:32px;white-space:nowrap}.policy p{font-size:34px;max-width:865px}
 .reply{margin-top:71px;width:1336px}
@@ -110,7 +110,7 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .options button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .options button:hover{border-color:var(--blue)}button:focus-visible{outline:4px solid #76afff;outline-offset:4px}
 .counter{margin-top:45px}
-.counter b{font-size:119px;letter-spacing:-.085em;line-height:1.1;display:block}
+.counter b{font-size:119px;letter-spacing:-.046em;line-height:1.1;display:block}
 #detail{font-size:36px;color:var(--dim);margin-top:16px}
 #route{font-size:42px;font-weight:700;letter-spacing:-.045em;color:var(--hi);margin-top:31px}
 .printdemo{display:none}
@@ -124,8 +124,8 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .precondition{margin-top:58px;display:flex;gap:55px;align-items:center}
 .reveal .precondition code,.precondition b{color:var(--hi);font-size:34px}
 .precondition p{font-size:30px}
-.retry{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:75px;margin-top:89px}
-.retry strong{font-size:137px;letter-spacing:-.088em;display:block;margin:16px 0}
+.retry{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:75px;margin-top:76px}
+.retry strong{font-size:137px;letter-spacing:-.05em;display:block;margin:16px 0}
 .retry p{font-size:34px;color:var(--dim)}
 .retry .left p{max-width:590px}
 .events p{margin-bottom:38px}.events b{color:var(--ink);display:block;margin-bottom:8px}
