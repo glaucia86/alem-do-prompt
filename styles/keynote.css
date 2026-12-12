@@ -296,3 +296,12 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
   .reveal .tag{color:var(--dim)}
 }
 
+/* Complete as bordas da projeção com a cor do slide em telas fora de 16:9. */
+@media screen{
+  body.reveal-viewport{background-color:#050713;transition:background-color .24s ease}
+  body.reveal-viewport:has(.slides>section.cover.present){background-color:#070a15}
+  body.reveal-viewport:has(.slides>section.case.present){background-color:#090b12}
+  body.reveal-viewport:has(.slides>section.paper.present){background-color:#f0f3fa}
+  body.reveal-viewport:has(.slides>section.cobalt.present){background-color:#163af3}
+  body.reveal-viewport:has(.reveal.overview){background-color:#070a15}
+}
