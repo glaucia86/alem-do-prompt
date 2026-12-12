@@ -1,0 +1,5 @@
+@prefix : <urn:loja:> .
+
+:ana :fezPedido :pedido42 .
+:bruno :atendeuPedido :pedido42 .
+:bruno :fezPedido :pedido43 .

@@ -1,0 +1,12 @@
+@prefix : <urn:loja:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# A aplicação selecionou o pedido 42. Até um grafo vazio deve falhar.
+:PedidoShape a sh:NodeShape ;
+  sh:targetNode :pedido42 ;
+  sh:property [
+    sh:path [ sh:inversePath :fezPedido ] ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI
+  ] .

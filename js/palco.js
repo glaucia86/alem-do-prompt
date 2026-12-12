@@ -17,20 +17,12 @@
   const isReceiver = /[?&]receiver/.test(location.search);
   let panel=null, started=0, elapsed=0, ticker, banner, flash, preset=0;
   let scale=25, noteKey='', scheduled={};
-  const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0,minimumFractionDigits:0}).format(n/100);
-  const reserves=[40,30,20,null];
-  const inventory=$('#inventory');
-  for (let i=0;i<100;i++){
-    const unit=document.createElement('i');
-    unit.style.setProperty('--lag', (i%10)*15+'ms');
-    inventory.append(unit);
-  }
   slides.forEach((s,i)=>{
     if(i>0){
       const tag=document.createElement('div'); tag.className='tag';
       tag.innerHTML='<b>'+pad(i+1)+'</b> / '+slides.length;s.append(tag);
     }
-    $$('.domains,.metrics,.records,.edge',s).forEach(g=>Array.from(g.children).forEach((child,j)=>child.style.setProperty('--i',j)));
+    $$('.records,.edge,.orders,.procedure,.factset',s).forEach(g=>Array.from(g.children).forEach((child,j)=>child.style.setProperty('--i',j)));
   });
   function loadNotes() {
     slides.forEach((s,i)=>{
@@ -48,16 +40,23 @@
     clearTimeout(flash);flash=setTimeout(()=>el.hidden=true,3400);
   }
   function swap(index,animate=true){
-    const r=Caso.decidir({reservado:reserves[index]});
+    const {pedido,proposta}=Caso.cenarios[index];
+    const rota=Caso.decidir(proposta,pedido,Caso.contexto);
     preset=index;
-    const ok = r.rota!=='REVALIDAR';
-    [...inventory.children].forEach((spot,i)=>spot.className=ok?(i<r.livre?'':'hold'):'unk');
-    inventory.setAttribute('aria-label',ok?r.livre+' livres, '+reserves[index]+' reservadas.':'Reserva desconhecida.');
+    const nome=id=>id[0].toUpperCase()+id.slice(1);
+    const textos={
+      DESTINO:['Bloquear','Bruno atendeu o chamado. Ana fez a compra.'],
+      PROSSEGUIR:['Prosseguir','A proposta indica Ana, a compradora do pedido 42.'],
+      REVISAR:['Revisar','O registro não identifica quem comprou. Consulte Vendas antes de prosseguir.'],
+      REPETIDO:['Encerrar','A carteira já registrou os R$ 100. O serviço evita um segundo crédito.']
+    };
     $$('[data-preset]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
-    $('#total').textContent=ok?money(r.custo):'Pendente';
-    $('#detail').textContent=!ok?'A reserva não veio na consulta.':r.livre+' livres. '+(r.falta?'Faltam '+r.falta+' peças.':'A demanda está coberta.');
-    $('#route').textContent=({REVALIDAR:'Revalidar o saldo.',COORDENACAO:'Encaminhar à coordenação.',GERENCIA:'Encaminhar à gerência.',SEM_COMPRA:'Dispensar a compra.'})[r.rota];
-    if(animate&&!reduced) $('.counter').animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
+    $('#destino').textContent=nome(proposta.destinatario);
+    $('#comprador').textContent=pedido.compradores.map(nome).join(', ')||'Ausente';
+    $('#anterior').textContent=pedido.creditado?'Sim':'Não';
+    $('#route').textContent=textos[rota][0];
+    $('#detail').textContent=textos[rota][1];
+    if(animate&&!reduced) $('.outcome').animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
     refresh();
   }
   $$('[data-preset]').forEach((b,i)=>b.addEventListener('click',()=>{swap(i);b.blur()}));
@@ -94,7 +93,7 @@
     d('#duration').textContent=n?n.time:'';
     d('#next').textContent=slides[i+1]?.dataset.title||'Fim da apresentação';
     d('#demo').hidden=s.id!=='simulacao';
-    d('#demo').textContent='D  '+(reserves[preset]??'Sem dado')+'  ·  '+$('#route').textContent;
+    d('#demo').textContent='D  '+Caso.cenarios[preset].nome+'  /  '+$('#route').textContent;
     d('#map').value=scheduled[s.id]??'';
     d('#jump').value=String(i);
     if(force||noteKey!==s.id){
@@ -120,13 +119,13 @@
     else if(k==='s'&&event.shiftKey)action=()=>{if(hasHTTP)Reveal.getPlugin('notes')?.open();else openReader()};
     else if(['1','2','3'].includes(k))action=()=>switchVoice(Number(k)-1);
     else if(k==='0')action=()=>switchVoice(-1);
-    else if(k==='d'&&s?.id==='simulacao')action=()=>swap((preset+1)%4);
+    else if(k==='d'&&s?.id==='simulacao')action=()=>swap((preset+1)%Caso.cenarios.length);
     else if(k==='arrowdown'&&inPanel)action=()=>moveNotes(1);
     else if(k==='arrowup'&&inPanel)action=()=>moveNotes(-1);
     else if(k==='arrowright'||k==='pagedown'||k===' ')action=()=>Reveal.next();
     else if(k==='arrowleft'||k==='pageup')action=()=>Reveal.prev();
-    else if(inPanel&&k==='home')action=()=>Reveal.slide(0);
-    else if(inPanel&&k==='end')action=()=>Reveal.slide(slides.length-1);
+    else if(k==='home')action=()=>Reveal.slide(0);
+    else if(k==='end')action=()=>Reveal.slide(slides.length-1);
     if(action){event.preventDefault();event.stopImmediatePropagation();if(!event.repeat||k.startsWith('arrow'))action()}
   }
   function openReader(){
@@ -166,7 +165,7 @@
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
     <h3>Roteiro</h3><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
-    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. D muda a reserva na simulação. Compartilhe somente a janela dos slides.</p>
+    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. D alterna o cenário do reembolso. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
     const d=q=>$(q,doc), bind=(q,fn)=>d(q).onclick=()=>{fn();d(q).blur()};
@@ -175,7 +174,7 @@
     bind('#less',()=>setSize(-2));bind('#more',()=>setSize(2));
     bind('#toggle',()=>updateTimer('switch'));bind('#reset',()=>updateTimer('reset'));
     bind('#back',()=>Reveal.prev());bind('#open',()=>Reveal.next());
-    bind('#demo',()=>swap((preset+1)%4));
+    bind('#demo',()=>swap((preset+1)%Caso.cenarios.length));
     slides.forEach((s,i)=>d('#jump').add(new panel.Option(pad(i+1)+'  '+s.dataset.title,i)));
     d('#jump').onchange=e=>{Reveal.slide(+e.target.value);refresh(true)};
     d('#map').onchange=e=>{scheduled[Reveal.getCurrentSlide().id]=e.target.value};

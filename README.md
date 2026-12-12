@@ -4,11 +4,20 @@
 
 Tech Leads Club, 17 de dezembro de 2026. Com Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco.
 
-![Um contêiner azul suspenso no porto](assets/images/porto.webp)
+**[Abrir a palestra no GitHub Pages](https://glaucia86.github.io/alem-do-prompt/)** · [Ontologia e grafo lado a lado](https://glaucia86.github.io/alem-do-prompt/#/comparacao) · [Testar o reembolso](https://glaucia86.github.io/alem-do-prompt/#/simulacao)
 
-Um fornecedor atrasou a entrega de um rolamento. A linha de produção vai parar? A palestra acompanha essa pergunta desde a busca dos documentos até a aprovação de uma compra. Um único campo, a quantidade reservada para outra ordem, muda a decisão.
+Ana comprou um fone de R$ 100. Bruno abriu o chamado de reembolso. A IA sugere creditar Bruno. O pedido existe, o valor está certo e Bruno também é cliente. **Que teste detecta o erro antes de o dinheiro sair?**
 
-A fábrica, os pedidos, os preços e a política de aprovação são fictícios. A arquitetura é didática. A simulação roda inteiramente no navegador, sem LLM, credenciais ou acesso a um ERP.
+A política desta loja fictícia prevê um único crédito integral na carteira de quem fez o pedido. Os slides acompanham a mesma decisão em quatro níveis.
+
+| Pergunta | Como o exemplo responde |
+| --- | --- |
+| O que significa fazer um pedido? | A [ontologia em RDFS](exemplos/ontologia.ttl) permite inferir que alguém que fez um pedido é comprador. |
+| Que relações o grafo registra? | Nos [fatos em RDF](exemplos/fatos.ttl), Ana fez o pedido 42 e Bruno o atendeu. Ele comprou no pedido 43. |
+| Quem comprou neste caso? | O contexto do chamado autorizado fixa o pedido 42. A [consulta SPARQL](exemplos/comprador.rq) retorna Ana. |
+| Quando o crédito pode seguir? | O [serviço didático](js/decisao.js) verifica acesso, consistência dos dados, elegibilidade, destinatário, valor e crédito anterior. |
+
+O grafo pode reunir os fatos e os próprios axiomas da ontologia. Os arquivos separam essas duas funções para facilitar a leitura. A simulação local não chama uma LLM nem movimenta dinheiro. A arquitetura e os dados foram criados para estudo.
 
 ## Assistir
 
@@ -24,29 +33,35 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 
 ## Reproduzir a decisão
 
-No [slide 13](http://127.0.0.1:4173/#/simulacao), clique nas quantidades ou pressione **D**. Com 100 peças físicas, demanda de 80 e preço unitário de R$ 120, a regra produz os resultados abaixo.
+No [slide 13](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
 
-| Reserva de outra ordem | Livres | Faltam | Compra proposta | Encaminhamento |
-| --- | ---: | ---: | ---: | --- |
-| 40 | 60 | 20 | R$ 2.400 | Gerência |
-| 30 | 70 | 10 | R$ 1.200 | Coordenação |
-| 20 | 80 | 0 | R$ 0 | Dispensar a compra |
-| Ausente | Indeterminado | Indeterminado | Pendente | Consultar o estoque de novo |
+| Cenário | Decisão | Motivo |
+| --- | --- | --- |
+| Bruno | Bloquear | A proposta aponta para o atendente. |
+| Ana | Prosseguir | A pessoa e o valor coincidem com a venda elegível. |
+| Sem comprador | Revisar | Falta a relação necessária para identificar o destino. |
+| Já creditado | Encerrar | A carteira já recebeu o lançamento. |
 
-O serviço de domínio do exemplo verifica acesso, validade do saldo e prazo da oferta. [A função de decisão](js/decisao.js) usa valores monetários em centavos. Os [testes](tests/decisao.test.js) cobrem casos de fronteira e todas as quantidades inteiras de reserva entre zero e cem. A execução no cliente é apenas um recurso didático. Em produção, o servidor precisaria impor as autorizações e revalidar as condições no momento da escrita.
+Em [decisao.js](js/decisao.js), `decidir` verifica a proposta completa. Na segunda interface, `preparar` recebe o ID e usa o registro confiável e o contexto de acesso fornecidos pelo serviço. Em produção, o servidor precisa resolver esses dados, revalidar as condições de escrita e impor unicidade na carteira. O código no navegador serve para explorar a política.
+
+### Executar os testes de domínio
+
+Os [testes em Node.js](tests/decisao.test.js) incluem mudanças isoladas de atendente, comprador, escopo de autorização e estado da venda.
 
 ```sh
 npm test
 ```
 
-A consulta dos slides 7 e 8 está disponível como [SPARQL](exemplos/ordens.rq), com [dados RDF](exemplos/fabrica.ttl) e [restrições SHACL](exemplos/saldo.shacl.ttl). Para reproduzir os dois exemplos, use um ambiente Python virtual com as dependências abaixo. Essa verificação é opcional para quem só quer apresentar os slides.
+### Executar o exemplo semântico
+
+Em um ambiente virtual Python, rode os comandos abaixo. Essa etapa é opcional para assistir à apresentação.
 
 ```sh
-python -m pip install rdflib==7.6.0 pyshacl==0.40.2
+python -m pip install rdflib==7.6.0 pyshacl==0.40.2 owlrl==7.6.2
 python exemplos/verificar.py
 ```
 
-O resultado da consulta deve ser somente `urn:fabrica:OF52`. O teste confirma o tratamento de uma reserva ausente, de zero explícito e de um nó de saldo ausente. A validação isolada da propriedade não verifica a conciliação entre todas as reservas e o total do depósito.
+O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPARQL e verifica a [restrição SHACL](exemplos/pedido.shacl.ttl) com zero, um ou dois compradores. Por fim, tenta o mesmo crédito duas vezes em SQLite e confere que o saldo creditado totaliza 10.000 centavos. A garantia local vale para uma carteira em que o lançamento na tabela é o próprio crédito.
 
 ## Conduzir a apresentação
 
@@ -67,8 +82,12 @@ Para criar uma cópia HTML autônoma a partir do projeto, use `npm run build:pal
 
 ## Leituras e créditos
 
-- [Lewis et al. sobre RAG](https://arxiv.org/abs/2005.11401) e [Martin Fowler sobre contextos delimitados](https://martinfowler.com/bliki/BoundedContext.html).
-- W3C sobre [OWL 2](https://www.w3.org/TR/owl2-primer/), [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/), [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/), [SHACL](https://www.w3.org/TR/shacl/) e [proveniência](https://www.w3.org/TR/prov-dm/).
-- [NIST SP 800-162](https://csrc.nist.gov/pubs/sp/800/162/upd2/final) sobre controle de acesso, [RFC 9110, seção 13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) sobre If-Match e [AWS Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) sobre operações idempotentes.
-- [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/). As imagens do porto e do rolamento são ilustrações geradas para o caso fictício.
+O caso adapta uma discussão de Frank Coyle sobre um agente que confunde o comprador com quem prestou atendimento. Os nomes, os pedidos, a política de carteira e a implementação são específicos desta palestra. Os tempos indicam trechos aproximados.
+
+- Frank Coyle, UC Berkeley, [Why Agentic Systems Need Ontologies](https://ai.engineer/talks/Sir59K8ZDPU-ontologies-for-agentic-systems). [Modelo de domínio, 05:23](https://youtu.be/Sir59K8ZDPU?t=323) e [tipos e restrições, 17:43](https://youtu.be/Sir59K8ZDPU?t=1063).
+- Frank Coyle, UC Berkeley, [Ontologies as Guardrails for Agents](https://ai.engineer/talks/438fSpJ-FjE-ontologies-as-guardrails-agents). [Inferência, 21:06](https://youtu.be/438fSpJ-FjE?t=1266) e [grafo e validação, 24:05](https://youtu.be/438fSpJ-FjE?t=1445).
+- [Hogan et al., Knowledge Graphs](https://kgbook.org/), [Lewis et al. sobre RAG](https://arxiv.org/abs/2005.11401) e [Martin Fowler sobre contextos delimitados](https://martinfowler.com/bliki/BoundedContext.html).
+- W3C sobre [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/), [RDF Schema](https://www.w3.org/TR/rdf-schema/), [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/) e [SHACL](https://www.w3.org/TR/shacl/).
+- [SQLite UPSERT](https://www.sqlite.org/lang_upsert.html) e [AWS Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) sobre operações idempotentes.
+- [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/). A imagem do fone é uma ilustração gerada para o caso fictício.
 - [Reveal.js](https://github.com/hakimel/reveal.js/releases/tag/6.0.2) sob [licença MIT](vendor/reveal/LICENSE). Fontes [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt) e [DM Mono](assets/fonts/DMMono-OFL.txt) sob a SIL Open Font License. As marcas e os retratos pertencem a seus respectivos titulares.

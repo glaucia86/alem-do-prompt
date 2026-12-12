@@ -1,0 +1,9 @@
+@prefix : <urn:loja:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:Comprador rdfs:subClassOf :Pessoa .
+:Atendente rdfs:subClassOf :Pessoa .
+:fezPedido rdfs:domain :Comprador .
+:fezPedido rdfs:range :Pedido .
+:atendeuPedido rdfs:domain :Atendente .
+:atendeuPedido rdfs:range :Pedido .

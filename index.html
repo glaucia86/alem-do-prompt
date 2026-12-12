@@ -13,290 +13,287 @@
 <main class="reveal" aria-label="Além do Prompt">
 <div class="slides">
 <section id="inicio" class="cover" data-title="Além do Prompt">
-  <img class="wide" src="assets/images/porto.webp" alt="Um contêiner azul suspenso sobre o porto à noite">
   <div class="face">
-    <div class="marquee"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span>Tech Leads Club</span></div>
-    <h1>Além do<br><em>Prompt</em></h1>
-    <p class="sub">Como Ontologias, Contexto e Processos<br>Transformam LLMs em IA Corporativa</p>
+    <div class="marquee"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span>Tech Leads Club</span><time datetime="2026-12-17">17 de dezembro de 2026</time></div>
+    <h1>Além do<br><em>Prompt</em><span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="sub">Como Ontologias,<br>Contexto e Processos<br>Transformam LLMs<br>em IA Corporativa</p>
     <div class="byline">Glaucia Lemos, Pedro Mello e Alexandre Nascimento</div>
-    <time datetime="2026-12-17">17 de dezembro de 2026</time>
   </div>
 </section>
 
-<section id="pedido" class="part" data-title="O pedido P-418">
-  <img class="bearing" src="assets/images/rolamento.webp" alt="Rolamento industrial de aço">
+<section id="caso" class="case" data-title="Quem recebe o reembolso?">
+  <img class="phones" src="assets/images/fone.webp" alt="Fone de ouvido azul que Ana devolveu à loja">
   <div class="face">
-    <div class="slug">Caso fictício &nbsp;/&nbsp; 17 dez. &nbsp; 08h40</div>
-    <h2 class="huge">A entrega<br>atrasou.<br><em>A linha vai<br>parar?</em></h2>
-    <p class="caption">O fornecedor adiou a entrega do rolamento R7.<br>A montagem começa amanhã às 8h.</p>
+    <div class="label">Loja fictícia &nbsp; / &nbsp; Pedido 42</div>
+    <h2>Quem recebe<br>os <em>R$ 100?</em></h2>
+    <p>Ana comprou um fone com defeito.<br>Bruno, do suporte, abriu o chamado<br>de reembolso.</p>
+    <p class="policy">A loja devolve o valor em crédito<br>para quem fez a compra.</p>
   </div>
 </section>
 
-<section id="busca" class="paper" data-title="O que o RAG encontrou">
+<section id="chamada" class="paper" data-title="O contrato da ferramenta">
   <div class="face">
-    <h2>O que o RAG encontrou</h2>
-    <div class="lede">A geração aumentada por recuperação (RAG) usa estes dois registros como contexto.</div>
+    <h2>Você executaria esta chamada?</h2>
+    <p class="lede">O agente propõe um reembolso de R$ 100 para Bruno.</p>
+    <div class="split firstcall">
+      <div><div class="label">Proposta da LLM</div>
+        <pre>reembolsar({
+  pedido: <em>42</em>,
+  destinatario: <em>"bruno"</em>,
+  centavos: <em>10000</em>
+})</pre>
+      </div>
+      <div><div class="label">Validação de tipos</div>
+        <h3>Passou</h3><p>O pedido e o valor são inteiros positivos. O destinatário é uma string válida.</p></div>
+    </div>
+    <p class="bottom verdict fragment" data-fragment-index="0"><b>O erro está no papel de Bruno.</b> Ele atendeu o pedido. Ana fez a compra.</p>
+  </div>
+</section>
+
+<section id="busca" data-title="O que o RAG recuperou">
+  <div class="face">
+    <h2>O que falta na busca?</h2>
+    <p class="lede">Na primeira tentativa, o RAG traz dois trechos para a LLM.</p>
     <div class="records">
-      <div><span>Pedido P-418</span><p>O fornecedor prevê a entrega do R7 para <b>19/12</b>.</p></div>
-      <div><span>Ordem OF-52</span><p>A linha L2 precisa de <b>80 unidades</b> do R7 em <b>18/12 às 8h</b>.</p></div>
+      <div><span>Política da loja</span><p>O crédito vai para <b>quem fez a compra</b>.</p></div>
+      <div><span>Chamado de suporte</span><p><b>Bruno</b> abriu o chamado do pedido 42.</p></div>
+      <div class="fragment" data-fragment-index="0"><span>Registro de vendas</span><p><b>Ana</b> fez o pedido 42.</p></div>
     </div>
-    <div class="verdict fragment" data-fragment-index="0"><div class="label">Conclusão precipitada</div><p>“A linha vai parar por um dia.”</p></div>
+    <p class="bottom">Qual fonte identifica a pessoa que comprou o fone?</p>
   </div>
 </section>
 
-<section id="dominios" data-title="O sentido de disponível em cada área">
+<section id="cliente" class="cobalt" data-title="Cliente de qual pedido?">
   <div class="face">
-    <h2>O que significa <em>“disponível”?</em></h2>
-    <div class="domains">
-      <div><b>Compras</b><p>O fornecedor tem o item para expedição?</p></div>
-      <div><b>Estoque</b><p>Quantas peças estão livres no depósito D1?</p></div>
-      <div><b>Produção</b><p>Quantas podem chegar à linha L2 até as 8h?</p></div>
+    <h2>Bruno também é cliente da loja</h2>
+    <div class="orders">
+      <div><span>Pedido 42</span><p>Ana comprou o fone.<br>Bruno atendeu o chamado.</p></div>
+      <div><span>Pedido 43</span><p>Bruno comprou um teclado.</p></div>
     </div>
-    <p class="bottom">No Domain-Driven Design, cada contexto delimitado tem seu modelo. A integração traduz o que cada área quer dizer.</p>
+    <p class="bottom">Para saber quem recebe o crédito, precisamos perguntar quem fez <b>aquele pedido</b>.</p>
   </div>
 </section>
 
-<section id="saldo" class="paper" data-title="O estoque livre da ordem OF-52">
+<section id="ontologia" data-title="O que a ontologia define">
   <div class="face">
-    <h2>O estoque livre da ordem OF-52</h2>
-    <p class="lede">O depósito D1 tem 100 rolamentos R7. Outra ordem já reservou 40.</p>
-    <div class="sumline">
-      <div><strong>100</strong><span>no depósito</span></div><i>−</i>
-      <div><strong>40</strong><span>para outra ordem</span></div><i>=</i>
-      <div class="accent"><strong>60</strong><span>livres para a OF-52</span></div>
-    </div>
-    <div class="measure"><div class="free"></div><div class="reserved"></div><span>Demanda de 80</span></div>
-    <p class="balance">Faltam <b>20 peças</b> para iniciar a montagem.</p>
-  </div>
-</section>
-
-<section id="ontologia" data-title="A ontologia do pedido">
-  <div class="face">
-    <h2>A ontologia do pedido</h2>
-    <p class="lede">A ontologia define tipos e relações. O grafo liga o R7 aos registros da fábrica.</p>
-    <svg class="graph" viewBox="0 0 1432 490" role="img" aria-label="O pedido P-418 fornece R7 e a ordem OF-52 requer R7. A reserva RES-9 separa 40 unidades de R7 para a OF-81.">
-      <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#80baff"/></marker></defs>
-      <g class="edge" stroke="#80baff" stroke-width="3" marker-end="url(#tip)" fill="none">
-        <path d="M236 117 H590"/><path d="M1182 117 H844"/>
-        <path d="M716 327 V206"/><path d="M838 395 H1180"/>
+    <h2>O que é uma ontologia?</h2>
+    <p class="lede">Um modelo formal dos conceitos do domínio, das relações e do que elas implicam.</p>
+    <svg class="network" viewBox="0 0 1424 410" role="img" aria-label="Um comprador faz um pedido. Um atendente presta suporte ao pedido.">
+      <defs><marker id="seta1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="currentColor"/></marker></defs>
+      <g class="edge" marker-end="url(#seta1)" fill="none" stroke="currentColor" stroke-width="4">
+        <path d="M390 89 H943 V177 H1006"/><path d="M390 315 H943 V228 H1006"/>
       </g>
-      <g class="edge-label"><text x="411" y="91">fornece</text><text x="1013" y="91">requer 80</text><text x="846" y="274">reserva 40</text><text x="1007" y="370">para</text></g>
-      <circle cx="716" cy="117" r="88" fill="#234aff"/>
-      <g class="gt"><text x="115" y="78">Pedido</text><text x="716" y="92" fill="white">Item</text><text x="1307" y="78">Ordem</text><text x="716" y="365">Reserva</text><text x="1307" y="365">Ordem</text></g>
-      <g class="gv"><text x="115" y="148">P-418</text><text x="716" y="158">R7</text><text x="1307" y="148">OF-52</text><text x="716" y="435">RES-9</text><text x="1307" y="435">OF-81</text></g>
+      <g class="relation"><text x="655" y="61">fezPedido</text><text x="655" y="285">atendeuPedido</text></g>
+      <g class="object"><text x="0" y="110">Comprador</text><text x="0" y="337">Atendente</text><text x="1050" y="225">Pedido</text></g>
     </svg>
-    <p class="bottom">As duas ordens usam o mesmo item. Só a OF-81 tem direito às 40 peças reservadas.</p>
+    <p class="bottom">Neste modelo, quem faz um pedido é <b>comprador</b>. Todo comprador é uma pessoa.</p>
   </div>
 </section>
 
-<section id="consulta" class="tech" data-title="Consulta das ordens expostas ao atraso">
+<section id="grafo" data-title="O que o grafo de conhecimento registra">
   <div class="face">
-    <h2>Quais ordens podem sofrer atraso?</h2>
-    <div class="duo">
-      <div><div class="label">SPARQL 1.1</div>
-<pre><code><i>PREFIX</i> : &lt;urn:fabrica:&gt;
-<i>SELECT DISTINCT</i> ?ordem <i>WHERE</i> {
-  <b>:P418</b> :fornece ?item .
-  ?ordem :requer ?item .
-  ?ordem :naLinha <b>:L2</b> .
-}</code></pre></div>
-      <div class="explain"><div class="label">Resultado neste recorte</div><strong>OF-52</strong><p>A ordem usa o R7 na linha L2. Ainda precisamos conferir a quantidade livre e o prazo.</p></div>
-    </div>
-    <p class="bottom">A ordem OF-81 fica fora do resultado porque pertence à linha L3.</p>
-  </div>
-</section>
-
-<section id="ausencia" class="paper" data-title="Reserva ausente e reserva igual a zero">
-  <div class="face">
-    <h2>E se o estoque omitir a reserva?</h2>
-    <div class="duo">
-      <div><div class="label">Trecho de validação em SHACL</div>
-<pre><code>:SaldoShape a sh:NodeShape ;
-  sh:targetClass :Saldo ;
-  sh:property [
-    sh:path <b>:reservado</b> ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:datatype xsd:integer ;
-    sh:minInclusive 0
-  ] .</code></pre></div>
-      <div class="twocases">
-        <div><b>Reserva igual a zero</b><p>As 100 peças estão livres. A demanda de 80 está coberta.</p></div>
-        <div><b>Reserva ausente</b><p>O saldo falha na validação. O sistema consulta o estoque novamente antes de recomendar uma compra.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contexto" data-title="Origem e validade dos dados">
-  <div class="face">
-    <h2>Quais dados valem às <em>08h40?</em></h2>
-    <p class="lede">Uma pessoa de Compras consulta a ordem OF-52 no depósito D1.</p>
-    <table class="evidence">
-      <thead><tr><th>Fonte</th><th>Registro</th><th>Valor para a decisão</th><th>Leitura</th></tr></thead>
-      <tbody><tr><td>Produção</td><td>OF-52</td><td>80 peças até 18/12 às 8h</td><td>08h38</td></tr>
-      <tr><td>Estoque</td><td>D1 / R7, versão 17</td><td>100 em estoque, 40 reservadas</td><td>08h39</td></tr>
-      <tr><td>Compras</td><td>P-418</td><td>Entrega prevista para 19/12</td><td>08h40</td></tr></tbody>
-    </table>
-    <p class="bottom">Neste exemplo, a consulta ao saldo vale por cinco minutos. Às 08h45, a aplicação precisa buscar o saldo de novo.</p>
-  </div>
-</section>
-
-<section id="arquitetura" class="paper" data-title="Responsabilidades na aplicação">
-  <div class="face">
-    <h2>Onde a LLM entra no fluxo?</h2>
-    <p class="lede">Arquitetura de referência para o caso fictício</p>
-    <svg class="arch" viewBox="0 0 1424 525" role="img" aria-label="Consulta com controle de acesso, documentos e saldo, cálculo e explicação. O registro da compra segue uma via separada com aprovação e verificação de versão.">
-      <defs><marker id="point" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1944eb"/></marker></defs>
-      <g class="lane"><text x="0" y="38">CONSULTA</text><text x="0" y="358">EXECUÇÃO</text></g>
-      <g class="edge" fill="none" stroke="#1944eb" stroke-width="3" marker-end="url(#point)">
-        <path d="M246 167 H291 V100 H378"/><path d="M291 167 V234 H378"/>
-        <path d="M655 100 H713 V167 H786"/><path d="M655 234 H713 V167" marker-end="none"/>
-        <path d="M1072 167 H1148"/>
-        <path d="M246 440 H378"/><path d="M655 440 H786"/><path d="M1072 440 H1148"/>
+    <h2>O que é um grafo de conhecimento?</h2>
+    <p class="lede">Um <i>knowledge graph</i> conecta entidades por relações que expressam fatos do domínio.</p>
+    <svg class="network" viewBox="0 0 1424 410" role="img" aria-label="Ana fez o pedido 42. Bruno atendeu o pedido 42.">
+      <defs><marker id="seta0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="currentColor"/></marker></defs>
+      <g class="edge" marker-end="url(#seta0)" fill="none" stroke="currentColor" stroke-width="4">
+        <path d="M390 89 H943 V177 H1006"/><path d="M390 315 H943 V228 H1006"/>
       </g>
-      <g class="sys">
-        <text x="0" y="156">Aplicação</text><text x="399" y="89">Documentos</text><text x="399" y="223">Estoque</text>
-        <text x="809" y="156">Domínio</text><text x="1171" y="156" fill="#143fe1">LLM</text>
-        <text x="0" y="429">Proposta</text><text x="399" y="429">Aprovação</text><text x="809" y="429">Compras</text><text x="1171" y="429" fill="#143fe1">ERP</text>
-      </g>
-      <g class="props"><text x="0" y="196">Filtra o acesso</text><text x="399" y="128">Prazo e política</text><text x="399" y="262">Saldo e versão</text>
-        <text x="809" y="196">Calcula a falta</text><text x="1171" y="196">Explica e cita</text>
-        <text x="0" y="468">Valor e versão</text><text x="399" y="468">Pessoa com alçada</text><text x="809" y="468">Revalida os dados</text><text x="1171" y="468">Grava o pedido</text></g>
-      <path d="M0 303H1424" stroke="#acb9d1" stroke-width="2" stroke-dasharray="7 6"/>
+      <g class="relation"><text x="655" y="61">fezPedido</text><text x="655" y="285">atendeuPedido</text></g>
+      <g class="object"><text x="0" y="110">Ana</text><text x="0" y="337">Bruno</text><text x="1050" y="225">Pedido 42</text></g>
     </svg>
+    <p class="bottom">Aqui vemos os fatos do <b>pedido 42</b>. O grafo também liga Bruno ao pedido 43.</p>
   </div>
 </section>
 
-<section id="alcada" class="cobalt" data-title="Valor e alçada da compra">
+<section id="comparacao" class="paper" data-title="Ontologia e knowledge graph, lado a lado">
   <div class="face">
-    <h2>Quem pode aprovar a compra?</h2>
-    <p class="lede">Um segundo fornecedor oferece entrega em D1 até as 7h de 18/12.</p>
-    <div class="price">
-      <div>20 unidades a R$ 120 cada</div>
-      <strong>R$ 2.400</strong>
+    <h2>Onde está a diferença?</h2>
+    <div class="split compare">
+      <div><div class="label">Ontologia</div>
+        <h3>O que significa<br>fazer um pedido?</h3>
+        <p>Quem faz um pedido é comprador.</p>
+        <code>:fezPedido rdfs:domain :Comprador .</code></div>
+      <div><div class="label">Grafo de conhecimento</div>
+        <h3>Quem fez<br>o pedido 42?</h3>
+        <p>Ana fez o pedido 42.</p>
+        <code>:ana :fezPedido :pedido42 .</code></div>
     </div>
-    <div class="policy"><b>Política de compra v3</b><p>A coordenação pode aprovar até R$ 2.000. Acima disso, a gerência decide.</p></div>
+    <p class="bottom">Um mesmo grafo pode reunir a ontologia e os fatos que usam esse vocabulário.</p>
   </div>
 </section>
 
-<section id="resposta" data-title="Uma resposta que Compras pode conferir">
+<section id="inferencia" data-title="O que o RDFS permite inferir">
   <div class="face">
-    <h2>O que Compras precisa saber?</h2>
-    <div class="reply">
-      <p>“A linha L2 corre risco de parar. Temos <em>60 das 80 peças</em> que a ordem exige amanhã às 8h.<sup>1</sup></p>
-      <p>A oferta alternativa cobre as 20 restantes por R$ 2.400, com entrega prevista para as 7h.<sup>2</sup></p>
-      <p>A compra depende da <em>aprovação da gerência</em>.<sup>3</sup> A equipe ainda não emitiu o pedido.”</p>
+    <h2>O que podemos inferir?</h2>
+    <p class="lede">Em RDF Schema (RDFS), o domínio de uma propriedade permite inferir o tipo do sujeito.</p>
+    <div class="factset">
+      <div><span>Definição</span><code>:fezPedido rdfs:domain <em>:Comprador</em> .</code></div>
+      <div><span>Fatos</span><code>:ana   :fezPedido :pedido42 .<br>:bruno :fezPedido :pedido43 .</code></div>
+      <div class="fragment" data-fragment-index="0"><span>Inferência</span><code>:ana   a <em>:Comprador</em> .<br>:bruno a <em>:Comprador</em> .</code></div>
     </div>
-    <dl class="refs"><div><dt>01</dt><dd>OF-52 e saldo D1/R7 v17</dd></div><div><dt>02</dt><dd>Cotação C-9</dd></div><div><dt>03</dt><dd>Política v3</dd></div></dl>
+    <p class="bottom">Os dois são compradores. Qual deles fez o pedido que estamos reembolsando?</p>
   </div>
 </section>
 
-<section id="simulacao" class="paper" data-title="Simulação de reservas" data-transition="fade">
+<section id="contexto" class="paper" data-title="O contexto da decisão">
   <div class="face">
-    <h2>E se a reserva mudar?</h2>
-    <p class="lede">O depósito tem 100 peças. A ordem requer 80. Cada peça extra custa R$ 120.</p>
-    <div class="demo">
-      <div class="units">
-        <div id="inventory" role="img" aria-label="100 peças do estoque"></div>
-        <div class="key"><span>Livres</span><span>Reservadas</span></div>
+    <h2>Como o contexto muda a consulta?</h2>
+    <p class="lede">O contexto delimita os fatos que importam. Este chamado trata do pedido 42.</p>
+    <div class="split queries">
+      <div><div class="label">Quem já comprou na loja?</div>
+        <pre>SELECT ?pessoa WHERE {
+  ?pessoa a <em>:Comprador</em> .
+}</pre><h3>Ana e Bruno</h3><p>Com a inferência RDFS.</p>
       </div>
-      <div class="calc" aria-live="polite">
-        <div class="label">Reserva de outra ordem</div>
-        <div class="options" aria-label="Alterar a quantidade reservada">
-          <button data-preset="0" aria-pressed="true">40</button>
-          <button data-preset="1" aria-pressed="false">30</button>
-          <button data-preset="2" aria-pressed="false">20</button>
-          <button data-preset="3" aria-pressed="false">Sem dado</button>
-        </div>
-        <div class="counter"><b id="total">R$ 2.400</b><div id="detail">60 livres. Faltam 20 peças.</div></div>
-        <p id="route">Encaminhar à gerência.</p>
-      </div>
-    </div>
-    <div class="printdemo">Com 30 reservadas, a coordenação avalia R$ 1.200. Com 20, o saldo basta. Sem o dado, revalide o saldo.</div>
-  </div>
-</section>
-
-<section id="corrida" data-title="Quando a aprovação perde a validade">
-  <div class="face">
-    <h2>O saldo mudou antes da aprovação</h2>
-    <div class="timeline">
-      <div><time>08h40</time><b>Proposta de R$ 2.400</b><span>v17</span><p>A OF-81 reserva 40 peças.</p></div>
-      <div class="fragment" data-fragment-index="0"><time>08h42</time><b>Estoque libera 20 peças</b><span>v18</span><p>A OF-52 agora tem as 80.</p></div>
-      <div class="fragment" data-fragment-index="1"><time>08h43</time><b>A gerência aprova a v17</b><span>v17</span><p>O serviço recusa a versão antiga.</p></div>
-    </div>
-    <div class="precondition fragment" data-fragment-index="1"><code>If-Match: "v17"</code><b>412 Precondition Failed</b><p>Recalcular antes de emitir.</p></div>
-  </div>
-</section>
-
-<section id="repeticao" class="paper" data-title="Retentativas sem pedidos duplicados">
-  <div class="face">
-    <h2>E se a resposta do ERP se perder?</h2>
-    <p class="lede">Outro cenário. O saldo continua na v17 e a aprovação é válida.</p>
-    <div class="retry">
-      <div class="left"><div class="label">Chave da intenção de compra</div><strong>REQ-91</strong><p>A aplicação usa a mesma chave em todas as tentativas.</p></div>
-      <div class="events">
-        <p><b>1ª tentativa</b>O ERP grava o pedido PC-77. A resposta se perde no caminho.</p>
-        <p><b>Nova tentativa</b>O ERP reconhece REQ-91 e devolve PC-77 sem criar outro pedido.</p>
+      <div><div class="label">Quem fez o pedido 42?</div>
+        <pre>SELECT ?comprador WHERE {
+  ?comprador :fezPedido <em>:pedido42</em> .
+}</pre><h3>Ana</h3><p>É a relação que a política exige.</p>
       </div>
     </div>
-    <p class="bottom">Se o ERP não oferecer idempotência, consulte o estado da operação antes de tentar de novo.</p>
+    <p class="bottom">A aplicação usa o ID do pedido do chamado autorizado para montar a consulta SPARQL.</p>
   </div>
 </section>
 
-<section id="testes" data-title="Testes para a regra de decisão">
+<section id="validacao" data-title="Como validar os dados com SHACL">
   <div class="face">
-    <h2>O que o teste precisa provar?</h2>
-    <p class="lede">Cada cenário altera uma entrada do caso inicial e confere a saída do serviço de domínio.</p>
-    <table class="spec">
-      <thead><tr><th>Entrada do teste</th><th>Resultado esperado</th><th>Erro que o teste detecta</th></tr></thead>
-      <tbody><tr><td>Reserva ausente</td><td>Revalidar</td><td>Confundir ausência com zero</td></tr>
-      <tr><td>Saldo de seis minutos atrás</td><td>Revalidar</td><td>Usar um saldo vencido</td></tr>
-      <tr><td>Outro depósito</td><td>Negar a consulta</td><td>Expor o saldo de outra unidade</td></tr>
-      <tr><td>Preço unitário de R$ 100</td><td>Coordenação</td><td>Excluir o limite de R$ 2.000</td></tr></tbody>
+    <h2>E se faltar o comprador?</h2>
+    <p class="lede">Esta loja só processa o crédito quando identifica exatamente um comprador.</p>
+    <div class="split shape">
+      <div><div class="label">Restrição em SHACL</div>
+        <pre>sh:targetNode <em>:pedido42</em> ;
+sh:property [
+  sh:path [
+    sh:inversePath :fezPedido
+  ] ;
+  sh:minCount <em>1</em> ;
+  sh:maxCount <em>1</em>
+] .</pre>
+      </div>
+      <dl>
+        <div><dt>Nenhum</dt><dd>Consultar a origem de novo.</dd></div>
+        <div><dt>Um</dt><dd>Conferir o destinatário.</dd></div>
+        <div><dt>Dois</dt><dd>Revisar o conflito no cadastro.</dd></div>
+      </dl>
+    </div>
+    <p class="bottom">Uma consulta vazia deixa a identidade de quem comprou em aberto.</p>
+  </div>
+</section>
+
+<section id="processo" class="paper" data-title="Onde validar a proposta do agente">
+  <div class="face">
+    <h2>Onde o agente deve parar?</h2>
+    <p class="lede">O serviço de reembolso controla a gravação na carteira da loja.</p>
+    <div class="procedure">
+      <div><span>01</span><b>LLM</b><p>Propõe o reembolso do pedido 42 para Bruno.</p></div>
+      <div><span>02</span><b>Aplicação</b><p>Confere os tipos e o acesso ao pedido do chamado.</p></div>
+      <div><span>03</span><b>Serviço</b><p>Consulta a venda e compara o destinatário com quem comprou.</p></div>
+      <div class="stop"><span>04</span><b>Decisão</b><p>O serviço bloqueia a proposta antes de gravar o crédito.</p></div>
+    </div>
+    <p class="bottom">A LLM pode explicar a recusa e indicar qual dado precisa de correção.</p>
+  </div>
+</section>
+
+<section id="simulacao" data-title="Simulação do reembolso" data-transition="fade">
+  <div class="face">
+    <h2>O serviço aceita a proposta?</h2>
+    <p class="lede">Pedido 42, crédito integral de R$ 100. Todas as propostas passam na validação de tipos.</p>
+    <div class="options" role="group" aria-label="Cenário da demonstração">
+      <button data-preset="0">Bruno</button><button data-preset="1">Ana</button>
+      <button data-preset="2">Sem comprador</button><button data-preset="3">Já creditado</button>
+      <span>Tecla D para alternar</span>
+    </div>
+    <div class="split demo" aria-live="polite">
+      <dl>
+        <div><dt>Proposta da IA</dt><dd id="destino">Bruno</dd></div>
+        <div><dt>Comprador no pedido</dt><dd id="comprador">Ana</dd></div>
+        <div><dt>Crédito anterior</dt><dd id="anterior">Não</dd></div>
+      </dl>
+      <div class="outcome"><div class="label">Decisão do serviço</div><h3 id="route">Bloquear</h3><p id="detail">Bruno atendeu o chamado. Ana fez a compra.</p></div>
+    </div>
+    <p class="printdemo">Com Ana, a proposta pode seguir. Se faltar o comprador, a loja revisa o caso. Se já houver crédito, encerra a solicitação sem repetir a operação.</p>
+  </div>
+</section>
+
+<section id="api" class="cobalt" data-title="O contrato da ferramenta em produção">
+  <div class="face">
+    <h2>Por que a LLM escolhe quem recebe?</h2>
+    <div class="apirow"><span>Proposta inicial</span><code>reembolsar({ pedido: 42, destinatario: "bruno", centavos: 10000 })</code></div>
+    <div class="apirow fragment" data-fragment-index="0"><span>Contrato para crédito integral</span><code>solicitarReembolso({ pedido: 42 })</code></div>
+    <p class="bottom fragment" data-fragment-index="0">O serviço valida o acesso ao pedido e obtém o comprador e o valor na venda.</p>
+  </div>
+</section>
+
+<section id="repeticao" data-title="Um único crédito por pedido">
+  <div class="face">
+    <h2>E se a resposta se perder?</h2>
+    <p class="lede">A carteira desta loja registra um único crédito integral por pedido.</p>
+    <div class="attempts">
+      <div><span>1ª chamada</span><p>A carteira grava o crédito. A resposta se perde.</p><b>R$ 100</b></div>
+      <div class="fragment" data-fragment-index="0"><span>2ª chamada</span><p>O mesmo pedido chega de novo. A chave já existe.</p><b>+ R$ 0</b></div>
+    </div>
+    <div class="sql fragment" data-fragment-index="1"><code>ON CONFLICT (pedido_id) DO NOTHING</code><p>No exemplo em SQLite, <b>pedido_id</b> é a chave primária da tabela de créditos.</p></div>
+  </div>
+</section>
+
+<section id="testes" class="paper" data-title="Testes que isolam a causa do erro">
+  <div class="face">
+    <h2>O que deve mudar a decisão?</h2>
+    <p class="lede">No cenário inicial, Ana comprou o fone e o serviço preparou R$ 100 para ela.</p>
+    <table><thead><tr><th>Uma mudança por teste</th><th>Resultado esperado</th></tr></thead>
+      <tbody>
+        <tr><td>Bia assume o atendimento no lugar de Bruno.</td><td>O crédito continua com Ana.</td></tr>
+        <tr><td>A venda identifica Bia como compradora.</td><td>O crédito passa para Bia.</td></tr>
+        <tr><td>O agente tenta usar o pedido 43 neste chamado.</td><td>O serviço nega o acesso.</td></tr>
+        <tr><td>A carteira já registrou o crédito do pedido 42.</td><td>O serviço evita a duplicação.</td></tr>
+      </tbody>
     </table>
-    <div class="testfoot"><code>node --test</code><p>O teste percorre também todas as reservas inteiras de 0 a 100.</p></div>
+    <p class="bottom">Compare o que o agente propôs com o que o serviço realmente gravou.</p>
   </div>
 </section>
 
-<section id="avaliacao" class="paper" data-title="Avaliação por etapa">
+<section id="escolha" data-title="Quando explicitar uma ontologia">
   <div class="face">
-    <h2>Como localizar a falha em produção?</h2>
-    <div class="metrics"><div class="mhead"><span>Etapa</span><span>O que contar</span><span>Base de comparação</span></div>
-      <div><b>Busca</b><p>Em quantos casos a busca trouxe todas as fontes obrigatórias?</p><small>Casos com fontes de referência</small></div>
-      <div><b>Resposta</b><p>Quantas afirmações conferem com as fontes citadas?</p><small>Afirmações verificáveis na amostra</small></div>
-      <div><b>Execução</b><p>Quantas emissões violaram a aprovação ou a versão vigente?</p><small>Pedidos emitidos no período</small></div>
+    <h2>Quando vale formalizar a ontologia?</h2>
+    <div class="split trade">
+      <div><div class="label">Uma fonte de vendas</div><h3>Uma consulta<br>pode bastar</h3>
+        <p>Se o pedido já traz o ID do comprador, o serviço lê esse campo e aplica a política de crédito.</p></div>
+      <div><div class="label">Vendas, suporte e parceiros</div><h3>Os papéis precisam<br>de definição</h3>
+        <p>Se cada sistema usa “cliente” para um papel diferente, um modelo comum ajuda a traduzir as relações.</p></div>
     </div>
-    <p class="bottom">Vincule cada decisão às versões dos dados e da política. Investigue qualquer emissão indevida.</p>
+    <p class="bottom">Uma ontologia pode orientar a integração mesmo que os dados continuem em SQL.</p>
   </div>
 </section>
 
-<section id="escolha" data-title="Quando formalizar a ontologia">
-  <div class="face">
-    <h2>Até onde vale modelar?</h2>
-    <div class="trade">
-      <div><div class="label">Um fluxo local</div><h3>SQL e regras<br>de domínio</h3><p>Uma equipe mantém os códigos de peça e as reservas. Uma consulta e testes de contrato cobrem o caso.</p></div>
-      <div><div class="label">Significados entre áreas</div><h3>Ontologia<br>compartilhada</h3><p>Várias equipes precisam traduzir os mesmos conceitos. Convém explicitar relações, equivalências e restrições.</p></div>
-    </div>
-    <p class="bottom">Quem mantém cada definição quando um sistema ou uma regra muda?</p>
-  </div>
-</section>
-
-<section id="qwantyco" class="cobalt" data-title="O recorte da Qwantyco">
+<section id="qwantyco" class="cobalt" data-title="Como escolher a primeira relação">
   <div class="face">
     <img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco">
-    <p class="bridge">A Olív-IA trabalha com o conhecimento e os processos de cada organização, a partir de fontes autorizadas.</p>
-    <h2 class="bigq">Compras pode ver o saldo<br>sem acessar o contrato<br>de outra unidade?</h2>
-    <p class="brandfoot">Essa decisão de acesso cabe a quem define as regras do processo.</p>
+    <p class="intro">Uma pergunta para projetos de IA corporativa como a Olív-IA</p>
+    <h2>Quem pode confirmar<br>o que <em>“cliente”</em> significa<br>nesta decisão?</h2>
+    <p class="bottom">No reembolso, Vendas identifica quem comprou. Suporte identifica quem atendeu.</p>
+  </div>
+</section>
+
+<section id="referencias" class="paper" data-title="As duas palestras de Frank Coyle">
+  <div class="face">
+    <h2>Frank Coyle, UC Berkeley</h2>
+    <p class="lede">Duas palestras do AI Engineer que orientaram o exemplo do reembolso.</p>
+    <div class="talk"><h3><a href="https://youtu.be/Sir59K8ZDPU" target="_blank" rel="noopener">Why Agentic Systems Need Ontologies</a></h3>
+      <div><a href="https://youtu.be/Sir59K8ZDPU?t=323" target="_blank" rel="noopener"><b>05:23</b> O que é uma ontologia</a><a href="https://youtu.be/Sir59K8ZDPU?t=1063" target="_blank" rel="noopener"><b>17:43</b> Tipos e regras de negócio</a></div>
+    </div>
+    <div class="talk"><h3><a href="https://youtu.be/438fSpJ-FjE" target="_blank" rel="noopener">Ontologies as Guardrails for Agents</a></h3>
+      <div><a href="https://youtu.be/438fSpJ-FjE?t=1266" target="_blank" rel="noopener"><b>21:06</b> Propriedades e inferência</a><a href="https://youtu.be/438fSpJ-FjE?t=1445" target="_blank" rel="noopener"><b>24:05</b> Grafo de conhecimento</a></div>
+    </div>
+    <p class="bottom">O pedido 42 e a política da loja são uma adaptação didática para esta palestra.</p>
   </div>
 </section>
 
 <section id="perguntas" class="finish" data-title="Perguntas">
-  <img class="wide" src="assets/images/patio.webp" alt="Pátio de contêineres visto de cima, com um contêiner azul entre os demais">
   <div class="face">
-    <div class="slug">Perguntas</div>
-    <h2 class="huge">Que dado<br>mudaria a<br><em>decisão da IA</em><br>na sua equipe?</h2>
-    <div class="finishlink">github.com/glaucia86/alem-do-prompt</div>
+    <div class="label">Perguntas</div>
+    <h2>No sistema de vocês,<br>qual ação passaria<br>nos <em>testes de tipo</em><br>e daria errado?</h2>
+    <div class="finishlink"><a href="https://github.com/glaucia86/alem-do-prompt" target="_blank" rel="noopener">github.com/glaucia86/alem-do-prompt</a></div>
   </div>
 </section>
 </div>
@@ -311,3 +308,4 @@
 <script src="js/palco.js"></script>
 </body>
 </html>
+

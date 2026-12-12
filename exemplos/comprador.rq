@@ -1,0 +1,4 @@
+PREFIX : <urn:loja:>
+SELECT ?comprador WHERE {
+  ?comprador :fezPedido :pedido42 .
+}
