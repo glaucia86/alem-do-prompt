@@ -19,6 +19,12 @@ A política desta loja fictícia prevê um único crédito integral na carteira 
 
 O grafo pode reunir os fatos e os próprios axiomas da ontologia. Os arquivos separam essas duas funções para facilitar a leitura. A simulação local não chama uma LLM nem movimenta dinheiro. A arquitetura e os dados foram criados para estudo.
 
+### Em que sentido falamos de contexto?
+
+“De contexto” indica o que uma ontologia descreve. A semântica das classes e relações estabelece o significado dessas declarações. Uma ontologia de contexto também pode ter semântica formal. Um exemplo é a [CONON, expressa em OWL](https://doi.org/10.1109/PERCOMW.2004.1276898).
+
+No [slide 13](https://glaucia86.github.io/alem-do-prompt/#/escopo), o chamado situa a ação. A aplicação verifica se a sessão permite agir sobre aquele pedido. Esses fatos podem mudar ao longo da conversa. O exemplo executável usa RDFS para modelar os papéis de comprador e atendente. O escopo, a elegibilidade e o estado da carteira vêm da aplicação e dos registros da loja.
+
 ## Assistir
 
 Baixe a pasta completa e abra `index.html` no Chrome ou no Edge. Todas as dependências visuais estão no projeto, inclusive Reveal.js 6.0.2 e as fontes. Para a experiência completa de apresentação, rode localmente com Node.js 20 ou superior.
@@ -33,18 +39,26 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 
 ### Duração e capítulos
 
-| Minuto | Slides | Conteúdo |
-| --- | --- | --- |
-| [00:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1–5 | Uma chamada válida para a pessoa errada e os limites da busca |
-| [08:00](https://glaucia86.github.io/alem-do-prompt/#/ontologia) | 6–10 | Ontologia, grafo de conhecimento, RDF e inferência RDFS |
-| [18:30](https://glaucia86.github.io/alem-do-prompt/#/escopo) | 11–14 | Contexto, SPARQL, SHACL e a regra que detecta o erro |
-| [29:00](https://glaucia86.github.io/alem-do-prompt/#/processo) | 15–19 | Processo, simulação, API, idempotência e testes |
-| [40:30](https://glaucia86.github.io/alem-do-prompt/#/escolha) | 20–22 | Decisões de arquitetura e referências de Frank Coyle |
-| [45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 23 | Perguntas até 60:00 |
+| Minuto | Slides | Quem conduz | Conteúdo |
+| --- | --- | --- | --- |
+| [00:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1 | Glaucia Lemos | A pergunta de revisão de código |
+| [00:55](https://glaucia86.github.io/alem-do-prompt/#/conceito) | 2–11 | Glaucia Lemos | Conceito. Pedido 42, RAG, ontologia, grafo, RDF e inferência RDFS |
+| [18:30](https://glaucia86.github.io/alem-do-prompt/#/abordagem) | 12–21 | Pedro Mello | Abordagem. Contexto, SPARQL, SHACL, simulação, API e testes |
+| [40:30](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 22–23 | Alexandre Nascimento | Conclusão. Quando formalizar as relações entre áreas |
+| [42:30](https://glaucia86.github.io/alem-do-prompt/#/referencias) | 24–25 | Glaucia Lemos | O commit aprovado e o teste que faltou no PR |
+| [45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 26 | Os três | Perguntas até 60:00 |
+
+### Três diagramas do pedido 42
+
+Use as setas para percorrer o desenho. **R** mostra o quadro completo. Pressione **R** de novo para voltar à primeira etapa.
+
+- [09 · Ontologia e grafo](https://glaucia86.github.io/alem-do-prompt/#/comparacao). Qual dos dois compradores fez o pedido 42?
+- [17 · Arquitetura de referência](https://glaucia86.github.io/alem-do-prompt/#/processo). Onde o sistema consegue detectar que o destinatário está errado?
+- [20 · Diagrama de sequência](https://glaucia86.github.io/alem-do-prompt/#/repeticao). O que acontece se outro canal fizer o crédito antes da chamada da ferramenta?
 
 ## Reproduzir a decisão
 
-No [slide 16](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
+No [slide 18](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
 
 | Cenário | Decisão | Motivo |
 | --- | --- | --- |
@@ -76,7 +90,7 @@ O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPAR
 
 ## Conduzir a apresentação
 
-**S** abre uma janela separada com o tempo, o próximo título, o controle das vinhetas e um leitor de roteiro. Compartilhe somente a janela dos slides. A edição pública não inclui as falas dos apresentadores. Com um roteiro local compatível, abra **Configurar** e carregue o JSON na janela de leitura. O intervalo no topo mostra quando aquele slide começa e termina no roteiro de uma hora. Se você ultrapassar o horário previsto, o cronômetro muda de cor. Ajuste a fonte com **A−** ou **A+**. Use as setas verticais no leitor para rolar a explicação sem trocar de slide.
+**S** abre uma janela separada com o tempo, o próximo título, o controle das vinhetas e um leitor de roteiro. Compartilhe somente a janela dos slides. A edição pública traz um guia breve por slide. As falas completas ficam na cópia de palco. Para usar as notas locais na edição pública, clique em **Carregar roteiro JSON** no leitor e selecione o roteiro da edição de 26 slides. Nos diagramas, a fala em destaque acompanha cada avanço. Recarregar a apresentação encerra a sessão. O intervalo no topo mostra quando aquele slide começa e termina no roteiro de uma hora. Se você ultrapassar o horário previsto, o cronômetro muda de cor. Ajuste a fonte com **A−** ou **A+**. Use as setas verticais no leitor para rolar a explicação sem trocar de slide.
 
 | Tecla | Ação |
 | --- | --- |
@@ -84,10 +98,11 @@ O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPAR
 | 2 | Vinheta de Pedro Mello |
 | 3 | Vinheta de Alexandre Nascimento |
 | 0 | Ocultar a vinheta |
-| D | Alternar cenários no slide 16 |
+| R | Mostrar ou reiniciar o diagrama nos slides 9, 17 e 20 |
+| D | Alternar cenários no slide 18 |
 | Shift + S | Abrir a janela nativa do Reveal.js quando servido por HTTP |
 
-Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. Não há uma divisão fixa entre apresentadores. A imagem circular mostra as iniciais quando não há retrato.
+Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Avançar do slide 23 para o 24 sinaliza o retorno de Glaucia. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase.
 
 Para criar uma cópia HTML autônoma a partir do projeto, use `npm run build:palco`. Para incluir um roteiro previamente salvo pelo leitor, rode `npm run build:palco -- local/roteiro.json`. O resultado fica em `local/Alem-do-Prompt.palco.html`. Mantenha a cópia com falas fora da distribuição pública, pois qualquer pessoa que receber o arquivo pode acessar o conteúdo dele.
 
@@ -98,6 +113,7 @@ O caso adapta uma discussão de Frank Coyle sobre um agente que confunde o compr
 - Frank Coyle, UC Berkeley, [Why Agentic Systems Need Ontologies](https://ai.engineer/talks/Sir59K8ZDPU-ontologies-for-agentic-systems). [Modelo de domínio, 05:23](https://youtu.be/Sir59K8ZDPU?t=323) e [tipos e restrições, 17:43](https://youtu.be/Sir59K8ZDPU?t=1063).
 - Frank Coyle, UC Berkeley, [Ontologies as Guardrails for Agents](https://ai.engineer/talks/438fSpJ-FjE-ontologies-as-guardrails-agents). [Inferência, 21:06](https://youtu.be/438fSpJ-FjE?t=1266) e [grafo e validação, 24:05](https://youtu.be/438fSpJ-FjE?t=1445).
 - [Hogan et al., Knowledge Graphs](https://kgbook.org/), [Lewis et al. sobre RAG](https://arxiv.org/abs/2005.11401) e [Martin Fowler sobre contextos delimitados](https://martinfowler.com/bliki/BoundedContext.html).
+- [Wang et al., Ontology Based Context Modeling and Reasoning Using OWL](https://doi.org/10.1109/PERCOMW.2004.1276898) e [W3C, OWL 2](https://www.w3.org/TR/owl-overview/).
 - W3C sobre [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/), [RDF Schema](https://www.w3.org/TR/rdf-schema/), [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/) e [SHACL](https://www.w3.org/TR/shacl/).
 - [SQLite UPSERT](https://www.sqlite.org/lang_upsert.html) e [AWS Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) sobre operações idempotentes.
 - [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/). A imagem do fone é uma ilustração gerada para o caso fictício.

@@ -305,3 +305,60 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
   body.reveal-viewport:has(.slides>section.cobalt.present){background-color:#163af3}
   body.reveal-viewport:has(.reveal.overview){background-color:#070a15}
 }
+
+/* Passagens de voz, com o mesmo contorno da capa. */
+.reveal .phase {--bg:#070a15;--hi:#85b8ff}
+.reveal .phase .face {padding-top:72px}
+.reveal .phase .phase-mark{margin-top:123px;display:flex;align-items:center;gap:18px;color:var(--hi);font:26px DM}
+.phase-mark i{position:relative;display:block;height:4px;width:218px;background:#233250}
+.phase-mark i:after{content:'';display:block;height:100%;width:33.333%;background:var(--hi);transform-origin:left}
+.part-2 .phase-mark i:after{width:66.667%}
+.part-3 .phase-mark i:after{width:100%}
+.reveal .phase h2{font-size:141px;letter-spacing:-.075em;margin:34px 0 34px -8px}
+.phase-topic{font-size:52px;line-height:1.16;color:#bcd4ff;letter-spacing:-.045em}
+.phase-speaker{position:absolute;left:88px;bottom:89px;display:flex;align-items:center;gap:26px}
+.phase-speaker strong,.phase-speaker span{display:block}
+.phase-speaker strong{font-size:42px;letter-spacing:-.052em;line-height:1.15}
+.phase-speaker span{font-size:28px;color:var(--dim);margin-top:6px;letter-spacing:-.02em}
+.reveal .phase .portrait{width:124px;height:124px;font-size:45px;background:#1c40dc;color:#fff}
+.reveal .phase .lettermark{width:748px;height:675px;right:-114px;bottom:43px;transform:rotate(-12deg)}
+.reveal .part-2 .lettermark{transform:rotate(20deg)}
+.reveal .part-3 .lettermark{transform:rotate(52deg)}
+.reveal .slides .phase .lettermark{opacity:.92}
+.reveal #escopo table{margin-top:65px;font-size:34px}
+#escopo th{padding-bottom:22px}
+#escopo td{padding:26px 20px 26px 0}
+#escopo td:first-child{width:37%}
+.reveal .pull h2{font-size:98px;margin-top:60px}
+.commits{display:flex;gap:99px;align-items:center;margin-top:111px;position:relative}
+.commits:before{content:'';position:absolute;top:50%;left:0;right:0;height:3px;background:#aabad6}
+.commits>div{display:flex;align-items:center;gap:29px;z-index:1;background:var(--bg);padding-right:51px}
+.commits b{display:grid;width:99px;height:99px;place-items:center;border:3px solid var(--hi);border-radius:100%;font:42px DM}
+.commits>div:first-child b{background:var(--hi);color:white}
+.commits span{font-size:37px}
+.pull .question{font-size:62px;font-weight:700;letter-spacing:-.055em;margin-top:94px}
+.pull .sources{position:absolute;bottom:60px;font-size:25px;letter-spacing:-.025em;color:var(--dim)}
+.pull .sources a,.finishlink .coyle{color:var(--hi)}
+.reveal .finishlink .coyle{display:block;font:25px Space;letter-spacing:-.03em;color:#d5e3fb;margin-bottom:13px}
+.reveal .finishlink{bottom:60px}
+#capitulos nav>button{padding:.55em .3em}
+/* Uma única imagem transparente por avanço. O alinhamento é idêntico na tela e na impressão. */
+.reveal .slides>section.diagram{--bg:#f9fafb}
+.reveal .slides .layers{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.reveal .slides .layers>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain;display:block;transform:none;pointer-events:none}
+/* A ordem na palestra difere da ordem das pranchas originais. */
+.reveal .layers:after{content:"0" attr(data-figure) " / 03";position:absolute;top:24px;right:50px;width:118px;text-align:right;padding-right:9px;background:var(--bg);font:19px/38px DM;color:#101522}
+.reveal .diagram .tag{bottom:21px;right:50px}
+.reveal .diagram .tag:before{display:none}
+@media screen{
+  body.reveal-viewport:has(.slides>section.phase.present){background-color:#070a15}
+  body.reveal-viewport:has(.slides>section.diagram.present){background-color:#f9fafb}
+  .reveal.overview .layers>img{visibility:visible!important;opacity:1!important}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .reveal:not(.overview) .present .phase-speaker{animation:rise .45s var(--ease) .17s backwards}
+  .reveal:not(.overview) .present .phase-mark i:after{animation:underline .6s var(--ease) backwards}
+  .reveal .slides .layers .fragment{clip-path:inset(0 100% 0 0);transition:opacity .19s linear,clip-path .43s var(--ease)}
+  .reveal .slides #repeticao .layers .fragment{clip-path:inset(0 0 100% 0)}
+  .reveal .slides .layers .fragment.visible,.reveal .slides #repeticao .layers .fragment.visible,.reveal.overview .layers img.fragment{clip-path:inset(0)}
+}
