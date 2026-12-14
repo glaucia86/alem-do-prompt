@@ -29,7 +29,7 @@ for(const m of [...html.matchAll(/<script src="([^"]+)"><\/script>/g)]){
   const js=await text(m[1]);html=html.replace(m[0],()=>'<script>\n'+js+'\n</script>');
 }
 for(const file of new Set([...html.matchAll(/assets\/(?:images\/[a-z]+\.(?:webp|jpg|svg)|diagramas\/[a-z]+\/\d+\.png)/g)].map(m=>m[0])))html=html.replaceAll(file,await inline(file));
-const licenses=await Promise.all(['vendor/reveal/LICENSE','assets/fonts/DMMono-OFL.txt','assets/fonts/IBMPlexSans-OFL.txt','assets/fonts/JetBrainsMono-OFL.txt','assets/fonts/SpaceGrotesk-OFL.txt'].map(text));
+const licenses=await Promise.all(['vendor/reveal/LICENSE','assets/fonts/IBMPlexSans-OFL.txt','assets/fonts/JetBrainsMono-OFL.txt','assets/fonts/SpaceGrotesk-OFL.txt'].map(text));
 html=html.replace(/<\/body>\s*<\/html>\s*$/,()=>'<!--\n'+licenses.join('\n').replaceAll('--','- -')+'\n-->\n</body>\n</html>');
 const out=resolve(root,'local/Alem-do-Prompt.palco.html');
 await mkdir(dirname(out),{recursive:true});
