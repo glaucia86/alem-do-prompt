@@ -1,0 +1,53 @@
+/* Palco 16:9. Medidas lógicas antes da escala do Reveal. */
+:root {
+  color-scheme: dark;
+  --bg: #070a15;
+  --surface: #10162a;
+  --text: #f0f3fa;
+  --muted: #9aa6bf;
+  --accent: #8dbcff;
+  --accent-fill: #183ff2;
+  --danger: #ff7e60;
+  --line: #2a3352;
+  --display: "Space Grotesk", sans-serif;
+  --body: "IBM Plex Sans", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --title: 72px;
+  --copy: 36px;
+  --small: 28px;
+  --safe-x: 160px;
+  --safe-y: 90px;
+  --gap: 48px;
+  --pen: 4px;
+  --radius: 16px;
+  --ease: cubic-bezier(.65,0,.35,1);
+}
+.split {
+  display: grid;
+  grid-template-columns: var(--cols, minmax(0,1fr) minmax(0,1fr));
+  align-items: center;
+  gap: var(--gap);
+}
+.split > * {min-width:0}
+.hero-stat {
+  font: 700 248px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+}
+.diagram-stage {position:relative; width:100%; isolation:isolate}
+.diagram-stage svg {display:block; width:100%; height:auto; overflow:visible}
+.badge-pass, .badge-block {
+  display:inline-block;
+  font: 500 var(--small)/1.2 var(--mono);
+  border-radius: 6px;
+  padding: 9px 18px;
+  color: var(--bg);
+  background: var(--accent);
+}
+.badge-block {background:var(--danger)}
+
+@font-face {font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(../assets/fonts/SpaceGrotesk-700.woff2) format("woff2")}
+@font-face {font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(../assets/fonts/IBMPlexSans-400.woff2) format("woff2")}
+@font-face {font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(../assets/fonts/IBMPlexSans-600.woff2) format("woff2")}
+@font-face {font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../assets/fonts/JetBrainsMono-500.woff2) format("woff2")}
