@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node --test",
+    "qa": "python scripts/qa.py",
     "build:palco": "node scripts/palco.mjs"
   },
   "engines": {
