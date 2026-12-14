@@ -53,3 +53,15 @@ for(const [nome,ajuste] of Object.entries({
 test('Na repetição, não há nova proposta de crédito',()=>{
   assert.deepEqual(preparar(42,{...registro,creditado:true},contexto),{rota:'REPETIDO'});
 });
+
+test('O retorno ao agente comunica a rota sem expor a venda nem prometer um crédito pendente',()=>{
+  const {proximoPasso} = require('../js/decisao.js');
+  ['REPETIDO','REVISAR','PROSSEGUIR','NEGAR'].forEach((rota,i)=>{
+    const {resultado,acao,mensagem} = proximoPasso(i);
+    assert.deepEqual(resultado,{rota});
+    assert.ok(acao && mensagem);
+    assert.doesNotMatch(mensagem,/\b(ana|bruno|10000)\b/i);
+    if(rota === 'PROSSEGUIR') assert.match(mensagem,/Falta a confirmação/);
+    if(rota === 'NEGAR') assert.doesNotMatch(mensagem,/42|carteira/);
+  });
+});

@@ -2,28 +2,13 @@
 
 **Como Ontologias, Contexto e Processos Transformam LLMs em IA Corporativa**
 
-Tech Leads Club, 17 de dezembro de 2026. Sessão de 60 minutos, com 45 minutos de palestra e 15 para perguntas. Com Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco.
+Tech Leads Club, 17 de dezembro de 2026. Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco. São 35 minutos de palestra e 10 minutos de perguntas.
 
-**[Abrir a palestra no GitHub Pages](https://glaucia86.github.io/alem-do-prompt/)** · [Ontologia e grafo lado a lado](https://glaucia86.github.io/alem-do-prompt/#/comparacao) · [Testar o reembolso](https://glaucia86.github.io/alem-do-prompt/#/simulacao)
+**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 25 slides com as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Guia de segunda-feira](GUIA.md)**
 
-Ana comprou um fone de R$ 100. Bruno abriu o chamado de reembolso. A IA sugere creditar Bruno. O pedido existe, o valor está certo e Bruno também é cliente. **Que teste detecta o erro antes de o dinheiro sair?**
+Uma proposta de crédito passa na validação de tipos e indica a pessoa errada. A palestra começa nesse erro e acompanha uma decisão de compensação que depende de CRM, faturamento, Suporte e Contratos. No final, a mesma pergunta aparece em um deploy. **A aprovação vale para qual commit?**
 
-A política desta loja fictícia prevê um único crédito integral na carteira de quem fez o pedido. Os slides acompanham a mesma decisão em quatro níveis.
-
-| Pergunta | Como o exemplo responde |
-| --- | --- |
-| O que significa fazer um pedido? | A [ontologia em RDFS](exemplos/ontologia.ttl) permite inferir que alguém que fez um pedido é comprador. |
-| Que relações o grafo registra? | Nos [fatos em RDF](exemplos/fatos.ttl), Ana fez o pedido 42 e Bruno o atendeu. Ele comprou no pedido 43. |
-| Quem comprou neste caso? | O contexto do chamado autorizado fixa o pedido 42. A [consulta SPARQL](exemplos/comprador.rq) retorna Ana. |
-| Quando o crédito pode seguir? | O [serviço didático](js/decisao.js) verifica acesso, consistência dos dados, elegibilidade, destinatário, valor e crédito anterior. |
-
-O grafo pode reunir os fatos e os próprios axiomas da ontologia. Os arquivos separam essas duas funções para facilitar a leitura. A simulação local não chama uma LLM nem movimenta dinheiro. A arquitetura e os dados foram criados para estudo.
-
-### Em que sentido falamos de contexto?
-
-“De contexto” indica o que uma ontologia descreve. A semântica das classes e relações estabelece o significado dessas declarações. Uma ontologia de contexto também pode ter semântica formal. Um exemplo é a [CONON, expressa em OWL](https://doi.org/10.1109/PERCOMW.2004.1276898).
-
-No [slide 13](https://glaucia86.github.io/alem-do-prompt/#/escopo), o chamado situa a ação. A aplicação verifica se a sessão permite agir sobre aquele pedido. Esses fatos podem mudar ao longo da conversa. O exemplo executável usa RDFS para modelar os papéis de comprador e atendente. O escopo, a elegibilidade e o estado da carteira vêm da aplicação e dos registros da loja.
+As duas simulações usam dados fictícios e rodam localmente. As propostas e as falas do agente são exemplos fixos. O código executa as verificações sem chamar uma LLM nem movimentar dinheiro. O cenário corporativo e os diagramas foram criados para ensino.
 
 ## Assistir
 
@@ -39,26 +24,26 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 
 ### Duração e capítulos
 
-| Minuto | Slides | Quem conduz | Conteúdo |
+| Tempo | Slides | Quem conduz | Tema |
 | --- | --- | --- | --- |
-| [00:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1 | Glaucia Lemos | A pergunta de revisão de código |
-| [00:55](https://glaucia86.github.io/alem-do-prompt/#/conceito) | 2–11 | Glaucia Lemos | Conceito. Pedido 42, RAG, ontologia, grafo, RDF e inferência RDFS |
-| [18:30](https://glaucia86.github.io/alem-do-prompt/#/abordagem) | 12–21 | Pedro Mello | Abordagem. Contexto, SPARQL, SHACL, simulação, API e testes |
-| [40:30](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 22–23 | Alexandre Nascimento | Conclusão. Quando formalizar as relações entre áreas |
-| [42:30](https://glaucia86.github.io/alem-do-prompt/#/referencias) | 24–25 | Glaucia Lemos | O commit aprovado e o teste que faltou no PR |
-| [45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 26 | Os três | Perguntas até 60:00 |
+| [00:00–06:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1–5 | Glaucia Lemos | O JSON válido, o papel errado, RAG e o teste de texto para SQL |
+| [06:00–14:00](https://glaucia86.github.io/alem-do-prompt/#/cliente) | 6–10 | Glaucia Lemos | Cliente em quatro sistemas, ontologia, grafo, contexto e arquitetura |
+| [14:00–26:00](https://glaucia86.github.io/alem-do-prompt/#/abordagem) | 11–18 | Pedro Mello | Loop, interceptação, contrato, estados, idempotência, retorno e testes |
+| [26:00–35:00](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 19–24 | Alexandre Nascimento | Formalização, grafo virtual, MCP, o custo do atraso, PR e guia |
+| [35:00–45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 25 | Os três | Perguntas e discussão de um exemplo da plateia |
 
-### Três diagramas do pedido 42
+O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) permite percorrer as prévias, ler a fala de cada slide, conferir os tempos, consultar as transições e abrir o apoio técnico. O botão **Imprimir** prepara uma cópia de leitura das falas. Para incluir uma seção de apoio na impressão, expanda-a antes de imprimir.
 
-Use as setas para percorrer o desenho. **R** mostra o quadro completo. Pressione **R** de novo para voltar à primeira etapa.
+### Diagramas
 
-- [09 · Ontologia e grafo](https://glaucia86.github.io/alem-do-prompt/#/comparacao). Qual dos dois compradores fez o pedido 42?
-- [17 · Arquitetura de referência](https://glaucia86.github.io/alem-do-prompt/#/processo). Onde o sistema consegue detectar que o destinatário está errado?
-- [20 · Diagrama de sequência](https://glaucia86.github.io/alem-do-prompt/#/repeticao). O que acontece se outro canal fizer o crédito antes da chamada da ferramenta?
+- [Grafo de conhecimento](https://glaucia86.github.io/alem-do-prompt/#/grafo) mostra três relações com a mesma filial.
+- [Ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop) separa a proposta da execução e do retorno.
+- [Máquina de estados](https://glaucia86.github.io/alem-do-prompt/#/estados) trata assinatura incerta, dispensa e aprovação.
+- [Concorrência na carteira](https://glaucia86.github.io/alem-do-prompt/#/repeticao) revela a sequência em cinco etapas. Pressione **R** para ver o desenho completo e de novo para reiniciar.
 
 ## Reproduzir a decisão
 
-No [slide 18](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
+No [slide 13](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique nos cenários ou pressione **D**. Todas as chamadas têm tipos válidos. Observe o que muda na comparação com a venda.
 
 | Cenário | Decisão | Motivo |
 | --- | --- | --- |
@@ -66,6 +51,8 @@ No [slide 18](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique no
 | Ana | Prosseguir | A pessoa e o valor coincidem com a venda elegível. |
 | Sem comprador | Revisar | Falta a relação necessária para identificar o destino. |
 | Já creditado | Encerrar | A carteira já recebeu o lançamento. |
+
+No [slide 17](https://glaucia86.github.io/alem-do-prompt/#/resposta), use **D** para comparar quatro retornos da mesma ferramenta. O agente pode informar um crédito existente, pedir revisão, aguardar a confirmação do registro ou interromper a ação por falta de acesso.
 
 Em [decisao.js](js/decisao.js), `decidir` verifica a proposta completa. Na segunda interface, `preparar` recebe o ID e usa o registro confiável e o contexto de acesso fornecidos pelo serviço. Em produção, o servidor precisa resolver esses dados, revalidar as condições de escrita e impor unicidade na carteira. O código no navegador serve para explorar a política.
 
@@ -86,11 +73,11 @@ python -m pip install rdflib==7.6.0 pyshacl==0.40.2 owlrl==7.6.2
 python exemplos/verificar.py
 ```
 
-O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPARQL e verifica a [restrição SHACL](exemplos/pedido.shacl.ttl) com zero, um ou dois compradores. Por fim, tenta o mesmo crédito duas vezes em SQLite e confere que o saldo creditado totaliza 10.000 centavos. A garantia local vale para uma carteira em que o lançamento na tabela é o próprio crédito.
+O apêndice técnico separa a [ontologia](exemplos/ontologia.ttl) e os [fatos](exemplos/fatos.ttl) para facilitar a leitura. Um grafo pode representar ambos. O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPARQL e verifica a [restrição SHACL](exemplos/pedido.shacl.ttl) com zero, um ou dois compradores. Por fim, tenta o mesmo crédito duas vezes em SQLite e confere que o saldo creditado totaliza 10.000 centavos. A garantia local vale para uma carteira em que o lançamento na tabela é o próprio crédito.
 
 ## Conduzir a apresentação
 
-Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e pressione **S**. A janela de leitura já traz o roteiro completo dos 26 slides, com o nome de quem fala, o tempo previsto, as passagens e as respostas para perguntas. As notas fazem parte da página e ficam disponíveis para qualquer pessoa com o link, inclusive ao recarregar ou abrir um slide específico.
+Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e pressione **S**. A janela de leitura já traz o roteiro completo dos 25 slides, com o nome de quem fala, o tempo previsto, as passagens e as respostas para perguntas. As notas fazem parte da página e ficam disponíveis para qualquer pessoa com o link, inclusive ao recarregar ou abrir um slide específico.
 
 **Compartilhe somente a janela dos slides.** Se a segunda janela não abrir, permita pop-ups para o site e pressione **S** novamente. As setas horizontais movem os slides e as etapas dos diagramas. No leitor, as setas verticais rolam a fala e **A−** e **A+** ajustam o tamanho da fonte. O cronômetro muda de cor ao atingir o horário previsto para a troca de slide.
 
@@ -100,15 +87,17 @@ Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e 
 | 2 | Vinheta de Pedro Mello |
 | 3 | Vinheta de Alexandre Nascimento |
 | 0 | Ocultar a vinheta |
-| R | Mostrar ou reiniciar o diagrama nos slides 9, 17 e 20 |
-| D | Alternar cenários no slide 18 |
+| R | Mostrar ou reiniciar o diagrama no slide 16 |
+| D | Alternar cenários nos slides 13 e 17 |
 | Shift + S | Abrir a janela nativa do Reveal.js quando servido por HTTP |
 
-Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Avançar do slide 23 para o 24 sinaliza o retorno de Glaucia. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase.
+Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Os slides 23 e 25 mostram os três participantes juntos. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase e os dois retratos coletivos.
 
 Em **Configurar**, é possível exportar o roteiro em JSON ou experimentar outra versão durante o ensaio. Recarregar a página restaura o roteiro publicado. Para criar uma cópia offline com as mesmas falas, use `npm run build:palco`. Para substituí-las na cópia offline, rode `npm run build:palco -- local/roteiro.json`. O resultado fica em `local/Alem-do-Prompt.palco.html`.
 
 ## Leituras e créditos
+
+O [guia de estudos e testes](GUIA.md) reúne as fontes por tema, incluindo o experimento de Syed Humair e as referências para MCP, autorização e grafos virtuais.
 
 O caso adapta uma discussão de Frank Coyle sobre um agente que confunde o comprador com quem prestou atendimento. Os nomes, os pedidos, a política de carteira e a implementação são específicos desta palestra. Os tempos indicam trechos aproximados.
 

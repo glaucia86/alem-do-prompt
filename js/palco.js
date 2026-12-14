@@ -20,14 +20,21 @@
       (n.sync&&(!Array.isArray(n.sync)||n.sync.some(k=>!Number.isInteger(k)||k<0||k>=n.body.length)))))throw Error();
     return json;
   }
+  const asClock = seconds => pad(Math.floor(seconds/60))+':'+pad(seconds%60);
   let notes;
   try{
-    notes=checkNotes(JSON.parse($('#roteiro').textContent));
+    const all=JSON.parse($('#roteiro').textContent);
+    notes=checkNotes(all);
   }catch(error){
     // Um erro no roteiro não deve interromper a projeção.
     console.error(error);
     notes=[];
   }
+  // Capítulos renomeados continuam acessíveis pelos links de edições anteriores.
+  const aliases={caso:'chamada',comparacao:'grafo',tripla:'ontologia',inferencia:'ontologia',
+    contexto:'semantica',escopo:'semantica',validacao:'simulacao',processo:'loop',rastro:'testes'};
+  const incoming=aliases[location.hash.slice(2)];
+  if(typeof incoming==='string')history.replaceState(null,'','#/'+incoming);
   const hasHTTP = /^https?:$/.test(location.protocol);
   const isReceiver = /[?&]receiver/.test(location.search);
   let panel=null, started=0, elapsed=0, ticker, banner, flash, preset=0;
@@ -42,20 +49,8 @@
       tag.onclick=toggleIndex;
       tag.innerHTML='<b>'+pad(i+1)+'</b> / '+slides.length;s.append(tag);
     }
-    $$('.records,.edge,.orders,.procedure,.factset',s).forEach(g=>Array.from(g.children).forEach((child,j)=>child.style.setProperty('--i',j)));
+    $$('.records,.procedure,.factset',s).forEach(g=>Array.from(g.children).forEach((child,j)=>child.style.setProperty('--i',j)));
   });
-  // O diagrama troca somente as instâncias, conservando o trajeto das relações.
-  const graph=$('#grafo .network');
-  const previous=$('#ontologia .object').cloneNode(true);
-  previous.classList.add('from-types');
-  previous.setAttribute('aria-hidden','true');
-  graph.append(previous);
-  const motion=$('.edge',graph).cloneNode(true);
-  motion.removeAttribute('marker-end');
-  motion.setAttribute('class','signal');
-  motion.setAttribute('aria-hidden','true');
-  $$('path',motion).forEach(p=>p.setAttribute('pathLength','1'));
-  graph.append(motion);
   $$('.sentence,.checks,tbody').forEach(group=>Array.from(group.children).forEach((item,j)=>
     item.style.setProperty('--i',group.matches('.sentence')?j%3:j)));
   function loadNotes() {
@@ -116,6 +111,21 @@
     refresh();
   }
   $$('[data-preset]').forEach((b,i)=>b.addEventListener('click',()=>{swap(i);b.blur()}));
+  let returnIndex=0;
+  function showReturn(index){
+    returnIndex=index;
+    const {resultado,acao,mensagem}=Caso.proximoPasso(index);
+    $$('[data-result]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+    $('#toolResult').textContent=JSON.stringify(resultado);
+    $('#actionLabel').textContent=acao;
+    $('#answerText').textContent='“'+mensagem+'”';
+    refresh();
+  }
+  $$('[data-result]').forEach((btn,i)=>btn.addEventListener('click',()=>{showReturn(i);btn.blur()}));
+  function cycleDemo(){
+    if(Reveal.getCurrentSlide().id==='resposta')showReturn((returnIndex+1)%Caso.retornos.length);
+    else swap((preset+1)%Caso.cenarios.length);
+  }
   function switchVoice(id) {
     clearTimeout(banner);
     const p=team[id], box=$('#speaker');
@@ -126,7 +136,6 @@
     void box.offsetWidth;box.hidden=false;
     banner=setTimeout(()=>box.hidden=true,4400);
   }
-  const asClock = seconds => pad(Math.floor(seconds/60))+':'+pad(seconds%60);
   const plan = slides.map((slide,i) => {
     const start = slides.slice(0,i).reduce((t,el)=>t+Number(el.dataset.seconds),0);
     return {start, end:start+Number(slide.dataset.seconds)};
@@ -134,15 +143,20 @@
   const indexPanel=$('#capitulos');
   const chapters=[
     ['inicio','Abertura'],
-    ['conceito','01 · Conceito — o pedido 42 e o RAG'],
-    ['ontologia','Ontologia e grafo de conhecimento'],
-    ['comparacao','Diagrama · Bruno é comprador de qual pedido?'],
-    ['abordagem','02 · Abordagem — contexto e validação'],
-    ['processo','Diagrama · Arquitetura do reembolso'],
+    ['conceito','01 · Conceito e a chamada de reembolso'],
+    ['agente','O experimento de texto para SQL'],
+    ['cliente','Quem é o cliente do contrato?'],
+    ['ontologia','Ontologia, grafo e contexto'],
+    ['camadas','As quatro responsabilidades'],
+    ['abordagem','02 · Abordagem e ciclo do agente'],
     ['simulacao','Simulação e contrato da ferramenta'],
-    ['repeticao','Diagrama · Sequência e idempotência'],
-    ['conclusao','03 · Conclusão — decisões de arquitetura'],
+    ['estados','Estado, autorização e idempotência'],
+    ['resposta','Resposta do agente e testes'],
+    ['conclusao','03 · Conclusão e estratégia'],
+    ['virtual','Grafos virtuais e MCP'],
+    ['qwantyco','Qwantyco e o custo do atraso'],
     ['referencias','Aprovação de qual commit?'],
+    ['revisao','Guia de segunda-feira'],
     ['perguntas','Perguntas e referências']
   ].map(([id,label])=>({i:slides.findIndex(s=>s.id===id),label}));
   chapters.forEach(({i,label},order)=>{
@@ -198,8 +212,8 @@
     d('#duration').textContent=asClock(slot.start)+'–'+asClock(slot.end);
     clock();
     d('#next').textContent=slides[i+1]?.dataset.title||'Fim da apresentação';
-    d('#demo').hidden=s.id!=='simulacao';
-    d('#demo').textContent='D  '+Caso.cenarios[preset].nome+'  /  '+$('#route').textContent;
+    d('#demo').hidden=!['simulacao','resposta'].includes(s.id);
+    d('#demo').textContent=s.id==='resposta'?'D  '+Caso.retornos[returnIndex].nome:'D  '+Caso.cenarios[preset].nome+'  /  '+$('#route').textContent;
     d('#map').value=scheduled[s.id]??'';
     d('#jump').value=String(i);
     if(force||noteKey!==s.id){
@@ -211,7 +225,7 @@
       d('#body').scrollTop=0;
       activeBeat=-1;
     }
-    const beat=n?.sync?.[s.id==='simulacao'?preset:shown];
+    const beat=n?.sync?.[s.id==='simulacao'?preset:s.id==='resposta'?returnIndex:shown];
     if(Number.isInteger(beat)&&beat!==activeBeat){
       const story=d('#story'),line=story.children[beat];
       if(line){
@@ -254,7 +268,7 @@
       Reveal.slide(slides.indexOf(s),0,steps.every(el=>el.classList.contains('visible'))?-1:steps.length-1);
       refresh();
     };
-    else if(k==='d'&&s?.id==='simulacao')action=()=>swap((preset+1)%Caso.cenarios.length);
+    else if(k==='d'&&['simulacao','resposta'].includes(s?.id))action=cycleDemo;
     else if(k==='arrowdown'&&inPanel)action=()=>moveNotes(1);
     else if(k==='arrowup'&&inPanel)action=()=>moveNotes(-1);
     else if(k==='arrowright'||k==='pagedown'||k===' ')action=()=>Reveal.next();
@@ -305,7 +319,7 @@
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
     <h3>Roteiro</h3><p>A apresentação já inclui as falas completas. Se você carregar outra versão, ela ficará apenas nesta sessão.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
-    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. D alterna o cenário do reembolso. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
+    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. D alterna os cenários nas duas demonstrações. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
     const d=q=>$(q,doc), bind=(q,fn)=>d(q).onclick=()=>{fn();d(q).blur()};
@@ -314,7 +328,7 @@
     bind('#less',()=>setSize(-2));bind('#more',()=>setSize(2));
     bind('#toggle',()=>updateTimer('switch'));bind('#reset',()=>updateTimer('reset'));
     bind('#back',()=>Reveal.prev());bind('#open',()=>Reveal.next());
-    bind('#demo',()=>swap((preset+1)%Caso.cenarios.length));
+    bind('#demo',cycleDemo);
     slides.forEach((s,i)=>d('#jump').add(new panel.Option(pad(i+1)+'  '+s.dataset.title,i)));
     d('#jump').onchange=e=>{Reveal.slide(+e.target.value);refresh(true)};
     d('#map').onchange=e=>{scheduled[Reveal.getCurrentSlide().id]=e.target.value};
@@ -328,11 +342,10 @@
         const photo=file.files[0];if(!photo||!['image/png','image/jpeg','image/webp'].includes(photo.type))return;
         const reader=new FileReader();
         reader.onload=()=>{p.photo=reader.result;p.close=false;
-          const portrait=$('[data-photo="'+i+'"]');
-          if(portrait){
+          $$('[data-photo="'+i+'"]').forEach(portrait=>{
             const img=document.createElement('img');
             img.alt='';img.src=p.photo;portrait.replaceChildren(img);
-          }
+          });
           d('#msg').textContent='Foto pronta para '+p.name+'.'};
         reader.readAsDataURL(photo);
       };
@@ -361,7 +374,11 @@
     d('#toggle').textContent=started?'Pausar':'Iniciar';clock();clearInterval(ticker);ticker=setInterval(clock,500);
     refresh(true);
   }
-  swap(0,false);
+  swap(0,false);showReturn(0);
+  if(!isReceiver && new URLSearchParams(location.search).get('mapa')==='1' && notes.length && typeof mostrarMapa==='function'){
+    mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph});
+    return;
+  }
   if(!isReceiver)window.addEventListener('keydown',key,true);
   Reveal.initialize({
     width:1600,height:900,center:false,margin:0,minScale:.05,maxScale:5,
@@ -373,8 +390,9 @@
   }).then(()=>{
     Reveal.on('slidechanged',e=>{
       switchVoice(-1);
-      const trigger=scheduled[e.currentSlide.id]??(e.currentSlide.id==='referencias' && e.previousSlide?.id==='escolha'?'0':'');
+      const trigger=scheduled[e.currentSlide.id]??'';
       if(trigger!=='' && !e.currentSlide.classList.contains('phase'))switchVoice(Number(trigger));
+      if(e.currentSlide.id==='resposta')showReturn(0);
       if(e.currentSlide.id==='simulacao'){swap(0,false);requestAnimationFrame(()=>positionLine())}
       refresh();
     });
@@ -382,6 +400,6 @@
     document.fonts.ready.then(()=>positionLine());
     Reveal.on('resize',()=>positionLine());
     Reveal.on('fragmentshown',()=>refresh());Reveal.on('fragmenthidden',()=>refresh());
-    window.addEventListener('beforeprint',()=>{switchVoice(-1);swap(0,false)});
+    window.addEventListener('beforeprint',()=>{switchVoice(-1);swap(0,false);showReturn(0)});
   });
 })();
