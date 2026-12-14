@@ -9,7 +9,7 @@ const slides = [...html.matchAll(/<section id="([^"]+)" data-seconds="(\d+)"[^>]
   .map(([,id,duration,content]) => ({id, seconds:Number(duration), content}));
 
 test('Cada fase tem uma abertura e o debate começa aos 35 minutos', () => {
-  assert.equal(slides.length, 25);
+  assert.equal(slides.length, 26);
   assert.equal(new Set(slides.map(s => s.id)).size, slides.length);
   let clock = 0;
   const starts = new Map();
@@ -26,23 +26,40 @@ test('Cada fase tem uma abertura e o debate começa aos 35 minutos', () => {
   assert.equal(clock, 45*60);
 });
 
-for(const [number,id,count] of [[16,'repeticao',5]]){
-  test('As etapas de '+id+' têm imagem, texto alternativo e avanço em ordem', () => {
-    const slide = slides[number-1];
-    assert.equal(slide.id, id);
-    const images = [...slide.content.matchAll(/<img([^>]*)src="([^"]+)" alt="([^"]+)"/g)];
-    assert.equal(images.length, count);
-    for (const [index,[,attrs,src,alt]] of images.entries()){
-      assert.ok(alt.trim().length);
-      assert.equal(src, 'assets/diagramas/'+id+'/'+index+'.png');
-      const png = readFileSync(join(root,src));
-      assert.equal(png.subarray(1,4).toString(), 'PNG');
-      assert.equal(png.readUInt32BE(16)*9, png.readUInt32BE(20)*16);
-      if(index) assert.ok(attrs.includes('data-fragment-index="'+(index-1)+'"'));
-      else assert.doesNotMatch(attrs, /fragment/);
-    }
-  });
-}
+test('Os diagramas vetoriais têm descrição, sem depender de imagens rasterizadas', () => {
+  for (const id of ['ontologia','grafo','camadas','loop','estados','repeticao','virtual']) {
+    const {content} = slides.find(s => s.id === id);
+    assert.match(content, /<svg [^>]*viewBox="[^"]+"[^>]*role="img"[^>]*aria-label="[^"]+"/, id);
+    assert.doesNotMatch(content, /\.png/);
+  }
+  const {content} = slides.find(s=>s.id==='repeticao');
+  const steps = [...content.matchAll(/data-fragment-index="(\d+)"/g)].map(m=>Number(m[1]));
+  assert.deepEqual([...new Set(steps)], [0,1,2,3]);
+});
+
+test('Os morphs mantêm a referência visual entre telas vizinhas', () => {
+  for (const [first, next, key] of [
+    ['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
+    ['abordagem','loop','agent-hub'],['api','contrato','order-key'],
+    ['estados','repeticao','wallet']
+  ]) {
+    const i=slides.findIndex(s=>s.id===first);
+    assert.equal(slides[i+1].id,next);
+    const groups=[i,i+1].map(n=>{
+      assert.ok(slides[n].content.includes('data-id="'+key+'"'));
+      const attrs = new RegExp('<section id="'+slides[n].id+'"[^>]+>').exec(html)[0];
+      assert.match(attrs,/ data-auto-animate /);
+      return attrs.match(/data-auto-animate-id="([^"]+)"/)[1];
+    });
+    assert.equal(groups[0],groups[1]);
+  }
+  for (const id of ['chamada','loop']) {
+    const {content}=slides.find(s=>s.id===id);
+    const ranges=content.match(/data-line-numbers="([^"]+)"/)[1].split('|');
+    const steps=new Set([...content.matchAll(/data-fragment-index="(\d+)"/g)].map(m=>m[1]));
+    assert.equal(ranges.length,steps.size+1);
+  }
+});
 
 const embedded = html.match(/<script id="roteiro" type="application\/json">([\s\S]*?)<\/script>/);
 test('O link público contém todas as falas, na ordem e nos tempos dos slides', () => {
