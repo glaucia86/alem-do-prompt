@@ -39,7 +39,8 @@ test('Os diagramas vetoriais têm descrição, sem depender de imagens rasteriza
 
 test('Os morphs mantêm a referência visual entre telas vizinhas', () => {
   for (const [first, next, key] of [
-    ['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
+    ['inicio','conceito','orbit'],['chamada','busca','phone'],
+    ['revisao','perguntas','return'],['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
     ['abordagem','loop','agent-hub'],['api','contrato','order-key'],
     ['estados','repeticao','wallet']
   ]) {

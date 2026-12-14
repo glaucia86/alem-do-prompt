@@ -34,6 +34,8 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 | [26:00–35:00](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 20–25 | Alexandre Nascimento | Quando formalizar, grafo virtual, MCP, Olív-IA, deploy e teste final |
 | [35:00–45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 26 | Os três | Perguntas e discussão de um exemplo da plateia |
 
+As passagens de voz acompanham a seta para a direita. No fim da arquitetura, o círculo do agente abre a parte de Pedro. Na saída da tabela de testes, o indicador de página abre a conclusão de Alexandre. Depois do último teste do pedido 42, o Q volta com os três palestrantes. Use **M** para voltar a qualquer trecho. O movimento pode ser reduzido nas preferências de acessibilidade do sistema.
+
 O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) permite percorrer as prévias, ler a fala de cada slide, conferir os tempos, consultar as transições e abrir o apoio técnico. O botão **Imprimir** prepara uma cópia de leitura das falas. Para incluir uma seção de apoio na impressão, expanda-a antes de imprimir.
 
 ### Diagramas e transições
@@ -123,7 +125,7 @@ O caso adapta uma discussão de Frank Coyle sobre um agente que confunde o compr
 - [Wang et al., Ontology Based Context Modeling and Reasoning Using OWL](https://doi.org/10.1109/PERCOMW.2004.1276898) e [W3C, OWL 2](https://www.w3.org/TR/owl-overview/).
 - W3C sobre [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/), [RDF Schema](https://www.w3.org/TR/rdf-schema/), [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/) e [SHACL](https://www.w3.org/TR/shacl/).
 - [SQLite UPSERT](https://www.sqlite.org/lang_upsert.html) e [AWS Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) sobre operações idempotentes.
-- [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/).
+- [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. O fone vermelho e prata é uma ilustração gerada para o exemplo fictício do pedido 42. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/).
 - [Reveal.js](https://github.com/hakimel/reveal.js/releases/tag/6.0.2) sob [licença MIT](vendor/reveal/LICENSE). Fontes [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt), [IBM Plex Sans](assets/fonts/IBMPlexSans-OFL.txt) e [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) sob a SIL Open Font License. As marcas e os retratos pertencem a seus respectivos titulares.
 
 ## Conferência visual
