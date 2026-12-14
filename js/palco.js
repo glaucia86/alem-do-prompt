@@ -6,7 +6,7 @@
   const slides = $$('.slides > section');
   const pad = n => String(n).padStart(2,'0');
   const esc = str => String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const team=[
     {name:'Glaucia Lemos',role:'Software Engineer e AI Solutions Engineer',initials:'GL',photo:'assets/images/glaucia.jpg'},
     {name:'Pedro Mello',role:'Gerente de Desenvolvimento',initials:'PM',photo:''},
@@ -146,6 +146,10 @@
       spans.forEach((span,n)=>{
         const active=steps[index]?.some(matches=>matches(n+1));
         span.className=active?'focusline':'muteline';
+        if (slide.id==='loop') {
+          const pending=steps.slice(index+1).some(group=>group.some(matches=>matches(n+1)));
+          span.classList.toggle('pending',pending);
+        }
       });
     };
     programs.set(slide,focus);
@@ -159,10 +163,10 @@
     const index=step ?? progress(slide);
     const status=Compensacao.testarEntrega(index);
     const next={
-      REVISAR:'O agente pede confirmação da assinatura.',
-      DISPENSADA:'O agente explica por que a multa foi dispensada.',
-      AUTORIZADA:'Papel e alçada válidos. Falta confirmar o crédito.',
-      REPETIDO:'O agente informa o crédito que a carteira já confirmou.'
+      REVISAR:'Confirmar assinatura.',
+      DISPENSADA:'Dispensa válida para E12.',
+      AUTORIZADA:'Falta a confirmação da carteira.',
+      REPETIDO:'A carteira já confirmou o crédito.'
     };
     const route=$('#routeE12',slide);
     if(route.textContent===status)return;
@@ -332,7 +336,7 @@
     else if(k==='0')action=()=>switchVoice(-1);
     else if(k==='r'&&s?.classList.contains('diagram'))action=()=>{
       const steps=$$('.fragment',s);
-      Reveal.slide(slides.indexOf(s),0,steps.every(el=>el.classList.contains('visible'))?-1:steps.length-1);
+      Reveal.slide(slides.indexOf(s),0,steps.every(el=>el.classList.contains('visible'))?-1:Math.max(...steps.map(el=>Number(el.dataset.fragmentIndex))));
       refresh();
     };
     else if(k==='d'&&['simulacao','resposta'].includes(s?.id))action=cycleDemo;
@@ -458,6 +462,13 @@
         measure:node=>node.getBoundingClientRect(),
         styles:['background-color','border-color','border-radius','color']
       };
+      // O ID se move antes da assinatura crescer para não cruzar o nome da função.
+      if (['order-key','operation','end'].includes(id)) {
+        const first=(id!=='operation') === (to.id==='contrato');
+        options.duration=first ? .52 : .63;
+        options.delay=first ? 0 : .14;
+        if (id==='end') {options.duration=.39; options.delay=first ? 0 : .38}
+      }
       return {from:previous.get(id),to:el,options};
     });
   }
@@ -470,6 +481,8 @@
     autoAnimateUnmatched:true,disableLayout:false,overview:true,keyboard:true,touch:true,
     help:true,showNotes:false,plugins:hasHTTP ? [RevealNotes] : []
   }).then(()=>{
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    motion.addEventListener('change',()=>{reduced=motion.matches;Reveal.configure({autoAnimate:!reduced})});
     Reveal.on('slidechanged',e=>{
       switchVoice(-1);
       const trigger=scheduled[e.currentSlide.id]??'';
