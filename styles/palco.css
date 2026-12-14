@@ -241,3 +241,46 @@ body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antia
 #testes th {font:500 28px/1.28 var(--mono);color:var(--muted)}
 #testes td, #testes th {padding:18px 0;text-align:left;border-bottom:2px solid var(--line)}
 #testes td:last-child {width:39%;color:var(--accent);font-weight:600}
+
+/* Volta ao teste do começo da palestra. */
+.trade h3 {font-size:48px}
+.trade .diagram-stage {margin-top:10px}
+.cost-case .strap {gap:45px}
+.cost-case .terms {font-size:34px}
+.cost {min-height:310px}
+.cost h3 {font-size:70px}
+.cost .caption {margin-top:23px}
+.cost .hero-stat {font-size:162px;color:var(--accent)}
+.question-line {display:flex;align-items:center;gap:32px;justify-content:space-between}
+.question-line code {font-size:32px}
+.question-line code b {font-weight:500;margin-left:12px}
+.voices {gap:22px;justify-content:space-between}
+.voices > div {gap:20px}
+.voices .portrait {width:88px;height:88px;font-size:36px}
+.voices b {font-size:33px;letter-spacing:-.032em;display:block}
+.voices span {letter-spacing:-.025em}
+.final-test {--cols: 44% 1fr}
+.final-test > div:first-child {display:grid;gap:50px}
+.final-test .claim {font-size:52px}
+.final-test .claim svg {vertical-align:middle;margin:0 15px}
+.final-test .hero-stat {font-size:178px;color:var(--accent);display:block;margin-top:15px}
+.reveal .finish h2 {font-size:82px;max-width:1260px}
+.links {display:flex;gap:40px;align-items:center;font:500 var(--small) var(--mono);letter-spacing:-.02em}
+.links a:last-child {margin-left:auto}
+
+.voices > div {flex-shrink:0;gap:15px}
+.voices b {font-size:30px}
+.voices .portrait {width:74px;height:74px;font-size:30px}
+.cost-case .ask {display:none}
+@media screen {
+  html:not(.mapa) #qwantyco:not(:has(.fragment.visible)) .ask {
+    display:block;font:700 92px/1.12 var(--display);letter-spacing:-.045em;width:90%;position:absolute;top:43%
+  }
+  html:not(.mapa) #qwantyco:not(:has(.fragment.visible)) .cost {visibility:hidden}
+}
+#api [data-id="operation"] {grid-column:1 / 4;width:max-content}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .reveal [data-auto-animate="running"] [data-auto-animate-target="unmatched"] {
+    transition:opacity .27s ease .46s;
+  }
+}
