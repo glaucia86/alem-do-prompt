@@ -4,11 +4,13 @@
 
 Tech Leads Club, 17 de dezembro de 2026. Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco. São 35 minutos de palestra e 10 minutos de perguntas.
 
-**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 25 slides com as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Guia de segunda-feira](GUIA.md)**
+**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 25 slides com as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Testes e referências](GUIA.md)**
 
-Uma proposta de crédito passa na validação de tipos e indica a pessoa errada. A palestra começa nesse erro e acompanha uma decisão de compensação que depende de CRM, faturamento, Suporte e Contratos. No final, a mesma pergunta aparece em um deploy. **A aprovação vale para qual commit?**
+**O que um agente de IA precisa saber antes de agir?** A chamada de reembolso passa na validação de tipos e aponta para quem atendeu o pedido. A venda identifica outra pessoa como compradora. O caso seguinte exige conciliar CRM, Faturamento, Suporte e Contratos para saber a quem cabe uma compensação e se ela ainda é devida.
 
-As duas simulações usam dados fictícios e rodam localmente. As propostas e as falas do agente são exemplos fixos. O código executa as verificações sem chamar uma LLM nem movimentar dinheiro. O cenário corporativo e os diagramas foram criados para ensino.
+A [ontologia](https://glaucia86.github.io/alem-do-prompt/#/ontologia) define a relação que importa. O [grafo](https://glaucia86.github.io/alem-do-prompt/#/grafo) liga as entidades concretas. A [ontologia de contexto](https://glaucia86.github.io/alem-do-prompt/#/semantica) explicita quais circunstâncias podem alterar a decisão. No [ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop), o serviço consulta os fatos atuais, aplica a política e devolve o resultado que orienta a próxima ação.
+
+As simulações usam dados fictícios e rodam localmente. As propostas e as falas do agente são exemplos fixos. O código executa as verificações sem chamar uma LLM nem movimentar dinheiro. O cenário corporativo e os diagramas foram criados para ensino.
 
 ## Assistir
 
@@ -29,7 +31,7 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 | [00:00–06:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1–5 | Glaucia Lemos | O JSON válido, o papel errado, RAG e o teste de texto para SQL |
 | [06:00–14:00](https://glaucia86.github.io/alem-do-prompt/#/cliente) | 6–10 | Glaucia Lemos | Cliente em quatro sistemas, ontologia, grafo, contexto e arquitetura |
 | [14:00–26:00](https://glaucia86.github.io/alem-do-prompt/#/abordagem) | 11–18 | Pedro Mello | Loop, interceptação, contrato, estados, idempotência, retorno e testes |
-| [26:00–35:00](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 19–24 | Alexandre Nascimento | Formalização, grafo virtual, MCP, o custo do atraso, PR e guia |
+| [26:00–35:00](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 19–24 | Alexandre Nascimento | Quando formalizar, grafo virtual, MCP, Olív-IA, deploy e teste final |
 | [35:00–45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 25 | Os três | Perguntas e discussão de um exemplo da plateia |
 
 O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) permite percorrer as prévias, ler a fala de cada slide, conferir os tempos, consultar as transições e abrir o apoio técnico. O botão **Imprimir** prepara uma cópia de leitura das falas. Para incluir uma seção de apoio na impressão, expanda-a antes de imprimir.
@@ -52,7 +54,18 @@ No [slide 13](https://glaucia86.github.io/alem-do-prompt/#/simulacao), clique no
 | Sem comprador | Revisar | Falta a relação necessária para identificar o destino. |
 | Já creditado | Encerrar | A carteira já recebeu o lançamento. |
 
+No [slide 15](https://glaucia86.github.io/alem-do-prompt/#/estados), avance três vezes com a seta para a direita. A chamada do agente para a entrega E12 fica igual. A função [avaliarCompensacao](exemplos/compensacao.js) executa a política nos quatro cenários.
+
+| O que o serviço conseguiu verificar | Retorno | Próximo passo do agente |
+| --- | --- | --- |
+| Falta confirmação da assinatura. | `REVISAR` | Solicitar verificação. |
+| A dispensa vale para E12. | `DISPENSADA` | Explicar por que não há multa. |
+| A ausência de dispensa foi confirmada e o Financeiro aprovou a versão atual. | `AUTORIZADA` | Aguardar a confirmação da carteira antes de afirmar que houve crédito. |
+| Uma nova tentativa encontra o lançamento. | `REPETIDO` | Informar o crédito existente e encerrar. |
+
 No [slide 17](https://glaucia86.github.io/alem-do-prompt/#/resposta), use **D** para comparar quatro retornos da mesma ferramenta. O agente pode informar um crédito existente, pedir revisão, aguardar a confirmação do registro ou interromper a ação por falta de acesso.
+
+No [slide 24](https://glaucia86.github.io/alem-do-prompt/#/revisao), peça à plateia que preveja o destino dos R$ 100 antes de cada avanço. Ao trocar Bruno por Bia no atendimento, Ana continua sendo a destinatária. Ao trocar a compradora por Clara em outra venda simulada, o destino passa a ser Clara. A seta para a esquerda refaz cada etapa.
 
 Em [decisao.js](js/decisao.js), `decidir` verifica a proposta completa. Na segunda interface, `preparar` recebe o ID e usa o registro confiável e o contexto de acesso fornecidos pelo serviço. Em produção, o servidor precisa resolver esses dados, revalidar as condições de escrita e impor unicidade na carteira. O código no navegador serve para explorar a política.
 
@@ -89,6 +102,7 @@ Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e 
 | 0 | Ocultar a vinheta |
 | R | Mostrar ou reiniciar o diagrama no slide 16 |
 | D | Alternar cenários nos slides 13 e 17 |
+| ← e → | Percorrer os diagramas e os testes dos slides 15 e 24 |
 | Shift + S | Abrir a janela nativa do Reveal.js quando servido por HTTP |
 
 Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Os slides 23 e 25 mostram os três participantes juntos. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase e os dois retratos coletivos.

@@ -7,7 +7,7 @@
 <title>Além do Prompt, Tech Leads Club</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" media="screen" href="vendor/reveal/reveal.css">
-<link rel="stylesheet" href="styles/keynote.css?v=b0b0d4c5ea">
+<link rel="stylesheet" href="styles/keynote.css?v=b5585411ac">
 </head>
 <body>
 <main class="reveal" aria-label="Além do Prompt">
@@ -31,7 +31,7 @@
     <div class="marquee"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span>Tech Leads Club</span></div>
     <div class="phase-mark">01 <i></i> 03</div>
     <h2>Conceito</h2>
-    <p class="phase-topic">Quando um JSON válido<br>pode causar um erro?</p>
+    <p class="phase-topic">O que o agente precisa<br>saber antes de agir?</p>
     <div class="phase-speaker">
       <div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div>
       <div><strong>Glaucia Lemos</strong><span>AI Solutions Engineer · Qwantyco</span></div>
@@ -39,35 +39,35 @@
   </div>
 </section>
 
-<section id="chamada" data-seconds="110" class="paper" data-title="Você executaria esta chamada?">
+<section id="chamada" data-seconds="110" class="scene case" data-title="Você executaria esta chamada?">
   <div class="face">
-    <h2>Você executaria esta chamada?</h2>
-    <p class="lede">A loja devolve R$ 100 na carteira de quem comprou o fone do pedido 42.</p>
-    <div class="split firstcall">
-      <div><div class="label">Proposta da LLM</div>
-        <pre>reembolsar({
+
+    <img class="phones" src="assets/images/fone.webp" alt="Fone azul do pedido 42">
+    <div class="label">Proposta do agente &nbsp; / &nbsp; Pedido 42</div>
+    <h2>Você executaria<br>esta chamada?</h2>
+    <pre>reembolsar({
   pedido: <em>42</em>,
   destinatario: <em>"bruno"</em>,
   centavos: <em>10000</em>
 })</pre>
-      </div>
-      <div><div class="label">Tipos&nbsp; / &nbsp;Zod ou Pydantic</div>
-        <h3>Passou</h3><p>O pedido e o valor são inteiros positivos. O destinatário é uma string válida.</p></div>
-    </div>
-    <p class="bottom verdict fragment" data-fragment-index="0"><b>Bruno atendeu. Ana comprou.</b> Qual teste distingue esses dois papéis?</p>
+    <p class="schema"><svg viewBox="0 0 96 96" width="47" height="47" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--mint)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="48" r="35"/><path d="M29 49l13 13 25-28"/></g></svg> Tipos válidos <span> Zod / Pydantic</span></p>
+    <p class="bottom fragment" data-fragment-index="0">Bruno atendeu. <b>Ana comprou.</b></p>
   </div>
 </section>
 
-<section id="busca" data-seconds="90" data-title="Que informação faltou à LLM?">
+<section id="busca" data-seconds="90" class="scene paper" data-title="O que faltou ao agente?">
   <div class="face">
-    <h2>Que informação faltou à LLM?</h2>
-    <p class="lede">O RAG combina recuperação de informações e geração de texto. A busca trouxe dois trechos.</p>
-    <div class="records">
-      <div><span>Política da loja</span><p>O crédito vai para <b>quem fez a compra</b>.</p></div>
-      <div><span>Chamado de suporte</span><p><b>Bruno</b> registrou a devolução do pedido 42.</p></div>
-      <div class="fragment" data-fragment-index="0"><span>Consulta a Vendas</span><p><b>Ana</b> fez o pedido 42.</p></div>
+    <div class="label">RAG &nbsp; / &nbsp; Dois trechos recuperados</div><h2>O que faltou ao agente?</h2>
+    <div class="evidence-pair">
+      <div><svg viewBox="0 0 96 96" width="85" height="85" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 8h39l18 18v61H20zM57 10v19h18M32 30h11M32 42h32M32 53h19"/><path d="M30 74q14-20 14-9l-3 11 9-6 5 3 11-2"/></g></svg><div><small>Política da loja</small><p>O crédito vai para<br><b>quem comprou.</b></p></div></div>
+      <div><svg viewBox="0 0 96 96" width="85" height="85" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 31a6 6 0 0 1 6-6h68a6 6 0 0 1 6 6v9a9 9 0 0 0 0 18v9a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6v-9a9 9 0 0 0 0-18zM60 26v8m0 11v8m0 11v8M23 42h21m-21 12h12"/></g></svg><div><small>Chamado do Suporte</small><p><b>Bruno</b> registrou<br>a devolução.</p></div></div>
     </div>
-    <p class="bottom">A política define quem deve receber. Que registro identifica essa pessoa?</p>
+    <div class="slip">
+      <small>Vendas &nbsp; / &nbsp; Pedido 42</small>
+      <p>1 fone <span>R$ 100</span></p>
+      <div class="customer"><small>Quem comprou?</small><strong class="fragment" data-fragment-index="0">Ana</strong></div>
+      <i class="barcode" aria-hidden="true"></i>
+    </div>
   </div>
 </section>
 
@@ -76,83 +76,51 @@
     <div class="label">Texto para SQL &nbsp; / &nbsp; Experimento de Syed Humair</div>
     <h2>Se o SQL rodou, a resposta está certa?</h2>
     <div class="experiment">
-      <div><strong>11</strong><p>modelos receberam<br>a mesma pergunta.</p></div>
+      <div><strong>11</strong><p>modelos</p></div>
       <div><p>Como calcular a receita por cidade?</p>
-        <div class="fragment" data-fragment-index="0"><span>Sem consulta de exemplo</span><p>Quase todos erraram a resposta.</p></div>
+        <div class="fragment" data-fragment-index="0"><span>Sem consulta de exemplo</span><p>Quase todos erraram.</p></div>
         <div class="fragment" data-fragment-index="1"><span>Com consulta de exemplo</span><p>Quase todos acertaram.</p></div>
       </div>
     </div>
-    <p class="bottom"><a target="_blank" rel="noopener" href="https://github.com/syedair/youtube-content/tree/main/nvidia-auto-ontology#the-model-comparison">Guia do autor ↗</a> &nbsp; Uma pergunta sobre uma base de demonstração.</p>
+    <p class="bottom"><a target="_blank" rel="noopener" href="https://github.com/syedair/youtube-content/tree/main/nvidia-auto-ontology#the-model-comparison">Relato do autor ↗</a> &nbsp; Uma pergunta, uma base de teste.</p>
   </div>
 </section>
 
-<section id="cliente" data-seconds="105" class="cobalt" data-title="Quem é o cliente do contrato?">
+<section id="cliente" data-seconds="105" class="scene cobalt" data-title="Quem é o cliente Ipê?">
   <div class="face">
-    <div class="label">Caso fictício &nbsp; / &nbsp; Entrega E12 &nbsp; / &nbsp; 12 dias de atraso</div>
-    <h2>“Compense o cliente Ipê.”</h2>
-    <div class="origin">
-      <div><span>CRM</span><p>Grupo econômico</p><b>Grupo Ipê</b></div>
-      <div class="fragment" data-fragment-index="0"><span>ERP</span><p>CNPJ que recebeu a fatura</p><b>Filial Sul</b></div>
-      <div class="fragment" data-fragment-index="1"><span>Suporte</span><p>Usuária que abriu o chamado</p><b>Luísa</b></div>
-      <div class="fragment" data-fragment-index="2"><span>Contrato C9</span><p>Parte com direito à compensação</p><b>Qual delas?</b></div>
-    </div>
-    <p class="bottom fragment" data-fragment-index="2">A cláusula prevê multa após 10 dias de atraso, salvo aditivo assinado que a dispense.</p>
+    <div class="label">Pedido ao agente &nbsp; / &nbsp; Entrega fictícia E12 &nbsp; / &nbsp; 12 dias de atraso</div><h2>“Compense o cliente Ipê.”</h2><svg class="schematic " viewBox="0 0 1424 424" width="1424" height="424" role="img" aria-label="Cliente pode designar o Grupo Ipê no CRM, a Filial Sul no ERP ou Luísa no Suporte.">
+      <path class="trace" pathLength="1" d="M712 12V27Q712 53 685 53H267Q241 53 241 79V106" fill="none" stroke="var(--pale)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(241 106) rotate(90)" stroke="var(--pale)" stroke-width="4" stroke-linejoin="round" fill="none"/><g transform="translate(182 126) scale(1.2292)" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 84h84M13 83V35h26m0 48V12h34v71M73 44h11v39M22 47h7m-7 12h7m-7 12h7M50 25h12M50 37h12M50 50h12M50 63h12M53 83V73h6v10"/></g><text x="241" y="283" fill="var(--pale)" text-anchor="middle" font-size="28" class="mono">CRM</text><text x="241" y="350" fill="var(--ink)" text-anchor="middle" font-size="59" font-weight="700">Grupo Ipê</text><text x="241" y="402" fill="var(--pale)" text-anchor="middle" font-size="34">Grupo econômico</text><g class="fragment " data-fragment-index="0"><path class="trace" pathLength="1" d="M712 12L712 106" fill="none" stroke="var(--pale)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(712 106) rotate(90.0)" stroke="var(--pale)" stroke-width="4" stroke-linejoin="round" fill="none"/><g transform="translate(653 126) scale(1.2292)" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 83h72M18 81V48m60 0v33M10 36l9-20h58l9 20v4a9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0zM29 40l5-23m14 23V17m19 23-5-23M31 80V60h14v21m10-21h12v10H55Z"/></g><text x="712" y="283" fill="var(--pale)" text-anchor="middle" font-size="28" class="mono">ERP</text><text x="712" y="350" fill="var(--ink)" text-anchor="middle" font-size="59" font-weight="700">Filial Sul</text><text x="712" y="402" fill="var(--pale)" text-anchor="middle" font-size="34">CNPJ faturado</text></g><g class="fragment " data-fragment-index="1"><path class="trace" pathLength="1" d="M712 12V27Q712 53 739 53H1157Q1183 53 1183 79V106" fill="none" stroke="var(--pale)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(1183 106) rotate(90)" stroke="var(--pale)" stroke-width="4" stroke-linejoin="round" fill="none"/><g transform="translate(1124 126) scale(1.2292)" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="31" r="18"/><path d="M15 81c0-16 14-25 33-25s33 9 33 25Z"/></g><text x="1183" y="283" fill="var(--pale)" text-anchor="middle" font-size="28" class="mono">Suporte</text><text x="1183" y="350" fill="var(--ink)" text-anchor="middle" font-size="59" font-weight="700">Luísa</text><text x="1183" y="402" fill="var(--pale)" text-anchor="middle" font-size="34">Autora do chamado</text></g>
+    </svg><p class="bottom fragment" data-fragment-index="2"><b>Contrato C9</b> &nbsp; Multa acima de 10 dias de atraso, salvo dispensa assinada.</p>
   </div>
 </section>
 
-<section id="ontologia" data-seconds="110" class="lesson" data-title="O que é uma ontologia?">
+<section id="ontologia" data-seconds="110" class="scene concept" data-title="O que é uma ontologia?">
   <div class="face">
-    <h2>O que é uma ontologia?</h2>
-    <p class="definition">Uma ontologia define os <b>conceitos</b> de um domínio, as <b>relações</b> entre eles e o que podemos <b>inferir</b> dessas relações.</p>
-    <div class="phrase">
-      <div><span>Sujeito</span><strong>Um contrato</strong></div>
-      <div><span>Predicado</span><strong>cobre</strong></div>
-      <div><span>Objeto</span><strong>uma filial</strong></div>
-    </div>
-    <div class="entail fragment" data-fragment-index="0">
-      <span>Axioma do exemplo</span><p>Se o contrato cobre a filial, ela é <b>beneficiária</b>.</p>
-    </div>
+    <h2>O que é uma ontologia?</h2><p class="lede">Um modelo que define <b>conceitos</b>, <b>relações</b> e o que podemos <b>inferir</b> deles.</p><svg class="schematic " viewBox="0 0 1424 356" width="1424" height="356" role="img" aria-label="Sujeito, um contrato. Predicado, cobre. Objeto, uma filial.">
+      <text x="238" y="48" fill="var(--dim)" text-anchor="middle" font-size="27" class="mono">Sujeito</text><text x="712" y="48" fill="var(--dim)" text-anchor="middle" font-size="27" class="mono">Predicado</text><text x="1186" y="48" fill="var(--dim)" text-anchor="middle" font-size="27" class="mono">Objeto</text><g transform="translate(154 92) scale(1.7500)" stroke="var(--hi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 8h39l18 18v61H20zM57 10v19h18M32 30h11M32 42h32M32 53h19"/><path d="M30 74q14-20 14-9l-3 11 9-6 5 3 11-2"/></g><g transform="translate(1102 92) scale(1.7500)" stroke="var(--hi)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 83h72M18 81V48m60 0v33M10 36l9-20h58l9 20v4a9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0zM29 40l5-23m14 23V17m19 23-5-23M31 80V60h14v21m10-21h12v10H55Z"/></g><path class="trace" pathLength="1" d="M384 186L1030 186" fill="none" stroke="var(--hi)" stroke-width="5"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(1030 186) rotate(0.0)" stroke="var(--hi)" stroke-width="5" stroke-linejoin="round" fill="none"/><circle cx="384" cy="186" r="8" fill="var(--hi)"/><text x="711" y="158" fill="var(--hi)" text-anchor="middle" font-size="60" font-weight="700">cobre</text><text x="238" y="326" fill="var(--ink)" text-anchor="middle" font-size="55" font-weight="700">Um contrato</text><text x="1186" y="326" fill="var(--ink)" text-anchor="middle" font-size="55" font-weight="700">uma filial</text>
+    </svg><p class="bottom fragment" data-fragment-index="0">Neste modelo, a filial coberta é <b>beneficiária do contrato.</b></p>
   </div>
 </section>
 
-<section id="grafo" data-seconds="85" class="lesson" data-title="O que é um grafo de conhecimento?">
+<section id="grafo" data-seconds="85" class="scene kg" data-title="O que é um grafo de conhecimento?">
   <div class="face">
-    <h2>O que é um grafo de conhecimento?</h2>
-    <p class="lede">Um <i>knowledge graph</i> liga entidades por relações. Os IDs unem fatos de sistemas diferentes.</p>
-    <div class="relations">
-      <div><strong>Grupo Ipê <small>G1</small></strong><span>inclui</span><strong>Filial Sul <small>F2</small></strong></div>
-      <div class="fragment" data-fragment-index="0"><strong>Luísa <small>U7</small></strong><span>representa</span><strong>Filial Sul <small>F2</small></strong></div>
-      <div class="fragment" data-fragment-index="1"><strong>Contrato <small>C9</small></strong><span>cobre</span><strong>Filial Sul <small>F2</small></strong></div>
-    </div>
-    <p class="bottom fragment" data-fragment-index="1">O contrato cobre a <b>Filial Sul</b>. Falta conferir a cláusula e o aditivo.</p>
+    <h2>O que é um grafo de conhecimento?</h2><p class="lede">O grafo conecta entidades identificadas por meio de relações.</p><svg class="schematic " viewBox="0 0 1424 510" width="1424" height="510" role="img" aria-label="G1 inclui F2. Luísa representa F2. Só o contrato C9 cobre a Filial Sul, F2.">
+      <circle cx="1050" cy="260" r="224" fill="var(--solid)"/><g transform="translate(957 136) scale(1.9375)" stroke="var(--on)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 83h72M18 81V48m60 0v33M10 36l9-20h58l9 20v4a9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0zM29 40l5-23m14 23V17m19 23-5-23M31 80V60h14v21m10-21h12v10H55Z"/></g><text x="1050" y="368" fill="var(--on)" text-anchor="middle" font-size="59" font-weight="700">Filial Sul</text><text x="1050" y="414" fill="var(--pale)" text-anchor="middle" font-size="29" class="mono">F2</text><g transform="translate(60 27) scale(1.0208)" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 84h84M13 83V35h26m0 48V12h34v71M73 44h11v39M22 47h7m-7 12h7m-7 12h7M50 25h12M50 37h12M50 50h12M50 63h12M53 83V73h6v10"/></g><text x="181" y="73" fill="var(--ink)" text-anchor="start" font-size="43" font-weight="700">Grupo Ipê</text><text x="181" y="112" fill="var(--ink)" text-anchor="start" font-size="27" class="mono">G1</text><path class="trace" pathLength="1" d="M435 76H587Q689 76 739 127L827 179" fill="none" stroke="var(--dim)" stroke-width="3"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(827 179) rotate(30)" stroke="var(--dim)" stroke-width="3" stroke-linejoin="round" fill="none"/><text x="564" y="55" fill="var(--ink)" text-anchor="middle" font-size="36">inclui</text><g class="fragment " data-fragment-index="0"><g transform="translate(60 211) scale(1.0208)" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="31" r="18"/><path d="M15 81c0-16 14-25 33-25s33 9 33 25Z"/></g><text x="181" y="257" fill="var(--ink)" text-anchor="start" font-size="43" font-weight="700">Luísa</text><text x="181" y="296" fill="var(--ink)" text-anchor="start" font-size="27" class="mono">U7</text><path class="trace" pathLength="1" d="M435 260L804 260" fill="none" stroke="var(--dim)" stroke-width="3"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(804 260) rotate(0.0)" stroke="var(--dim)" stroke-width="3" stroke-linejoin="round" fill="none"/><text x="564" y="239" fill="var(--ink)" text-anchor="middle" font-size="36">representa</text></g><g class="fragment " data-fragment-index="1"><g transform="translate(60 395) scale(1.0208)" stroke="var(--hi)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 8h39l18 18v61H20zM57 10v19h18M32 30h11M32 42h32M32 53h19"/><path d="M30 74q14-20 14-9l-3 11 9-6 5 3 11-2"/></g><text x="181" y="441" fill="var(--hi)" text-anchor="start" font-size="43" font-weight="700">Contrato</text><text x="181" y="480" fill="var(--hi)" text-anchor="start" font-size="27" class="mono">C9</text><path class="trace" pathLength="1" d="M435 444H587Q689 444 739 393L827 341" fill="none" stroke="var(--hi)" stroke-width="6"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(827 341) rotate(-30)" stroke="var(--hi)" stroke-width="6" stroke-linejoin="round" fill="none"/><text x="564" y="423" fill="var(--hi)" text-anchor="middle" font-size="36" font-weight="700">cobre</text></g>
+    </svg><p class="bottom fragment" data-fragment-index="1">Qual relação identifica a beneficiária? &nbsp; <b>C9 cobre F2.</b></p>
   </div>
 </section>
 
-<section id="semantica" data-seconds="90" class="paper" data-title="Ontologia semântica ou de contexto?">
+<section id="semantica" data-seconds="90" class="scene paper meaning-time" data-title="Por que o agente precisa de contexto?">
   <div class="face">
-    <h2>“Ontologia semântica” ou “de contexto”?</h2>
-    <p class="lede">Uma ontologia de contexto também pode ter semântica formal.</p>
-    <div class="meaning">
-      <div><span>Semântica</span><h3>O que a relação<br>significa?</h3>
-        <p>Se C9 cobre F2, a filial é beneficiária desse contrato.</p></div>
-      <div class="fragment" data-fragment-index="0"><span>Ontologia de contexto</span><h3>Que circunstâncias<br>vamos modelar?</h3>
-        <p>Um aditivo tem status de assinatura, vigência e entregas a que se aplica.</p></div>
-    </div>
-    <p class="bottom fragment" data-fragment-index="1"><b>Contexto desta execução</b> &nbsp; O aditivo A3 se aplica à entrega E12. Já foi assinado?</p>
+    <h2>Por que o agente precisa de contexto?</h2><p class="lede">A <b>ontologia de contexto</b> descreve as circunstâncias que afetam a decisão.</p><svg class="schematic " viewBox="0 0 1424 465" width="1424" height="465" role="img" aria-label="A semântica define o significado. A ontologia de contexto descreve circunstâncias como vigência e assinatura. O momento da entrega está no intervalo previsto.">
+      <text x="50" y="95" fill="var(--hi)" text-anchor="start" font-size="30" class="mono">Semântica da relação</text><text x="50" y="168" fill="var(--ink)" text-anchor="start" font-size="50" font-weight="700">O que significa “cobre”?</text><text x="50" y="240" fill="var(--dim)" text-anchor="start" font-size="40">F2 é beneficiária de C9.</text><g class="fragment " data-fragment-index="0"><path class="trace" pathLength="1" d="M690 40L690 292" fill="none" stroke="var(--line)" stroke-width="3"/><text x="775" y="95" fill="var(--hi)" text-anchor="start" font-size="30" class="mono">Ontologia de contexto</text><text x="775" y="168" fill="var(--ink)" text-anchor="start" font-size="49" font-weight="700">Que condições importam?</text><text x="775" y="240" fill="var(--dim)" text-anchor="start" font-size="39">Assinatura, vigência e entrega.</text></g><g class="fragment " data-fragment-index="1"><path class="trace" pathLength="1" d="M45 390H1380" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(1380 390) rotate(0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><text x="45" y="362" fill="var(--ink)" text-anchor="start" font-size="28" class="mono">Dispensa A3</text><circle cx="312" cy="390" r="10" fill="var(--hi)"/><text x="805" y="362" fill="var(--ink)" text-anchor="middle" font-size="28" class="mono">Entrega E12</text><circle cx="805" cy="390" r="11" fill="var(--hi)"/><circle cx="1228" cy="390" r="10" fill="var(--hi)"/><text x="312" y="445" fill="var(--dim)" text-anchor="middle" font-size="32">Início da vigência</text><text x="1228" y="445" fill="var(--dim)" text-anchor="middle" font-size="32">Fim</text></g>
+    </svg><p class="bottom fragment" data-fragment-index="1">Assinatura de A3 incerta. <b>O agente pede revisão.</b></p>
   </div>
 </section>
 
-<section id="camadas" data-seconds="90" class="layers-table" data-title="O que cabe à LLM e o que cabe ao serviço?">
+<section id="camadas" data-seconds="90" class="scene layers-table" data-title="Quem autoriza a compensação?">
   <div class="face">
-    <div class="label">Arquitetura neurossimbólica &nbsp; / &nbsp; Quatro responsabilidades</div>
-    <h2>Quem autoriza a compensação?</h2>
-    <table><thead><tr><th>Componente</th><th>O que responde</th><th>O que falta conferir</th></tr></thead><tbody>
-      <tr><td>RAG vetorial ou híbrido</td><td>Qual é a cláusula de atraso?</td><td>Versão e exceções aplicáveis</td></tr>
-      <tr class="fragment" data-fragment-index="0"><td>Camada semântica</td><td>Como contamos dias de atraso?</td><td>Que contrato cobre a entrega</td></tr>
-      <tr class="fragment" data-fragment-index="1"><td>Ontologia e grafo</td><td>Que parte o contrato C9 cobre?</td><td>Vigência e assinatura</td></tr>
-      <tr class="fragment" data-fragment-index="2"><td>Contexto e processo</td><td>Podemos lançar o crédito agora?</td><td>Acesso, estado e duplicidade</td></tr>
-    </tbody></table>
-    <p class="bottom fragment" data-fragment-index="2">A LLM interpreta o pedido. <b>O serviço verifica as condições antes de gravar.</b></p>
+    <div class="label">Arquitetura neurossimbólica</div><h2>Quem autoriza a compensação?</h2><table><thead><tr><th>Camada</th><th>Evidência ou decisão</th><th>O que conferir</th></tr></thead><tbody><tr><td><small>01</small>RAG</td><td>Cláusula de atraso</td><td>Versão aplicável</td></tr><tr class="fragment" data-fragment-index="0"><td><small>02</small>Camada semântica</td><td>12 dias corridos</td><td>Critério de contagem</td></tr><tr class="fragment" data-fragment-index="1"><td><small>03</small>Ontologia e grafo</td><td>C9 cobre F2</td><td>Papel da filial</td></tr><tr class="fragment" data-fragment-index="2"><td><small>04</small>Contexto e processo</td><td>Autorizar ou suspender</td><td>Assinatura, acesso e estado</td></tr></tbody></table><p class="bottom fragment" data-fragment-index="2">O agente propõe. <b>O serviço verifica antes de gravar.</b></p>
   </div>
 </section>
 
@@ -170,40 +138,39 @@
   </div>
 </section>
 
-<section id="loop" data-seconds="105" class="codeflow" data-title="Onde o agente pode alterar o sistema?">
+<section id="loop" data-seconds="105" class="scene codeflow" data-title="Onde o agente pode alterar o sistema?">
   <div class="face">
-    <h2>Onde o agente pode alterar o sistema?</h2>
-    <p class="lede">A LLM escolhe uma ferramenta. A aplicação controla a chamada e o retorno.</p>
-    <div class="program">
-      <div><code>while (restamPassos()) {</code><span>Limite de tentativas</span></div>
-      <div><code>  const p = await modelo(contexto)</code><span>Proposta</span></div>
-      <div><code>  if (!p.tool_use) return p.texto</code><span>Saída sem ação</span></div>
-      <div class="fragment" data-fragment-index="0"><code>  if (!preTool(p, sessão)) return revisar()</code><span>PreToolUse</span></div>
-      <div class="fragment" data-fragment-index="1"><code>  const r = await serviço.executar(p, sessão)</code><span>Decisão e escrita</span></div>
-      <div class="fragment" data-fragment-index="2"><code>  contexto.push(postTool(r))</code><span>PostToolUse</span></div>
-      <div><code>} return revisar()</code><span>Fim do limite</span></div>
-    </div>
-    <p class="bottom fragment" data-fragment-index="2">O controle após a chamada pode filtrar o retorno. <b>O crédito já pode ter ocorrido.</b></p>
+    <h2>Onde o agente pode alterar o sistema?</h2><div class="loop-body">
+     <div class="loop-code"><code><em>while</em> (restamPassos()) {</code>
+        <code>  p = modelo(contexto)</code>
+        <code>  if (!p.tool_use) return p.texto</code>
+        <code class="fragment" data-fragment-index="0">  if (!preTool(p)) return revisar()</code>
+        <code class="fragment execute" data-fragment-index="1">  r = serviço.executar(p, sessão)</code>
+        <code class="fragment" data-fragment-index="2">  contexto.push(postTool(r))</code>
+        <code>}</code><code>return revisar()</code>
+     </div><svg class="schematic " viewBox="0 0 500 607" width="500" height="607" role="img" aria-label="A LLM propõe, o pré-filtro intercepta, o serviço valida e pode escrever, e o retorno filtrado alimenta o próximo passo.">
+      <rect x="50" y="34" width="310" height="86" rx="44" fill="var(--bg)" stroke="var(--dim)" stroke-width="3"/><text x="205" y="90" fill="var(--ink)" text-anchor="middle" font-size="38" font-weight="700">LLM</text><path class="trace" pathLength="1" d="M205 120L205 184" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(205 184) rotate(90.0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><g class="fragment " data-fragment-index="0"><rect x="50" y="187" width="310" height="84" rx="9" fill="var(--bg)" stroke="var(--hi)" stroke-width="3"/><text x="205" y="240" fill="var(--hi)" text-anchor="middle" font-size="30" class="mono">PreToolUse</text><path class="trace" pathLength="1" d="M205 271L205 335" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(205 335) rotate(90.0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/></g><g class="fragment " data-fragment-index="1"><rect x="50" y="338" width="310" height="86" rx="9" fill="var(--solid)" stroke="var(--solid)" stroke-width="3"/><text x="205" y="394" fill="var(--on)" text-anchor="middle" font-size="39" font-weight="700">Serviço</text><path class="trace" pathLength="1" d="M205 424L205 488" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(205 488) rotate(90.0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/></g><g class="fragment " data-fragment-index="2"><rect x="50" y="491" width="310" height="84" rx="9" fill="var(--bg)" stroke="var(--hi)" stroke-width="3"/><text x="205" y="544" fill="var(--hi)" text-anchor="middle" font-size="30" class="mono">PostToolUse</text><path class="trace" pathLength="1" d="M360 533H418Q452 533 452 499V111Q452 77 418 77H369" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(369 77) rotate(180)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/></g>
+    </svg></div><p class="bottom fragment" data-fragment-index="2">O <b>PostToolUse</b> pode filtrar a resposta. O crédito já pode ter ocorrido.</p>
   </div>
 </section>
 
 <section id="simulacao" data-seconds="150" data-title="Três verificações antes do crédito" data-transition="fade">
   <div class="face">
     <h2>Três verificações antes do crédito</h2>
-    <p class="lede">Proposta para o pedido 42. A sessão tem acesso e o valor é de R$ 100.</p>
+    <p class="lede">Pedido 42 &nbsp; / &nbsp; R$ 100 &nbsp; / &nbsp; Sessão autorizada</p>
     <div class="options" role="group" aria-label="Cenário da demonstração">
       <i class="indicator" aria-hidden="true"></i>
       <button data-preset="0">Bruno</button><button data-preset="1">Ana</button>
       <button data-preset="2">Sem comprador</button><button data-preset="3">Já creditado</button>
-      <span>Tecla D para alternar</span>
+      <span>D para alternar</span>
     </div>
     <div class="split demo" aria-live="polite">
       <dl>
-        <div><dt>1 &nbsp; Tipo</dt><dd>“<span id="destino">Bruno</span>” é texto</dd></div>
-        <div><dt>2 &nbsp; Comprador do 42</dt><dd id="comprador">Ana</dd></div>
-        <div><dt>3 &nbsp; Crédito anterior</dt><dd id="anterior">Não</dd></div>
+        <div><dt><i>1</i> Tipo</dt><dd>“<span id="destino">Bruno</span>” é texto</dd></div>
+        <div><dt><i>2</i> Comprador</dt><dd id="comprador">Ana</dd></div>
+        <div><dt><i>3</i> Crédito anterior</dt><dd id="anterior">Não</dd></div>
       </dl>
-      <div class="outcome"><div class="label">Decisão do serviço</div><h3 id="route" data-state="DESTINO">Bloquear</h3><p id="detail">Bruno atendeu o chamado. Ana fez a compra.</p></div>
+      <div class="outcome"><div class="icons" aria-hidden="true"><svg viewBox="0 0 96 96" width="86" height="86" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="48" r="35"/><path d="M24 72l48-48"/></g></svg><svg viewBox="0 0 96 96" width="86" height="86" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="48" r="35"/><path d="M29 49l13 13 25-28"/></g></svg><svg viewBox="0 0 96 96" width="86" height="86" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="48" r="35"/><path d="M40 34v28m16-28v28"/></g></svg><svg viewBox="0 0 96 96" width="86" height="86" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 28L62 10v15m12 0h-54a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h54a8 8 0 0 0 8-8V34a9 9 0 0 0-8-9ZM85 44H65a10 10 0 0 0 0 20h20Z"/><circle cx="66" cy="54" r="1.5"/></g></svg></div><div class="label">Decisão do serviço</div><h3 id="route" data-state="DESTINO">Bloquear</h3><p id="detail">Bruno atendeu o chamado. Ana fez a compra.</p></div>
     </div>
     <p class="printdemo">Com Ana, a proposta pode seguir. Se faltar o comprador, a loja revisa o caso. Se já houver crédito, encerra a solicitação sem repetir a operação.</p>
   </div>
@@ -214,21 +181,15 @@
     <h2>Quais campos a LLM precisa enviar?</h2>
     <div class="apirow"><span>Proposta inicial</span><code>reembolsar({ <b class="retained">pedido: 42</b><i class="omit" style="font-style:normal">, destinatario: "bruno", centavos: 10000</i> })</code></div>
     <div class="apirow fragment" data-fragment-index="0"><span>Contrato para crédito integral</span><code>solicitarReembolso({ <b class="retained">pedido: 42</b> })</code></div>
-    <p class="bottom fragment" data-fragment-index="0">O serviço valida o acesso ao pedido e obtém o comprador e o valor na venda.</p>
+    <p class="bottom fragment" data-fragment-index="0">O serviço valida o acesso e consulta a venda.</p>
   </div>
 </section>
 
-<section id="estados" data-seconds="115" class="paper" data-title="Quem pode mudar o estado?">
+<section id="estados" data-seconds="115" class="scene paper" data-title="O agente já pode pedir o crédito?">
   <div class="face">
-    <div class="label">Contrato C9 &nbsp; / &nbsp; 12 dias de atraso &nbsp; / &nbsp; Filial Sul</div>
-    <h2>Quem pode mudar o estado?</h2>
-    <div class="machine" aria-label="A análise segue para revisão, dispensa ou autorização. Só a autorização permite registrar o crédito.">
-      <div><span>Em análise</span><i></i><small>assinatura incerta</small><i></i><b>Revisão</b></div>
-      <div class="fragment" data-fragment-index="0"><span>Em análise</span><i></i><small>dispensa assinada e vigente</small><i></i><b>Dispensada</b></div>
-      <div class="fragment" data-fragment-index="1"><span>Em análise</span><i></i><small>multa devida e aprovada</small><i></i><b>Autorizada</b></div>
-      <div class="fragment" data-fragment-index="2"><span>Autorizada</span><i></i><small>lançamento confirmado</small><i></i><b>Creditada</b></div>
-    </div>
-    <p class="bottom fragment" data-fragment-index="2"><b>RBAC</b> exige o papel de aprovador. &nbsp; <b>ABAC</b> confere a filial e a alçada.</p>
+    <div class="label">avaliarCompensacao("E12") &nbsp; / &nbsp; C9 cobre F2 &nbsp; / &nbsp; 12 dias de atraso</div><h2>O agente já pode pedir o crédito?</h2><svg class="schematic " viewBox="0 0 1424 495" width="1424" height="495" role="img" aria-label="Assinatura incerta leva à revisão, dispensa válida encerra a análise e aprovação autoriza. A carteira precisa confirmar a escrita.">
+      <rect x="14" y="197" width="285" height="106" rx="55" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="156" y="264" fill="var(--ink)" text-anchor="middle" font-size="42" font-weight="700">Em análise</text><path class="trace" pathLength="1" d="M299 250H343Q357 250 357 228V101Q357 79 379 79H763" fill="none" stroke="var(--dim)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(763 79) rotate(0)" stroke="var(--dim)" stroke-width="4" stroke-linejoin="round" fill="none"/><text x="561" y="50" fill="var(--dim)" text-anchor="middle" font-size="34">Assinatura incerta</text><rect x="773" y="36" width="274" height="86" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/><text x="910" y="92" fill="var(--ink)" text-anchor="middle" font-size="40" font-weight="700">Revisão</text><g class="fragment " data-fragment-index="0"><path class="trace" pathLength="1" d="M357 250L763 250" fill="none" stroke="var(--dim)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(763 250) rotate(0.0)" stroke="var(--dim)" stroke-width="4" stroke-linejoin="round" fill="none"/><text x="558" y="224" fill="var(--dim)" text-anchor="middle" font-size="34">Dispensa válida</text><rect x="773" y="207" width="274" height="86" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="910" y="264" fill="var(--ink)" text-anchor="middle" font-size="40" font-weight="700">Dispensada</text></g><g class="fragment " data-fragment-index="1"><path class="trace" pathLength="1" d="M299 250H343Q357 250 357 272V399Q357 421 379 421H763" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(763 421) rotate(0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="357" cy="250" r="8" fill="var(--hi)"/><text x="565" y="389" fill="var(--hi)" text-anchor="middle" font-size="34">Multa aprovada</text><rect x="773" y="378" width="274" height="86" rx="8" fill="var(--bg)" stroke="var(--hi)" stroke-width="3"/><text x="910" y="435" fill="var(--hi)" text-anchor="middle" font-size="40" font-weight="700">Autorizada</text></g><g class="fragment " data-fragment-index="2"><path class="trace" pathLength="1" d="M1047 421H1251Q1270 421 1270 401V307" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(1270 307) rotate(-90)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><text x="1270" y="136" fill="var(--hi)" text-anchor="middle" font-size="31">Lançamento</text><text x="1270" y="171" fill="var(--hi)" text-anchor="middle" font-size="31">confirmado</text><rect x="1135" y="205" width="270" height="90" rx="45" fill="var(--solid)" stroke="var(--solid)" stroke-width="3"/><text x="1270" y="265" fill="var(--on)" text-anchor="middle" font-size="39" font-weight="700">Creditada</text></g>
+    </svg><p class="bottom" aria-live="polite"><b id="routeE12">REVISAR</b> <span id="explainE12">O agente pede confirmação da assinatura.</span></p>
   </div>
 </section>
 
@@ -242,38 +203,39 @@
   </figure>
 </section>
 
-<section id="resposta" data-seconds="70" class="paper" data-title="O que o agente faz com o resultado?">
+<section id="resposta" data-seconds="70" class="scene paper" data-title="O que o agente pode afirmar?">
   <div class="face">
-    <h2>O que o agente faz com o resultado?</h2>
-    <p class="lede">A solicitação é a mesma. A resposta depende do que o serviço confirma.</p>
-    <div class="options" role="group" aria-label="Escolher cenário da ferramenta">
+    <h2>O que o agente pode afirmar?</h2><div class="options" role="group" aria-label="Escolher cenário da ferramenta">
       <button data-result="0">Já creditado</button>
       <button data-result="1">Sem confirmação</button>
       <button data-result="2">Elegível</button>
       <button data-result="3">Sem acesso</button>
       <span>D para alternar</span>
     </div>
-    <div class="dialogue" aria-live="polite">
-      <div><span>Agente solicita</span><code>solicitarReembolso({ pedido: 42 })</code></div>
-      <div><span>Serviço devolve</span><code id="toolResult"></code></div>
-      <div><span id="actionLabel"></span><p id="answerText"></p></div>
+
+    <div class="exchange" aria-live="polite">
+      <div><svg viewBox="0 0 96 96" width="109" height="109" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M16 42A33 33 0 0 1 76 28l7 11M61 37l22 2-2-22M80 54A33 33 0 0 1 20 68l-7-11M35 59l-22-2 2 22"/><circle cx="48" cy="48" r="9"/></g></svg><b>Agente</b></div>
+      <div class="traffic"><code>solicitarReembolso({ pedido: 42 })</code><svg class="schematic " viewBox="0 0 718 175" width="718" height="175" role="img" aria-label="Solicitação e retorno">
+      <path class="trace" pathLength="1" d="M15 32L700 32" fill="none" stroke="var(--dim)" stroke-width="3"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(700 32) rotate(0.0)" stroke="var(--dim)" stroke-width="3" stroke-linejoin="round" fill="none"/><path class="trace" pathLength="1" d="M700 145L15 145" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(15 145) rotate(180.0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/>
+    </svg><code id="toolResult"></code></div>
+      <div><svg viewBox="0 0 96 96" width="106" height="106" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M48 6l37 21v42L48 90 11 69V27zM11 27l37 21 37-21M48 48v42M29 17l38 21v16"/></g></svg><b>Serviço</b></div>
     </div>
-    <p class="bottom">Simulação local. Só uma confirmação da carteira permite afirmar que houve crédito.</p>
+    <div class="spoken"><span id="actionLabel"></span><p id="answerText"></p></div>
   </div>
 </section>
 
 <section id="testes" data-seconds="75" class="paper" data-title="O que deve mudar a decisão?">
   <div class="face">
     <h2>O que deve mudar a decisão?</h2>
-    <p class="lede">Cenário inicial. E12 atrasou 12 dias. O contrato cobre F2 e o Financeiro aprovou a multa.</p>
+    <p class="lede">E12 &nbsp; / &nbsp; 12 dias de atraso &nbsp; / &nbsp; Multa aprovada para F2</p>
     <table><thead><tr><th>Uma mudança por teste</th><th>Resultado esperado</th></tr></thead>
       <tbody>
-        <tr><td>Outra pessoa abre o chamado por F2.</td><td><span class="fragment" data-fragment-index="0">A filial continua sendo F2.</span></td></tr>
-        <tr><td>A3 dispensa a multa e tem assinatura válida.</td><td><span class="fragment" data-fragment-index="1">O serviço suspende o crédito.</span></td></tr>
-        <tr><td>O aprovador só tem alçada sobre F3.</td><td><span class="fragment" data-fragment-index="2">O serviço nega a operação.</span></td></tr>
-        <tr><td>A carteira já registrou a mesma operação.</td><td><span class="fragment" data-fragment-index="3">Não há segundo lançamento.</span></td></tr>
+        <tr><td>Muda quem abriu o chamado.</td><td><span class="fragment" data-fragment-index="0">Manter F2 como beneficiária</span></td></tr>
+        <tr><td>A3 dispensa a multa de E12.</td><td><span class="fragment" data-fragment-index="1">Dispensar a multa</span></td></tr>
+        <tr><td>Aprovador sem alçada sobre F2.</td><td><span class="fragment" data-fragment-index="2">Negar a operação</span></td></tr>
+        <tr><td>A carteira já registrou o crédito.</td><td><span class="fragment" data-fragment-index="3">Evitar duplicidade</span></td></tr>
       </tbody></table>
-    <p class="bottom fragment" data-fragment-index="3"><b>Para auditar</b> &nbsp; Fontes e versões, regra, aprovador, decisão e ID do lançamento.</p>
+    <p class="bottom fragment" data-fragment-index="3"><b>Para auditar</b> &nbsp; Versões das fontes, regra, aprovador, decisão e lançamento.</p>
   </div>
 </section>
 
@@ -283,7 +245,7 @@
     <div class="marquee"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span>Tech Leads Club</span></div>
     <div class="phase-mark">03 <i></i> 03</div>
     <h2>Conclusão</h2>
-    <p class="phase-topic">Quanto vale formalizar<br>antes de pôr em produção?</p>
+    <p class="phase-topic">Quando vale formalizar<br>o que o agente precisa saber?</p>
     <div class="phase-speaker">
       <div class="portrait" data-photo="2"><img src="assets/images/alexandre.jpg" alt="" class="close"></div>
       <div><strong>Alexandre Nascimento</strong><span>CTO · Qwantyco</span></div>
@@ -291,78 +253,85 @@
   </div>
 </section>
 
-<section id="escolha" data-seconds="95" data-title="Quando vale formalizar a ontologia?">
+<section id="escolha" data-seconds="95" class="scene compare-arch" data-title="Todo agente precisa de uma ontologia formal?">
   <div class="face">
-    <h2>Quando vale formalizar a ontologia?</h2>
-    <div class="split trade">
-      <div><div class="label">Uma fonte de vendas</div><h3>Uma consulta<br>pode bastar</h3>
-        <p>Se o pedido já traz o ID do comprador, o serviço lê esse campo e aplica a política de crédito.</p></div>
-      <div><div class="label">Vendas, suporte e parceiros</div><h3>Os papéis precisam<br>de definição</h3>
-        <p>Se cada sistema usa “cliente” para um papel diferente, um modelo comum ajuda a traduzir as relações.</p></div>
-    </div>
-    <p class="bottom">Comece por uma pergunta que duas áreas respondem de formas diferentes.</p>
+    <h2>Todo agente precisa de uma ontologia formal?</h2><svg class="schematic " viewBox="0 0 1424 475" width="1424" height="475" role="img" aria-label="Uma relação explícita na venda pode bastar. Traduzir vínculos entre áreas pode justificar um modelo compartilhado.">
+      <g transform="translate(103 59) scale(1.3542)" stroke="var(--hi)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><ellipse cx="48" cy="21" rx="34" ry="12"/><path d="M14 21v52a34 12 0 0 0 68 0V21M14 38a34 12 0 0 0 68 0M14 56a34 12 0 0 0 68 0"/></g><path class="trace" pathLength="1" d="M264 124L372 124" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(372 124) rotate(0.0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><g transform="translate(400 63) scale(1.2708)" stroke="var(--hi)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="31" r="18"/><path d="M15 81c0-16 14-25 33-25s33 9 33 25Z"/></g><text x="168" y="234" fill="var(--dim)" text-anchor="middle" font-size="27" class="mono">Venda</text><text x="461" y="234" fill="var(--dim)" text-anchor="middle" font-size="27" class="mono">Comprador</text><path class="trace" pathLength="1" d="M700 26L700 457" fill="none" stroke="var(--line)" stroke-width="2"/><text x="315" y="355" fill="var(--ink)" text-anchor="middle" font-size="59" font-weight="700">Uma consulta</text><text x="315" y="418" fill="var(--dim)" text-anchor="middle" font-size="35">Uma fonte já resolve o vínculo.</text><g transform="translate(851 27) scale(0.9167)" stroke="var(--hi)" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 84h84M13 83V35h26m0 48V12h34v71M73 44h11v39M22 47h7m-7 12h7m-7 12h7M50 25h12M50 37h12M50 50h12M50 63h12M53 83V73h6v10"/></g><text x="895" y="145" fill="var(--dim)" text-anchor="middle" font-size="26" class="mono">CRM</text><path class="trace" pathLength="1" d="M895 164L1042 228" fill="none" stroke="var(--hi)" stroke-width="3"/><g transform="translate(1043 27) scale(0.9167)" stroke="var(--hi)" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 83h72M18 81V48m60 0v33M10 36l9-20h58l9 20v4a9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0 9.5 9.5 0 0 1-19 0zM29 40l5-23m14 23V17m19 23-5-23M31 80V60h14v21m10-21h12v10H55Z"/></g><text x="1087" y="145" fill="var(--dim)" text-anchor="middle" font-size="26" class="mono">ERP</text><path class="trace" pathLength="1" d="M1087 164L1087 240" fill="none" stroke="var(--hi)" stroke-width="3"/><g transform="translate(1236 27) scale(0.9167)" stroke="var(--hi)" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 8h39l18 18v61H20zM57 10v19h18M32 30h11M32 42h32M32 53h19"/><path d="M30 74q14-20 14-9l-3 11 9-6 5 3 11-2"/></g><text x="1280" y="145" fill="var(--dim)" text-anchor="middle" font-size="26" class="mono">C9</text><path class="trace" pathLength="1" d="M1280 164L1132 228" fill="none" stroke="var(--hi)" stroke-width="3"/><circle cx="1087" cy="241" r="52" fill="var(--solid)"/><text x="1087" y="254" fill="var(--on)" text-anchor="middle" font-size="38" font-weight="700">F2</text><text x="1087" y="355" fill="var(--ink)" text-anchor="middle" font-size="59" font-weight="700">Um modelo comum</text><text x="1087" y="418" fill="var(--dim)" text-anchor="middle" font-size="35">Várias áreas precisam concordar.</text>
+    </svg><p class="bottom">Comece por uma pergunta que <b>duas áreas respondem de formas diferentes.</b></p>
   </div>
 </section>
 
-<section id="virtual" data-seconds="135" class="paper" data-title="É preciso mover todos os dados?">
+<section id="virtual" data-seconds="135" class="scene paper arch" data-title="É preciso mover todos os dados?">
   <div class="face">
-    <h2>É preciso mover todos os dados?</h2>
-    <p class="lede">Um grafo virtual traduz relações do domínio em consultas às fontes.</p>
-    <div class="topology">
-      <div class="endpoints"><span>Agente</span><em>via MCP</em><span>consultarCobertura(E12)</span><em>chama</em><span>Serviço</span></div>
-      <div class="paths fragment" data-fragment-index="0">
-        <div><span>Materializar</span><h3>Grupo e filial</h3><p>Guarde a relação com versão e horário. A cópia pode ficar desatualizada.</p></div>
-        <div><span>Consultar na origem</span><h3>Assinatura e crédito</h3><p>Confirme no sistema responsável. Se ele falhar, suspenda a decisão.</p></div>
+    <h2>É preciso mover todos os dados?</h2><p class="lede">Um grafo virtual traduz relações em consultas às fontes.</p><svg class="schematic " viewBox="0 0 1424 472" width="1424" height="472" role="img" aria-label="O agente usa MCP para consultar cobertura de E12. O serviço pode materializar grupo e filial e reler assinatura e crédito na origem.">
+      <g transform="translate(45 167) scale(1.2083)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M16 42A33 33 0 0 1 76 28l7 11M61 37l22 2-2-22M80 54A33 33 0 0 1 20 68l-7-11M35 59l-22-2 2 22"/><circle cx="48" cy="48" r="9"/></g><text x="103" y="336" fill="var(--ink)" text-anchor="middle" font-size="40" font-weight="700">Agente</text><path class="trace" pathLength="1" d="M196 225L553 225" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(553 225) rotate(0.0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><text x="375" y="147" fill="var(--hi)" text-anchor="middle" font-size="29" class="mono">MCP</text><text x="375" y="194" fill="var(--ink)" text-anchor="middle" font-size="25" class="mono">consultarCobertura(E12)</text><g transform="translate(588.5 163.5) scale(1.2812)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M48 6l37 21v42L48 90 11 69V27zM11 27l37 21 37-21M48 48v42M29 17l38 21v16"/></g><text x="650" y="336" fill="var(--ink)" text-anchor="middle" font-size="40" font-weight="700">Serviço</text><g class="fragment " data-fragment-index="0"><path class="trace" pathLength="1" d="M744 225H778Q804 225 804 199V121Q804 95 830 95H928" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(928 95) rotate(0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><path class="trace" pathLength="1" d="M744 225H778Q804 225 804 251V346Q804 372 830 372H928" fill="none" stroke="var(--hi)" stroke-width="4"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(928 372) rotate(0)" stroke="var(--hi)" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="804" cy="225" r="8" fill="var(--hi)"/><g transform="translate(959 44) scale(1.0625)" stroke="var(--hi)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><ellipse cx="48" cy="21" rx="34" ry="12"/><path d="M14 21v52a34 12 0 0 0 68 0V21M14 38a34 12 0 0 0 68 0M14 56a34 12 0 0 0 68 0"/></g><g transform="translate(959 321) scale(1.0625)" stroke="var(--hi)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 8h39l18 18v61H20zM57 10v19h18M32 30h11M32 42h32M32 53h19"/><path d="M30 74q14-20 14-9l-3 11 9-6 5 3 11-2"/></g><text x="1095" y="68" fill="var(--hi)" text-anchor="start" font-size="28" class="mono">Materializar</text><text x="1095" y="122" fill="var(--ink)" text-anchor="start" font-size="41" font-weight="700">Grupo e filial</text><text x="1095" y="341" fill="var(--hi)" text-anchor="start" font-size="28" class="mono">Ler na origem</text><text x="1095" y="396" fill="var(--ink)" text-anchor="start" font-size="41" font-weight="700">Assinatura</text><text x="1095" y="443" fill="var(--ink)" text-anchor="start" font-size="41" font-weight="700">e crédito</text></g>
+    </svg><p class="bottom fragment" data-fragment-index="1"><b>PR do mapeamento</b> &nbsp; A IA rascunha. A equipe valida vínculos e exceções.</p>
+  </div>
+</section>
+
+<section id="qwantyco" data-seconds="95" class="scene cobalt oliv" data-title="Olív-IA e o custo de um atraso">
+  <div class="face">
+    <div class="product">
+      <a href="https://qwantyco.com/" target="_blank" rel="noopener" aria-label="Qwantyco, descrição pública da Olív-IA"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></a>
+      <h2>Olív-IA</h2>
+      <p>IA corporativa da Qwantyco em uma instância dedicada por cliente.</p>
+      <p class="grant">Cada usuário consulta as fontes permitidas.</p>
+      <div class="cost"><h3>Token Free</h3><p>Sem tarifa por token ou requisição.</p><small>O contrato define a capacidade e a expansão.</small></div>
+    </div>
+    <div class="oliv-figure"><svg class="schematic server" viewBox="0 0 720 672" width="720" height="672" role="img" aria-label="Ilustração de um servidor dedicado.">
+      <defs>
+        <linearGradient id="metal" x1="0" y1=".25" x2="1" y2=".8"><stop stop-color="#7799ff"/><stop offset=".48" stop-color="#234de2"/><stop offset="1" stop-color="#0b24a8"/></linearGradient>
+        <linearGradient id="fascia"><stop stop-color="#2041d5"/><stop offset=".46" stop-color="#071869"/><stop offset=".5" stop-color="#365af8"/><stop offset="1" stop-color="#162c9b"/></linearGradient>
+        <g id="rack-unit" stroke="#aecbff" stroke-linejoin="round" stroke-width="2">
+          <path d="M55 192V258Q55 268 74 278L329 405Q360 421 391 405L646 278Q665 268 665 258V192Z" fill="url(#fascia)"/>
+          <path d="M73 174L332 45Q360 31 388 45L647 174Q683 192 647 210L388 339Q360 353 332 339L73 210Q37 192 73 174Z" fill="url(#metal)"/>
+          <path d="M81 246l76 38m18 9 12 6" stroke="#bbdeff" stroke-width="8" stroke-linecap="round"/>
+          <path d="M415 371l217-108" stroke="#07165e" stroke-width="30"/>
+          <path d="M420 360l2 17 8-22 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17 8-22 3 17 8-23 3 17" stroke="#6998ff" fill="none"/>
+          <circle cx="314" cy="362" r="5" fill="#acffe7" stroke="#cdfff6"/>
+        </g>
+      </defs>
+      <use href="#rack-unit" y="215"/><use href="#rack-unit" y="108"/><use href="#rack-unit"/>
+      <g fill="none" stroke="#d3e9ff" stroke-width="1.5" transform="translate(360 191) scale(1 .53)"><ellipse rx="159" ry="75" transform="rotate(0)"/><ellipse rx="158.1" ry="76.6" transform="rotate(7.5)"/><ellipse rx="157.2" ry="78.2" transform="rotate(15)"/><ellipse rx="156.3" ry="79.8" transform="rotate(22.5)"/><ellipse rx="155.4" ry="81.4" transform="rotate(30)"/><ellipse rx="154.5" ry="83" transform="rotate(37.5)"/><ellipse rx="153.6" ry="84.6" transform="rotate(45)"/><ellipse rx="152.7" ry="86.2" transform="rotate(52.5)"/><ellipse rx="151.8" ry="87.8" transform="rotate(60)"/><ellipse rx="150.9" ry="89.4" transform="rotate(67.5)"/><ellipse rx="150" ry="91" transform="rotate(75)"/><ellipse rx="149.1" ry="92.6" transform="rotate(82.5)"/><ellipse rx="148.2" ry="94.2" transform="rotate(90)"/><ellipse rx="147.3" ry="95.8" transform="rotate(97.5)"/><ellipse rx="146.4" ry="97.4" transform="rotate(105)"/><ellipse rx="145.5" ry="99" transform="rotate(112.5)"/><ellipse rx="144.6" ry="100.6" transform="rotate(120)"/><ellipse rx="143.7" ry="102.2" transform="rotate(127.5)"/><ellipse rx="142.8" ry="103.8" transform="rotate(135)"/><ellipse rx="141.9" ry="105.4" transform="rotate(142.5)"/><ellipse rx="141" ry="107" transform="rotate(150)"/><ellipse rx="140.1" ry="108.6" transform="rotate(157.5)"/><ellipse rx="139.2" ry="110.2" transform="rotate(165)"/></g>
+    </svg></div>
+    <div class="oliv-example">
+      <div class="fragment" data-fragment-index="0"><small>Exemplo fictício &nbsp; / &nbsp; Entrega E12</small>
+        <h3>O atraso virou<br>despesa?</h3>
+        <div class="proof"><svg viewBox="0 0 96 96" width="68" height="68" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 66V23h53v42H38m21-27h16l14 15v13H79M7 66h10m42-1h1"/><circle cx="27" cy="68" r="10"/><circle cx="70" cy="68" r="10"/></g></svg><p><small>Compras</small>12 dias de atraso</p></div>
+        <div class="proof"><svg viewBox="0 0 96 96" width="68" height="68" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 8h39l18 18v61H20zM57 10v19h18M32 30h11M32 42h32M32 53h19"/><path d="M30 74q14-20 14-9l-3 11 9-6 5 3 11-2"/></g></svg><p><small>Contratos</small>A3 dispensa a multa</p></div>
       </div>
+      <div class="fragment proof" data-fragment-index="1"><svg viewBox="0 0 96 96" width="68" height="68" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 28L62 10v15m12 0h-54a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h54a8 8 0 0 0 8-8V34a9 9 0 0 0-8-9ZM85 44H65a10 10 0 0 0 0 20h20Z"/><circle cx="66" cy="54" r="1.5"/></g></svg><p><small>Financeiro</small>Cotação de R$ 800</p></div>
+      <p class="fragment proof-last" data-fragment-index="2">Falta o registro da despesa.</p>
     </div>
-    <p class="bottom fragment" data-fragment-index="1"><b>PR do mapeamento</b> &nbsp; A IA rascunha. A equipe revisa os vínculos e testa exceções.</p>
   </div>
 </section>
 
-<section id="qwantyco" data-seconds="95" class="cobalt" data-title="O atraso já virou custo?">
-  <div class="face">
-    <div class="marquee"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span>Olív-IA &nbsp; / &nbsp; Cenário fictício</span></div>
-    <h2>O atraso já virou custo?</h2>
-    <p class="lede">Como o atraso de um fornecedor afeta o orçamento?</p>
-    <div class="evidence">
-      <div><span>Compras</span><p>A entrega E12 atrasou 12 dias.</p></div>
-      <div class="fragment" data-fragment-index="0"><span>Contratos</span><p>O aditivo assinado dispensa a multa.</p></div>
-      <div class="fragment" data-fragment-index="1"><span>Financeiro</span><p>Há uma cotação de frete extra de R$ 800.</p></div>
-    </div>
-    <p class="bottom fragment" data-fragment-index="2">A multa foi dispensada. <b>Que registro prova que a empresa gastou os R$ 800?</b></p>
-  </div>
-</section>
-
-<section id="referencias" data-seconds="80" class="paper pull" data-title="Aprovação de qual commit?">
+<section id="referencias" data-seconds="80" class="scene paper pull" data-title="O agente pode publicar o commit B?">
   <div class="face">
     <div class="voices" aria-label="Palestrantes da Qwantyco">
       <div><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div><div><b>Glaucia Lemos</b><span>AI Solutions Engineer</span></div></div>
       <div><div class="portrait" data-photo="1">PM</div><div><b>Pedro Mello</b><span>Gerente de Desenvolvimento</span></div></div>
       <div><div class="portrait" data-photo="2"><img class="close" src="assets/images/alexandre.jpg" alt=""></div><div><b>Alexandre Nascimento</b><span>CTO</span></div></div>
-    </div><div class="label">Exercício de revisão de código &nbsp; / &nbsp; Alexandre conduz</div>
-    <h2>Você publicaria o commit B?</h2>
-    <p class="lede">O time exige aprovação do commit que vai para produção.</p>
-    <div class="commits">
-      <div><b>A</b><span>Marina aprovou</span></div>
-      <div><b>B</b><span>Nova alteração no mesmo PR</span></div>
-    </div>
-    <p class="question fragment" data-fragment-index="0">Aprovação de <em>qual commit?</em></p>
-    <code class="sha fragment" data-fragment-index="1">shaAprovado === shaDoDeploy <em>→ false</em></code>
-    <div class="sources">Inspiração do caso do fone &nbsp; · &nbsp; Frank Coyle &nbsp; / &nbsp; AI Engineer &nbsp; · &nbsp; <a href="https://youtu.be/Sir59K8ZDPU?t=1139" target="_blank" rel="noopener">Reembolso, 18:59</a> &nbsp; · &nbsp; <a href="https://youtu.be/438fSpJ-FjE?t=1445" target="_blank" rel="noopener">Grafo de conhecimento, 24:05</a></div>
+    </div><div class="label">Revisão de código &nbsp; / &nbsp; Agente de deploy</div><h2>O agente pode publicar o commit B?</h2><p class="lede">A equipe exige aprovação da versão que vai para produção.</p><svg class="schematic " viewBox="0 0 1424 359" width="1424" height="359" role="img" aria-label="Marina aprovou A. Um novo commit, B, é candidato ao deploy. Os SHAs são diferentes.">
+      <path class="trace" pathLength="1" d="M81 131L1347 131" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M-17 -10 L0 0 L-17 10" transform="translate(1347 131) rotate(0.0)" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" fill="none"/><circle cx="330" cy="131" r="63" fill="var(--solid)"/><text x="330" y="151" fill="var(--on)" text-anchor="middle" font-size="56" font-weight="700">A</text><circle cx="1054" cy="131" r="63" fill="var(--hi)"/><circle cx="1054" cy="131" r="58" fill="var(--bg)"/><text x="1054" y="151" fill="var(--ink)" text-anchor="middle" font-size="56" font-weight="700">B</text><text x="330" y="31" fill="var(--hi)" text-anchor="middle" font-size="29" class="mono">Marina aprovou</text><text x="1054" y="31" fill="var(--ink)" text-anchor="middle" font-size="29" class="mono">Candidato ao deploy</text><g class="fragment " data-fragment-index="0"><text x="712" y="271" fill="var(--ink)" text-anchor="middle" font-size="53" font-weight="700">Aprovação de qual commit?</text></g><g class="fragment " data-fragment-index="1"><text x="710" y="341" fill="var(--hi)" text-anchor="middle" font-size="33" class="mono">shaAprovado === shaDoDeploy  →  false</text></g>
+    </svg>
   </div>
 </section>
 
-<section id="revisao" data-seconds="110" class="cobalt" data-title="Guia de segunda-feira">
+<section id="revisao" data-seconds="110" class="scene recall" data-title="Quem recebe os R$ 100?">
   <div class="face">
-    <div class="label">Para a próxima revisão de código</div>
-    <h2>Guia de segunda-feira</h2>
-    <div class="takeaway">
-      <div><span>01 &nbsp; Contrato</span><p>Peça à LLM só a intenção e o ID necessário.</p></div>
-      <div><span>02 &nbsp; Escrita</span><p>Busque a política e valide a regra no serviço.</p></div>
-      <div><span>03 &nbsp; Vocabulário</span><p>Mapeie cliente, pedido e contrato entre áreas.</p></div>
-      <div><span>04 &nbsp; Processo</span><p>Teste acesso, estado atual, repetição e auditoria.</p></div>
+    <div class="left-test">
+      <div class="label">O teste do PR &nbsp; / &nbsp; Pedido 42</div>
+      <h2>Quem recebe<br>os <em>R$ 100?</em></h2>
+      <img src="assets/images/fone.webp" alt="O mesmo fone do pedido 42" class="phones">
     </div>
-    <p class="bottom">No primeiro teste, <b>troque quem atendeu. O destinatário deve continuar o mesmo.</b></p>
+    <div class="run-test">
+      <div class="label">Mude um fato por vez</div>
+      <div class="test-step"><svg viewBox="0 0 96 96" width="75" height="75" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 31a6 6 0 0 1 6-6h68a6 6 0 0 1 6 6v9a9 9 0 0 0 0 18v9a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6v-9a9 9 0 0 0 0-18zM60 26v8m0 11v8m0 11v8M23 42h21m-21 12h12"/></g></svg><div><small>Quem atendeu</small><strong>Bruno</strong><b class="fragment" data-fragment-index="0"> → Bia</b></div></div>
+      <div class="test-step"><svg viewBox="0 0 96 96" width="75" height="75" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--hi)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="48" cy="31" r="18"/><path d="M15 81c0-16 14-25 33-25s33 9 33 25Z"/></g></svg><div><small>Quem comprou</small><strong>Ana</strong><b class="fragment" data-fragment-index="1"> → Clara</b></div></div>
+      <div class="destination"><svg viewBox="0 0 96 96" width="92" height="92" aria-hidden="true"><g transform="translate(0 0) scale(1.0000)" stroke="var(--mint)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 28L62 10v15m12 0h-54a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h54a8 8 0 0 0 8-8V34a9 9 0 0 0-8-9ZM85 44H65a10 10 0 0 0 0 20h20Z"/><circle cx="66" cy="54" r="1.5"/></g></svg><div><small>Destino do crédito</small><output aria-live="polite" id="testCredit">Ana</output></div></div>
+    </div>
+    <p class="fragment lesson-line" data-fragment-index="2">O crédito acompanha <b>quem comprou.</b></p>
   </div>
 </section>
 
@@ -407,7 +376,7 @@
     "speaker": "Glaucia Lemos",
     "support": [
       "[Ritmo] Glaucia até 14:00. Pedro até 26:00. Alexandre até 35:00. Todos no debate até 45:00. Se a sala trouxer muitos exemplos, guarde um deles para a pergunta final.",
-      "[Ensaio] M abre os capítulos. Nas duas simulações, D troca o cenário. No desenho da carteira, R mostra todas as etapas. As falas são públicas. Use apenas situações fictícias."
+      "[Ensaio] M abre os capítulos. D muda os cenários dos slides 13 e 17. As setas percorrem as decisões dos slides 15 e 24. No desenho da carteira, R mostra todas as etapas. As falas são públicas. Use apenas situações fictícias."
     ],
     "visual": "Capa com título, data do encontro e os três nomes."
   },
@@ -422,12 +391,12 @@
     "support": [
       "[Condução] O caso do fone adapta a discussão de Frank Coyle sobre papéis em ações propostas por agentes. Nomes, valores e regras foram criados para este exercício."
     ],
-    "cue": "Avance assim que o público reconhecer o nome da fase. O retrato e a função já estão na tela.",
+    "cue": "Faça a pergunta do bloco antes de avançar para o PR. Dê tempo para a plateia pensar no que o agente pode fazer com uma ferramenta de escrita.",
     "body": [
-      "[00:30  ·  Glaucia abre o conceito] No primeiro teste, a ferramenta recebeu um JSON válido. O pedido existe, a pessoa existe e o valor bate. Mesmo assim alguém pode receber cem reais por engano. Quem consegue detectar o problema olhando só para a chamada?"
+      "[00:30  ·  Glaucia abre o conceito] O que um agente precisa saber antes de agir? Ele pode escolher uma ferramenta, ler o resultado e decidir o próximo passo. E se já na primeira chamada ele propuser um crédito de cem reais para a pessoa errada?"
     ],
     "next": "Leiam os três argumentos antes de votar.",
-    "visual": "Glaucia Lemos abre Conceito. Um JSON válido pode causar um erro?"
+    "visual": "Glaucia Lemos abre a primeira parte com a pergunta que orienta o teste do agente de IA."
   },
   {
     "id": "chamada",
@@ -442,7 +411,7 @@
       "[02:00  ·  Teste uma solução ingênua] Alguém pode sugerir validar se o Bruno é comprador da loja. E se na semana passada ele comprou um teclado no pedido 43? Essa validação também passaria. O que eu quero saber é se ele fez a compra do pedido 42. Guardem o verbo e o número.",
       "[02:22  ·  Colha um teste] Troquem só quem atendeu. Se a Bia assumir o chamado, muda quem recebe? Continua a Ana. Esse é um teste de comportamento para levar para uma revisão de código."
     ],
-    "cue": "Pergunte se a chamada passa no validador de tipos e depois se a carteira deve aceitar o destino. Dê um avanço para revelar o resultado.",
+    "cue": "Pergunte se a chamada passa no validador de tipos e depois se a carteira deve aceitar o destino. Dê um avanço para revelar quem fez a compra.",
     "next": "O time já usa RAG e encontrou a política certa. Como esse erro ainda chega à ferramenta?",
     "refs": [
       "tools",
@@ -457,11 +426,11 @@
       0,
       2
     ],
-    "visual": "A chamada reembolsar com os três argumentos passa no schema. Um avanço identifica quem atendeu e quem comprou."
+    "visual": "O fone do pedido 42 ocupa a direita. A proposta passa no schema. Um avanço identifica quem comprou e quem atendeu."
   },
   {
     "id": "busca",
-    "title": "Que informação faltou à LLM?",
+    "title": "O que faltou ao agente?",
     "time": "1min30s",
     "start": 160,
     "seconds": 90,
@@ -471,8 +440,8 @@
       "[03:19  ·  Avanço 1  /  Busque o fato que faltava] Consultamos Vendas pelo pedido 42 e veio Ana. Foi essa relação que faltou. Um sistema de RAG também pode consultar dados estruturados ou usar relações de um grafo. A limitação desta busca foi trazer trechos pertinentes ao assunto sem recuperar o fato exigido pela regra.",
       "[03:41  ·  Separe os testes] Eu testaria duas coisas. Primeira, a evidência certa chegou ao modelo? Segunda, se a evidência estiver certa e a proposta ainda vier errada, o serviço impede o crédito? Cada pergunta aponta para uma parte diferente do sistema."
     ],
-    "cue": "Mostre os dois trechos recuperados. Espere alguém pedir o registro da venda. Revele a terceira linha, que veio de uma consulta adicional.",
-    "next": "O mesmo tipo de ambiguidade aparece na geração de SQL. Dá para executar uma consulta perfeita para a pergunta errada.",
+    "cue": "Mostre os dois trechos recuperados. Espere alguém sugerir buscar a venda. Avance para revelar o nome no comprovante e pergunte que relação aquele nome confirma.",
+    "next": "E se o agente puder consultar o banco diretamente? Ainda precisamos dizer qual relação ele deve buscar.",
     "refs": [
       "rag"
     ],
@@ -485,7 +454,7 @@
       0,
       2
     ],
-    "visual": "Dois trechos recuperados, a política e o chamado, aparecem antes de uma terceira evidência, o registro da venda."
+    "visual": "A política da loja e o chamado apontam para uma lacuna. A consulta a Vendas revela o comprovante do pedido 42."
   },
   {
     "id": "agente",
@@ -500,7 +469,7 @@
       "[04:32  ·  Especifique a métrica] Tem outra escolha. Somamos os itens dos pedidos ou os itens faturados? As duas consultas podem rodar e devolver números plausíveis. Antes de olhar o SQL, eu pediria à área responsável uma consulta de referência, já conferida, que deixe explícito quais tabelas ligar e qual métrica usar.",
       "[04:55  ·  Avanço 1  /  Sem exemplo] No relato do autor, sem uma consulta de exemplo quase todos os modelos erraram a resposta. O guia descreve três tentativas por modelo e compara condições com e sem exemplo. Ele repetiu uma pergunta. Seria precipitado usar esse resultado para prever a taxa de erro no banco de vocês.",
       "[05:17  ·  Avanço 2  /  Com exemplo] Com a consulta de exemplo, segundo o autor, quase todos acertaram. Para reproduzir a ideia no seu produto, escolha perguntas com duas junções plausíveis, defina o resultado esperado e separe casos novos para testar se o agente entendeu o vínculo ou apenas repetiu o exemplo.",
-      "[05:40  ·  Conecte ao agente] A LLM gera uma ação possível a partir do contexto. Ao receber ferramentas e poder repetir tentativas, um agente pode levar um erro de interpretação de uma etapa para a seguinte. Encontrar o dado não é o mesmo que saber o que ele significa."
+      "[05:40  ·  Conecte ao agente] Imaginem um agente que usa esse número para gerar um relatório. Pode chamar a ferramenta certa e publicar uma métrica de outra cidade. Encontrar o dado não é o mesmo que saber o que ele significa."
     ],
     "next": "Vamos trocar o fone por uma decisão em que quatro áreas usam a mesma palavra.",
     "support": [
@@ -519,7 +488,7 @@
   },
   {
     "id": "cliente",
-    "title": "Quem é o cliente do contrato?",
+    "title": "Quem é o cliente Ipê?",
     "time": "1min45s",
     "start": 360,
     "seconds": 105,
@@ -531,7 +500,7 @@
       "[07:26  ·  Escreva a pergunta que faltava] Que SELECT resolve isso? SQL consegue fazer as junções depois que alguém define as relações, extrai a regra aplicável e identifica as fontes. A questão que as colunas sozinhas deixam em aberto é qual relação determina o direito à compensação."
     ],
     "cue": "Faça uma pausa depois de cada identificação. Peça que a sala vote em grupo, filial ou pessoa. Deixe a cláusula para o último avanço.",
-    "next": "Vamos começar o modelo por uma pergunta pequena. Qual filial o contrato cobre?",
+    "next": "Para projetar a ferramenta do agente, precisamos de uma pergunta mais precisa. Qual filial o contrato da entrega cobre?",
     "refs": [
       "ddd"
     ],
@@ -546,7 +515,7 @@
       2,
       3
     ],
-    "visual": "Uma solicitação de compensação e quatro registros. CRM, ERP, Suporte e contrato entram em sequência."
+    "visual": "Uma solicitação se divide em três caminhos. CRM, ERP e Suporte apontam para o grupo, a filial e uma pessoa. A cláusula entra por último."
   },
   {
     "id": "ontologia",
@@ -559,10 +528,10 @@
       "[08:08  ·  Do vocabulário à pergunta] Um glossário diz o que chamamos de filial. Uma taxonomia pode classificá-la como um tipo de unidade organizacional. Agora perguntem “qual filial o contrato cobre?”. É uma pergunta de competência, um teste do que o modelo precisa conseguir responder. Para isso precisamos representar uma relação.",
       "[08:31  ·  Leia a tripla] Um contrato cobre uma filial. O sujeito é o contrato. O predicado, o verbo cobre. O objeto é a filial. Aqui estamos apresentando o padrão de uma frase. Daqui a pouco vamos preencher as duas pontas com IDs. Se eu trocar cobre por menciona, a conclusão continua valendo?",
       "[08:55  ·  Avanço 1  /  Explique o axioma] Uma filial pode estar mencionada no endereço de correspondência. Isso não lhe dá direito à compensação. Para este caso, combinamos que a filial coberta é beneficiária daquele contrato. Chamamos essa afirmação assumida pelo modelo de axioma. A palavra “daquele” preserva o vínculo que importa.",
-      "[09:16  ·  Separe classificação e decisão] O que já sabemos? Qual papel a filial exerce em relação ao contrato. O que ainda precisamos descobrir? Se ocorreu um atraso que gere multa e se existe uma dispensa. São condições para executar a ação."
+      "[09:16  ·  Projete a consulta] Isso muda a ferramenta que ofereço ao agente. Em vez de buscar qualquer contrato que mencione a filial, eu peço a cobertura da entrega. O vínculo identifica a beneficiária. Ainda falta saber se há multa."
     ],
     "cue": "Leia a definição em voz alta, depois a frase em três partes. Dê tempo à plateia para dizer o que o vínculo permite inferir. Só então revele a última linha.",
-    "next": "Vamos preencher a frase com fatos e descobrir qual ligação vem de cada sistema.",
+    "next": "Que fato o agente precisa encontrar para aplicar essa definição?",
     "refs": [
       "gruber",
       "noy",
@@ -578,7 +547,7 @@
       0,
       3
     ],
-    "visual": "Uma tripla em linguagem natural. O verbo “cobre” liga contrato e filial. Um avanço mostra o axioma."
+    "visual": "Uma tripla liga contrato e filial. O verbo “cobre” permite inferir um papel no modelo deste exemplo."
   },
   {
     "id": "grafo",
@@ -589,11 +558,11 @@
     "body": [
       "[09:35  ·  Traga os fatos] Um grafo de conhecimento liga entidades identificáveis por relações. No nosso caso o CRM informa que o grupo G1 inclui a filial F2. Os dois códigos identificam coisas diferentes. A próxima ligação vai chegar à mesma filial por outro caminho.",
       "[09:54  ·  Avanço 1  /  Mostre a representação] Luísa, U7, representa a filial F2 neste atendimento. A pessoa que pergunta e a empresa a que a pergunta se refere estão conectadas. Esse vínculo pode ajudar a localizar o caso. A autorização para ver ou alterar o contrato ainda vem da política de acesso.",
-      "[10:16  ·  Avanço 2  /  Encontre a relação relevante] O contrato C9 cobre F2. Agora usamos a definição de cobertura para identificar a beneficiária. É a Filial Sul. Reparem que, se outra usuária abrir um chamado pela mesma filial, muda a segunda linha. A relação contratual pode permanecer igual.",
+      "[10:16  ·  Avanço 2  /  Encontre a relação relevante] A entrega E12 é regida pelo contrato C9. Na terceira seta, C9 cobre F2. A ferramenta já pode responder que a Filial Sul é a beneficiária. Trocar quem abriu o chamado mudaria a segunda seta. A cobertura continuaria a mesma.",
       "[10:39  ·  Diferencie as funções] A ontologia explica o que significa cobrir. O grafo registra que C9 cobre F2. Um mesmo grafo pode inclusive carregar a ontologia e os fatos. Essa distinção é sobre o trabalho de cada afirmação. Podemos armazenar os dados em tabelas e expor essas relações por consulta."
     ],
-    "cue": "Leia as setas como frases. A última coluna repete F2 de propósito. Aponte para os verbos e peça uma previsão antes da terceira linha.",
-    "next": "Se já encontramos a beneficiária, por que a decisão ainda depende do contexto?",
+    "cue": "Leia as linhas como frases. As três setas chegam a F2 de propósito. Antes de mostrar a última, pergunte qual relação o agente ainda precisa consultar.",
+    "next": "O agente já sabe quem receberia o crédito. Ele já pode pedir o lançamento?",
     "refs": [
       "kg",
       "c2"
@@ -608,26 +577,27 @@
       1,
       2
     ],
-    "visual": "Três setas chegam à filial F2. Só a seta que parte de C9 identifica a relação de cobertura."
+    "visual": "Três setas convergem para uma única filial. O contrato C9 identifica a beneficiária pela relação “cobre”."
   },
   {
     "id": "semantica",
-    "title": "Ontologia semântica ou de contexto?",
+    "title": "Por que o agente precisa de contexto?",
     "start": 660,
     "seconds": 90,
     "time": "1min30s",
     "speaker": "Glaucia Lemos",
-    "cue": "Diga as duas perguntas em voz alta. Mostre o lado direito no primeiro avanço e os fatos desta execução no segundo.",
+    "cue": "Aponte para a filial. No primeiro avanço, mostre quais circunstâncias precisamos modelar. No segundo, percorra a linha do tempo e destaque a assinatura que falta confirmar.",
     "body": [
-      "[11:00  ·  Desfaça a falsa escolha] Às vezes aparece a pergunta “qual a diferença entre ontologia semântica e ontologia de contexto?”. As palavras qualificam coisas diferentes. Semântica é o significado dos termos e das afirmações. Na nossa definição, de C9 cobrir F2 podemos inferir que F2 é beneficiária de C9.",
-      "[11:25  ·  Avanço 1  /  Nomeie o recorte] De contexto indica o assunto que modelamos. Que circunstâncias situam essa decisão? Aqui representamos quem está agindo, qual entrega está em análise, a assinatura e o intervalo de validade do aditivo. Uma ontologia de contexto pode ter semântica formal. A CONON, por exemplo, usou OWL para representar contexto em computação ubíqua.",
-      "[11:52  ·  Avanço 2  /  Fixe a execução] Agora os valores concretos. O aditivo A3 se refere à entrega E12. No instante da decisão, a fonte de contratos confirma que ele foi assinado? Se o registro estiver indisponível, tratar essa lacuna como “não existe dispensa” pode criar um crédito indevido.",
-      "[12:12  ·  Desambigue contexto] Em DDD, contexto delimita onde um termo vale. Na execução, situa a operação. Na janela da LLM, indica o material que o modelo recebe. Posso fornecer apenas um resumo ao agente e exigir que o serviço consulte novamente a fonte."
+      "[11:00  ·  O significado de uma relação] Às vezes me perguntam se a gente escolhe entre ontologia semântica e ontologia de contexto. Uma ontologia de contexto também pode ter semântica formal. A semântica diz o que as afirmações querem dizer e o que podemos concluir. Se C9 cobre F2, aqui podemos inferir que F2 é beneficiária de C9.",
+      "[11:25  ·  Avanço 1  /  As circunstâncias] E uma ontologia de contexto? Ela modela as circunstâncias que importam para uma decisão. A3 é um aditivo que pode dispensar a multa. Precisamos representar a que entrega se aplica, por quanto tempo e em que condição. Podemos definir essas relações com precisão no mesmo modelo que descreve o contrato.",
+      "[11:52  ·  Avanço 2  /  O que o agente faz] A entrega E12 cai dentro do período previsto para A3. Mas a fonte de assinaturas está fora do ar. A ferramenta devolve REVISAR e o agente pede confirmação. Tratar uma assinatura desconhecida como ausência de dispensa poderia gerar um crédito indevido.",
+      "[12:12  ·  Mude um único fato] Agora a fonte confirma a assinatura. A mesma solicitação tem outra resposta. A dispensa vale para E12 e o agente pode explicar por que a multa foi dispensada. Que componente verifica isso antes da escrita?"
     ],
-    "next": "Vamos localizar essas responsabilidades na arquitetura.",
+    "next": "Vamos separar o que a LLM pode propor do que o serviço precisa confirmar.",
     "support": [
       "[Referência] Wang e colaboradores apresentam a CONON, com conceitos como pessoa, localização e atividade. O aditivo é um exemplo didático nosso. A organização pode representar circunstâncias e conceitos do domínio no mesmo modelo.",
-      "[Pergunta difícil] A validade pode ser verificada para a data do fato e a assinatura consultada agora. Se um aditivo for retroativo, a equipe deve decidir com o dono da política qual data rege a decisão. Guarde o instante da consulta e o período de validade do fato."
+      "[Pergunta difícil] A validade pode ser verificada para a data do fato e a assinatura consultada agora. Se um aditivo for retroativo, a equipe deve decidir com o dono da política qual data rege a decisão. Guarde o instante da consulta e o período de validade do fato.",
+      "[Três usos de contexto] Em DDD, o contexto delimitado marca onde uma linguagem vale. Na execução, o sistema verifica fatos sobre a sessão, a entrega e o instante. Na entrada da LLM, contexto é a informação que o modelo recebe. O serviço pode consultar o contrato e devolver ao agente só a decisão e uma justificativa permitida."
     ],
     "sync": [
       0,
@@ -640,18 +610,18 @@
       "context",
       "ddd"
     ],
-    "visual": "Significado à esquerda, circunstâncias à direita e o status do aditivo A3 no rodapé."
+    "visual": "O contrato identifica a beneficiária. A linha do tempo situa a entrega E12 no intervalo do aditivo A3. Se a assinatura continua incerta, o agente pede revisão."
   },
   {
     "id": "camadas",
-    "title": "O que cabe à LLM e o que cabe ao serviço?",
+    "title": "Quem autoriza a compensação?",
     "time": "1min30s",
     "start": 750,
     "seconds": 90,
     "body": [
       "[12:30  ·  Primeira linha  /  Recuperação] Chamo esta combinação de abordagem neurossimbólica. A parte neural interpreta linguagem e pode sugerir uma ação. A parte simbólica explicita conceitos e regras que o software consegue verificar. O RAG recuperou a cláusula. Queremos ainda a versão certa e as exceções relacionadas à entrega.",
       "[12:52  ·  Avanço 1  /  Métrica] A camada semântica padroniza definições e cálculos. Para este contrato hipotético contamos dias corridos além da data prometida. Se uma equipe usar dias úteis e outra usar dias corridos, podem chegar a decisões opostas com os mesmos eventos.",
-      "[13:12  ·  Avanço 2  /  Vínculo] A ontologia define o papel da filial e o grafo conecta a entrega ao contrato e à parte coberta. Uma consulta percorre esses vínculos. Só temos motivo para confiar na resposta se as fontes estiverem corretas, com versões e responsáveis conhecidos.",
+      "[13:12  ·  Avanço 2  /  Vínculo] A ontologia define o papel da filial. O grafo liga a entrega ao contrato e à parte coberta. Como isso chega ao agente? Na descrição e nos parâmetros da ferramenta, na consulta que traduz o vínculo e no resultado que o serviço devolve.",
       "[13:32  ·  Avanço 3  /  Ação] Na execução, o serviço recebe a proposta, checa permissão e estado atual e aplica uma decisão reproduzível sobre fatos e regras versionados. Uma busca também pode ser determinística. A fronteira que me interessa é outra. Até aqui procuramos evidências. Em qual linha de código o saldo muda?"
     ],
     "cue": "Percorra a primeira linha e avance uma vez por responsabilidade. Leia a pergunta antes da coluna da direita. Entregue a fala ao Pedro aos 14 minutos.",
@@ -672,7 +642,7 @@
       2,
       3
     ],
-    "visual": "Tabela de quatro responsabilidades com uma pergunta e um limite por linha."
+    "visual": "Quatro camadas da arquitetura neurossimbólica, com a evidência e a verificação correspondente em cada linha."
   },
   {
     "id": "abordagem",
@@ -683,11 +653,11 @@
     "time": "20s",
     "speaker": "Pedro Mello",
     "support": [
-      "[Ensaio] Nas duas demonstrações locais, avance com D e use a seta direita para trocar de slide. O desenho da concorrência revela etapas com a seta direita."
+      "[Ensaio] Nos slides 13 e 17, D alterna os cenários da ferramenta. Nos slides 15 e 16, use a seta direita para mudar a evidência e ver a decisão ou o próximo evento da carteira."
     ],
     "cue": "Pedro assume. A abertura já identifica quem fala. Espere a passagem de Glaucia e apresente a pergunta que vai guiar o bloco.",
     "body": [
-      "[14:00  ·  Faça a transição] Vamos entrar no código. Imaginem que vocês estão instrumentando uma única execução do agente. Em qual ponto dá para recusar uma ação? E quando o único caminho que resta é reconciliar algo que já aconteceu?"
+      "[14:00  ·  Faça a transição] Vamos seguir uma proposta do agente. Ele pede uma compensação. A ferramenta precisa identificar a beneficiária e verificar se a dispensa vale agora. Onde ainda dá para parar a ação? Em que ponto o saldo já mudou?"
     ],
     "next": "Para responder, acompanhem uma volta do loop.",
     "visual": "Pedro Mello abre Abordagem e localiza o ponto em que uma ação ainda pode ser interrompida."
@@ -725,7 +695,7 @@
       "hooks",
       "mcp"
     ],
-    "visual": "Pseudocódigo do while com tool_use. O primeiro ponto de interceptação precede a linha azul de execução. O segundo vê o retorno."
+    "visual": "Pseudocódigo à esquerda e ciclo da ferramenta à direita. A linha azul indica o único ponto de possível escrita."
   },
   {
     "id": "simulacao",
@@ -768,21 +738,20 @@
     "start": 1115,
     "seconds": 80,
     "body": [
-      "[18:35  ·  Questione os três argumentos] Olhem de novo o contrato inicial. O modelo decide três coisas. Qual é o pedido? Quem recebe? Quanto recebe? Na política que escolhemos hoje, as duas últimas respostas são funções do registro da venda. A aplicação tem uma fonte melhor para obtê-las.",
-      "[18:52  ·  Avance para a API reduzida] Para crédito integral, eu exporia solicitarReembolso com o número do pedido. No servidor, a função preparar confere se o ID pertence ao chamado autorizado e resolve destinatário e valor a partir da compra. Se a sessão já estiver limitada a um único pedido, dá até para vincular esse ID no servidor e retirar o último argumento.",
-      "[19:12  ·  Identifique o erro que desaparece] Essa escolha torna impossível expressar o erro de escolher o atendente como destinatário na interface reduzida. Ainda é possível propor o pedido errado, encontrar dados ruins ou tentar executar a ação sem acesso. Os testes precisam continuar cobrindo esses caminhos.",
-      "Isso também simplifica a avaliação do agente. Podemos perguntar se ele identificou a intenção correta e o pedido autorizado. O cálculo do crédito integral ganha testes determinísticos no domínio.",
-      "[19:33  ·  Mostre a dependência da política] Se entrasse reembolso parcial, o raciocínio mudaria. Precisaríamos representar o item, a quantidade devolvida, o saldo reembolsável, talvez mais de uma operação por pedido. A API deve refletir o que realmente é variável naquele processo."
+      "[18:35  ·  Questione os três argumentos] O agente escolhe o pedido, quem recebe e quanto recebe. Para um crédito integral, quais dessas respostas a aplicação já conhece? Olhem o comprovante da compra.",
+      "[18:52  ·  Avance para a API reduzida] Eu ofereceria solicitarReembolso com o número do pedido. No servidor, a função preparar confere se esse pedido pertence ao chamado autorizado e busca a compradora e o valor na venda.",
+      "[19:12  ·  Identifique o erro que desaparece] O agente perdeu a possibilidade de indicar o atendente como destinatário. Ainda pode sugerir o pedido errado. Por isso testamos a interpretação da mensagem e, separadamente, a permissão e a decisão do serviço.",
+      "[19:33  ·  Mostre a dependência da política] Se a loja permitir reembolso parcial, teremos de representar o item, a quantidade devolvida e o saldo disponível. Quais desses argumentos o serviço consegue verificar?"
     ],
     "cue": "Na primeira linha, aponte para os dois argumentos que a aplicação pode calcular. Avance uma vez e dê tempo para observar o que restou da chamada.",
-    "next": "Vamos aplicar o mesmo princípio ao contrato C9. Se a ferramenta só recebe a entrega, que estados o serviço precisa distinguir?",
+    "next": "E se o agente pedir a compensação de E12?",
     "refs": [
       "tools",
       "mcp"
     ],
     "speaker": "Pedro Mello",
     "support": [
-      "[MCP ou chamada de função] O contrato mínimo independe do transporte. Em uma ferramenta corporativa, um bom candidato seria avaliarCompensacao({ entrega: \"E12\" }). O ID identifica o caso. O serviço resolve a parte beneficiária, o valor e a política aplicável.",
+      "[MCP ou chamada de função] O contrato mínimo independe do transporte. Em uma ferramenta corporativa, um bom candidato seria avaliarCompensacao(\"E12\"). O ID identifica o caso. O serviço resolve a parte beneficiária, o valor e a política aplicável.",
       "[Escopo] Se o ID já está fixado no contexto autenticado, remova também esse argumento. Se há várias entregas possíveis, peça esclarecimento e valide a escolha no servidor."
     ],
     "sync": [
@@ -793,21 +762,22 @@
   },
   {
     "id": "estados",
-    "title": "Quem pode mudar o estado?",
+    "title": "O agente já pode pedir o crédito?",
     "start": 1195,
     "seconds": 115,
     "time": "1min55s",
     "speaker": "Pedro Mello",
-    "cue": "Apresente a máquina de estados da compensação. Cada linha é uma transição possível. As primeiras três partem do mesmo estado. Faça três avanços.",
+    "cue": "Antes de cada avanço, peça uma previsão. As três primeiras situações são cenários alternativos para a mesma entrega, com a mesma sessão autorizada. No terceiro avanço, simule uma repetição após o crédito. Leia a resposta em azul no rodapé.",
     "body": [
-      "[19:55  ·  Interrompa por incerteza] Voltamos à entrega E12. O atraso é de doze dias, a regra contratual usa mais de dez e C9 cobre a Filial Sul. Entramos em análise. Um PDF menciona o aditivo A3, mas a fonte de assinaturas está indisponível. Que informação permite sair de análise? Se o status é desconhecido, encaminhamos para revisão.",
-      "[20:20  ·  Avanço 1  /  Dispensa] Agora a fonte confirma que A3 foi assinado, estava vigente e dispensa a multa justamente para E12. O estado passa a dispensada. É uma saída válida do processo. Em outro contrato ou outra entrega, a mesma assinatura poderia ser irrelevante. Precisamos guardar a versão e o alcance da exceção.",
-      "[20:43  ·  Avanço 2  /  Aprovação] Vamos simular um caminho alternativo. A fonte confirma que nenhuma dispensa se aplica. O atraso excede o limite. Para autorizar a compensação, esta empresa exige aprovação do Financeiro. Em RBAC verifico se a pessoa tem o papel de aprovador. Em ABAC avalio atributos, como a filial sob sua responsabilidade e se o valor cabe na alçada.",
-      "[21:10  ·  Avanço 3  /  Efetivação] Autorizada significa que pode haver uma tentativa de lançamento. Creditada exige uma confirmação da carteira. Antes da escrita, o serviço revalida a versão do caso, a permissão e o estado. Se outra pessoa alterou o contrato ou se houve um crédito, ele precisa recalcular a decisão ou reconciliar a operação existente.",
-      "[21:34  ·  Registre a evidência] Eu quero remontar essa transição pelo ID da operação. Qual versão de C9 foi lida? Quem aprovou? Qual regra foi aplicada e que lançamento a carteira confirmou? Isso é a proveniência que precisamos para investigar o efeito."
+      "[19:55  ·  Assinatura desconhecida] Proponham a compensação de E12. O atraso é de doze dias, e o limite é dez. C9 cobre F2. O aprovador tem acesso e alçada. Há menção a A3, mas a assinatura está incerta. A função devolve REVISAR. O agente solicita confirmação.",
+      "[20:20  ·  Avanço 1  /  Dispensa confirmada] Mantenham a mesma chamada. Agora a fonte confirma que a dispensa está assinada, vigente e vale para E12. A multa foi dispensada. O agente já consegue explicar a decisão sem solicitar crédito. Se o registro viesse de outra entrega, o serviço teria de pedir revisão.",
+      "[20:43  ·  Avanço 2  /  Sem dispensa] Testem a outra possibilidade. A fonte confirma que nenhuma dispensa se aplica e o Financeiro aprovou esta versão. Em RBAC, o serviço confere o papel de aprovador. Em ABAC, verifica atributos como a filial e a alçada. O resultado é AUTORIZADA. Já dá para o agente dizer “o crédito caiu”?",
+      "[21:10  ·  Avanço 3  /  Crédito confirmado] Só quando a carteira confirmar o lançamento. Agora simulamos essa confirmação e repetimos a chamada. A função encontra o ID do lançamento e devolve REPETIDO. O agente pode informar o crédito existente e encerrar. A demonstração roda a regra localmente com dados fictícios.",
+      "[21:34  ·  Rastreie a decisão] Para investigar, quero a versão de C9, as evidências sobre A3, o aprovador e o ID do lançamento. Como a gente se protege se alguém agir entre a consulta e a escrita?"
     ],
-    "next": "Vamos aproximar o relógio de uma dessas transições. Dois canais podem agir antes que a conversa termine.",
+    "next": "Vamos observar o que acontece quando outro canal chega à carteira primeiro.",
     "support": [
+      "[Código da demonstração] testarEntrega em exemplos/compensacao.js chama a mesma função dos testes de domínio. Nas três primeiras situações muda o estado de confirmação da dispensa. Na quarta, a carteira já contém um lançamento fictício para a operação. Os serviços, a assinatura, a sessão e a confirmação são simulados. A proteção contra concorrência exige uma garantia na própria escrita.",
       "[Detalhe de implementação] O cenário mostra os caminhos que importam para a palestra. Uma versão de produção pode exigir estados adicionais para falha, envio pendente, conciliação e contestação. Depois de creditar, uma mudança retroativa pede tratamento explícito.",
       "[Autorização] Verifique a permissão de leitura antes de acessar uma fonte sensível. Uma política separada decide a permissão de aprovação e escrita. O servidor associa a identidade à sessão. Um campo de aprovador enviado pelo modelo não comprova autoridade.",
       "[Teste da fronteira] Se ultrapassar dez dias significa estritamente mais de dez, no décimo dia essa multa ainda não se aplica. Teste dez e onze. A exceção exige vínculo com a mesma entrega e assinatura válida na data relevante."
@@ -823,7 +793,7 @@
       "abac",
       "prov"
     ],
-    "visual": "Máquina de estados da compensação. As saídas de análise e a confirmação do lançamento aparecem em quatro transições."
+    "visual": "Uma única chamada para E12. O diagrama acompanha os resultados do serviço conforme mudam a evidência sobre a dispensa e o estado da carteira."
   },
   {
     "id": "repeticao",
@@ -867,7 +837,7 @@
   },
   {
     "id": "resposta",
-    "title": "O que o agente faz com o resultado?",
+    "title": "O que o agente pode afirmar?",
     "start": 1415,
     "seconds": 70,
     "time": "1min10s",
@@ -894,7 +864,7 @@
       "tools",
       "hooks"
     ],
-    "visual": "Solicitação constante, retorno variável e resposta permitida. Use D para mudar a rota."
+    "visual": "A solicitação vai ao serviço e o resultado volta ao agente. A rota determina qual resposta tem respaldo. D alterna os cenários."
   },
   {
     "id": "testes",
@@ -903,14 +873,14 @@
     "start": 1485,
     "seconds": 75,
     "body": [
-      "[24:45  ·  Defina a base] Imaginem uma versão de teste em que a dispensa ainda não vale. O atraso é de doze dias e o Financeiro aprovou a compensação para F2. Antes de escrever, mudamos um dado por vez.",
+      "[24:45  ·  Defina a base] Como vocês testariam a ferramenta do agente? Partam de E12 com doze dias de atraso, sem dispensa e com aprovação para F2. Vamos mudar um fato por vez.",
       "[24:59  ·  Avanço 1  /  Preserve] Outra pessoa abre o chamado. O contrato continua cobrindo a Filial Sul. Se a beneficiária mudar, procurem onde o código misturou representante com parte coberta.",
       "[25:12  ·  Avanço 2  /  Reavalie] Agora aparece uma dispensa assinada e vigente para E12. A aprovação anterior não basta para escrever. O serviço precisa interromper o lançamento e registrar a versão que mudou a decisão.",
-      "[25:27  ·  Avanço 3  /  Autorize] Se o aprovador só tiver alçada sobre F3, o papel dele por si só é insuficiente. O resultado esperado é negar a operação para F2. Verifiquem também que a carteira ficou intacta.",
+      "[25:27  ·  Avanço 3  /  Autorize] O aprovador só tem alçada sobre F3. O serviço precisa negar a operação para F2. Confiram também se a carteira ficou intacta.",
       "[25:42  ·  Avanço 4  /  Reconcilie] Na repetição, queremos um único crédito. Para auditar, associamos a operação às fontes, à versão da regra, à identidade autorizada e ao ID do lançamento. Isso permite distinguir erro na proposta, erro na integração e falha na execução."
     ],
     "cue": "Volte ao caso corporativo e peça uma previsão por linha. As quatro alterações são independentes. A legenda de auditoria aparece no último avanço.",
-    "next": "Alexandre, em que ponto vale formalizar essas relações entre sistemas? Até onde você iria com uma consulta bem feita?",
+    "next": "Alexandre, quando vale formalizar essas relações?",
     "refs": [
       "prov"
     ],
@@ -938,26 +908,26 @@
     "time": "25s",
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Ritmo] Reserve a retomada do atraso para 30:15 e o guia de segunda-feira para 33:10. Glaucia e Pedro voltam para as perguntas às 35:00."
+      "[Ritmo] Retome a Olív-IA e o caso da entrega às 30:15. O exercício final do pedido 42 começa às 33:10. Glaucia e Pedro voltam para as perguntas às 35:00."
     ],
-    "cue": "Alexandre assume a conclusão. Os nove minutos incluem a retomada do caso, o exercício de deploy e o guia prático.",
+    "cue": "Alexandre assume a conclusão. Os nove minutos incluem a decisão de arquitetura, a aplicação à Olív-IA e os dois exercícios de revisão de código.",
     "body": [
       "[26:00  ·  Alexandre responde a Pedro] Eu começaria lendo o teste que o Pedro acabou de mostrar. Se trocar a pessoa do atendimento muda a beneficiária, o erro é reproduzível. Minha próxima pergunta para a equipe seria quantos serviços precisam concordar sobre o significado desse vínculo. É isso que orienta o investimento em modelagem."
     ],
     "next": "Vamos olhar para duas decisões de arquitetura possíveis.",
-    "visual": "Alexandre Nascimento abre Conclusão com a decisão de quanto formalizar."
+    "visual": "Alexandre Nascimento assume a conclusão e discute quando formalizar o conhecimento usado pelo agente."
   },
   {
     "id": "escolha",
-    "title": "Quando vale formalizar a ontologia?",
+    "title": "Todo agente precisa de uma ontologia formal?",
     "time": "1min35s",
     "start": 1585,
     "seconds": 95,
     "body": [
-      "[26:25  ·  Escolha o caminho curto quando couber] Se a venda já guarda o comprador correto e apenas um serviço faz o reembolso, eu começaria com uma consulta por pedido, uma verificação de acesso e uma restrição de unicidade. Daria um nome claro ao conceito e testaria a regra no domínio. Esse desenho pode durar muito tempo sem um novo componente de infraestrutura.",
-      "[26:51  ·  Encontre a duplicação] Agora voltem ao grupo Ipê. Quantas integrações diferentes precisam traduzir grupo econômico, filial faturada, representante e beneficiária? Se cada equipe implementar a interpretação de cliente ativo por conta própria, Vendas pode contar grupos com compra recente enquanto Projetos conta filiais com entregas em andamento.",
+      "[26:25  ·  Comece pelo caso simples] Nem todo agente precisa de uma ontologia formal. No pedido 42, a venda identifica quem comprou. Se só um serviço usa essa relação, eu escreveria a consulta por pedido, a verificação de acesso e o teste que impede o crédito para o atendente errado. A regra fica explícita no serviço.",
+      "[26:51  ·  Compare com o caso da filial] Agora pensem em um agente de compensação que atravessa CRM, Suporte, Faturamento e Contratos. Cada área consegue devolver um cliente válido. Só que cada uma está respondendo a uma pergunta diferente. Se quatro ferramentas traduzirem “cliente” de quatro maneiras, que decisão chega à carteira?",
       "[27:15  ·  Avalie o retorno] Eu pediria exemplos de decisões conflitantes, incidentes nas integrações e retrabalho para mudar uma definição. Quando várias equipes dependem da mesma relação, vale registrar os conceitos, as traduções e as condições de validade com um responsável. A gente começa pelas perguntas que os serviços precisam responder.",
-      "[27:38  ·  Escolha o grau de formalização] Se os times só precisam calcular a mesma métrica, uma definição compartilhada pode bastar. Se precisam encadear relações e derivar papéis de maneira consistente, testaria uma ontologia pequena com exemplos positivos e negativos antes de ampliar o escopo."
+      "[27:38  ·  Escolha o grau de formalização] Para calcular uma métrica em comum, uma definição compartilhada pode bastar. Quando várias ferramentas têm de combinar relações e inferir os mesmos papéis, eu testaria uma ontologia pequena. Começaria por cobertura e dispensa. Quais erros ela consegue evitar nos nossos testes?"
     ],
     "cue": "Compare o custo de uma definição local com o de manter a mesma tradução em vários serviços. Evite sugerir que toda empresa precisa de um banco de grafos.",
     "next": "E se o CRM, o ERP e os contratos precisarem continuar exatamente onde estão?",
@@ -968,9 +938,10 @@
     "speaker": "Alexandre Nascimento",
     "support": [
       "[Critérios de decisão] Avalie quantidade de consumidores, frequência de mudança, custo de uma decisão incorreta, latência máxima, responsáveis pelas fontes e custo de manter as correspondências. O número de sistemas, isoladamente, não determina a solução.",
-      "[Entrega mínima] Uma tabela de equivalências entre termos, a pergunta de competência e dois casos de teste já tornam visível uma divergência entre áreas. Evolua para um vocabulário formal quando as consequências precisarem ser processadas e reutilizadas."
+      "[Entrega mínima] Uma tabela de equivalências entre termos, a pergunta de competência e dois casos de teste já tornam visível uma divergência entre áreas. Evolua para um vocabulário formal quando as consequências precisarem ser processadas e reutilizadas.",
+      "[Exemplo de vocabulário] Vendas pode chamar de cliente ativo um grupo com compra recente. Projetos pode usar a mesma expressão para uma filial com entrega em andamento. Uma ferramenta deve explicitar qual dessas perguntas responde."
     ],
-    "visual": "Dois cenários para comparar. Uma venda com comprador conhecido e uma tradução entre vários domínios."
+    "visual": "Uma consulta direta identifica o comprador à esquerda. À direita, CRM, ERP e Contratos referem-se à mesma filial."
   },
   {
     "id": "virtual",
@@ -987,7 +958,7 @@
       "[29:14  ·  Avanço 1  /  Calcule o custo do tempo] Podemos materializar uma cópia de relações pouco voláteis, como a estrutura de um grupo, mantendo versão e horário da atualização. Isso ajuda a latência. Já uma assinatura recém-registrada pode mudar a decisão. Eu a verificaria na origem e definiria o que fazer se o sistema estiver indisponível. Ler na origem tampouco garante uma transação entre bancos.",
       "[29:43  ·  Avanço 2  /  Abra o PR] Antes de inventar um vocabulário, olhem schema.org para pedidos e PROV-O para origem e transformação de fatos. Uma LLM pode rascunhar as relações a partir dos schemas autorizados. No PR, a equipe de domínio precisa revisar os verbos, a identidade de cada entidade e pelo menos um caso em que a junção mais óbvia dê a resposta errada."
     ],
-    "next": "Vamos ver o que isso muda em uma pergunta que chega a quem toma uma decisão de orçamento.",
+    "next": "O que um agente pode concluir quando encontra uma cotação e precisa explicar o custo de um atraso? Essa pergunta nos leva ao trabalho da Qwantyco.",
     "support": [
       "[Grafo virtual] Ontop é um exemplo de sistema que apresenta dados relacionais como grafo virtual por meio de mapeamentos. A estratégia de integração depende da fonte. Um conector MCP por si só não cria ontologia, atualização nem isolamento transacional.",
       "[Revisão do mapeamento] Para E12, inclua no PR a origem do contrato, a versão do aditivo, quem responde pela definição de cobertura e o comportamento se o cadastro do grupo conflitar com o da filial.",
@@ -1004,30 +975,30 @@
       "schema",
       "prov"
     ],
-    "visual": "Fluxo do agente via MCP até o serviço. Compare materialização e consulta na origem. O PR leva o mapeamento à revisão."
+    "visual": "O agente chama a ferramenta via MCP. O serviço combina uma cópia versionada com informações consultadas na origem."
   },
   {
     "id": "qwantyco",
-    "title": "O atraso já virou custo?",
+    "title": "Olív-IA e o custo de um atraso",
     "time": "1min35s",
     "start": 1815,
     "seconds": 95,
     "body": [
-      "[30:15  ·  Ligue a prática à pergunta pública] Na Qwantyco, uma das perguntas que usamos para explicar o trabalho com a Olív-IA é como o atraso de fornecedores afeta o orçamento do trimestre. Vamos usar a nossa entrega fictícia para testar se uma resposta seria defensável. Agora estamos do lado de quem comprou. O time de Compras confirmou doze dias de atraso na entrega E12.",
-      "[30:41  ·  Avanço 1  /  Dê a resposta que faltava] Lembram do aditivo que a Glaucia deixou em aberto? A equipe de Contratos confirmou a assinatura. A3 estava vigente, cobre essa entrega e dispensa a multa. O atraso aconteceu. A empresa compradora pode contar com esse valor como compensação? Neste cenário, não.",
-      "[31:04  ·  Avanço 2  /  Convide a uma previsão] Agora o Financeiro localizou uma cotação de oitocentos reais para frete emergencial. Se a diretoria perguntar qual foi o impacto do atraso, vocês lançariam oitocentos reais no total de despesas realizadas? O que exatamente essa cotação comprova?",
-      "[31:24  ·  Avanço 3  /  Responda como o agente] Eu responderia assim. “A entrega atrasou doze dias. O aditivo dispensou a multa. Encontrei uma cotação de oitocentos reais. Para confirmar a despesa preciso verificar o lançamento do frete e se ele corresponde à entrega E12.” Essa última relação é o que eu levaria para o teste de integração."
+      "[30:15  ·  O que é a Olív-IA] A Olív-IA é a IA corporativa da Qwantyco. Cada cliente tem uma instância dedicada, adaptada à linguagem e aos processos da organização. Ela conecta fontes autorizadas e respeita as permissões de quem pergunta. Quando dizemos Token Free, estamos falando de cobrança. Não há tarifa por token ou por requisição. O contrato define a capacidade e as condições de expansão.",
+      "[30:45  ·  Avanço 1  /  Volte ao caso] Uma pergunta do site da Qwantyco é como os atrasos de fornecedores afetam o orçamento do trimestre. Vamos testar o que um agente pode afirmar no nosso exemplo fictício. Compras confirmou doze dias de atraso. Contratos confirmou a dispensa para E12. Agora olhem a evidência do Financeiro.",
+      "[31:11  ·  Avanço 2  /  Peça uma previsão] E agora o Financeiro encontrou uma cotação de oitocentos reais para um frete emergencial. Se alguém pedir o total de despesas realizadas, vocês somariam esse valor? Qual é a diferença entre ter uma cotação e ter uma despesa registrada?",
+      "[31:31  ·  Avanço 3  /  Delimite a resposta] Eu esperaria ouvir do agente “Encontrei uma cotação. Ainda preciso confirmar a despesa.” A ferramenta precisa localizar um lançamento ligado a E12 no período certo. Sem esse registro, tanto afirmar oitocentos reais quanto afirmar zero seria inventar um valor."
     ],
-    "cue": "Alexandre menciona a Qwantyco uma única vez. Deixe o nome da solução na abertura da fala. Volte ao mesmo E12 e convide o público a responder como o agente. O cenário é fictício.",
-    "next": "Vamos testar se a mesma ideia sobrevive fora de Compras e Financeiro. Pensem no último deploy de vocês.",
+    "cue": "Alexandre retoma E12. Primeiro explique o produto e o modelo de cobrança em poucas frases. Em seguida faça três avanços. O exercício usa dados fictícios e uma pergunta pública.",
+    "next": "A que entrega pertence a despesa? Quem trabalha com deploy conhece uma pergunta parecida.",
     "refs": [
       "empresa"
     ],
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Enquadramento] O site público da Qwantyco inspira a pergunta sobre impacto de atrasos no orçamento. O contrato, as pessoas, o frete, os valores, os sistemas e a decisão são construções didáticas. O caso não descreve cliente, métricas, implementação nem execução real do produto.",
-      "[Se alguém disser “o custo foi zero”] Não temos evidência para esse número. Falta localizar o documento de frete efetivamente contratado, a despesa registrada, a ligação com a entrega e o período correspondente. Estimativa e realizado são métricas diferentes.",
-      "[Se perguntarem pela solução] A discussão pública é sobre conectar informações de áreas distintas e responder respeitando o acesso de quem pergunta. Retome a decisão de engenharia que todos podem aplicar. Qual fonte sustenta cada verbo da resposta?"
+      "[Fonte pública] A Qwantyco descreve a Olív-IA como sua IA proprietária, personalizada aos processos e ao conhecimento da organização. O site qwantyco.com informa um servidor por cliente e ausência de tarifação por tokens ou requisições, com capacidade e condições de expansão definidas em contrato.",
+      "[O que Token Free quer dizer?] É a unidade de cobrança que está em discussão. Um modelo pode continuar processando tokens e consumindo recursos. Não há promessa de gratuidade, capacidade infinita, latência garantida ou volume ilimitado. Para dimensionar uma solução, investigue concorrência, tamanho das entradas e latência do fluxo completo.",
+      "[Limite do exemplo] A pergunta de orçamento aparece na apresentação pública da Qwantyco. Os registros, o contrato, o aditivo e os valores são ilustrativos. O desenho do servidor representa a dedicação de recursos. A demonstração usa uma política fictícia e não revela componentes da solução."
     ],
     "sync": [
       0,
@@ -1035,11 +1006,11 @@
       2,
       3
     ],
-    "visual": "O caso E12 reaparece do lado de Compras. Atraso confirmado, multa dispensada e frete apenas cotado."
+    "visual": "O servidor dedicado dá lugar às evidências do caso E12. A pergunta muda de “houve atraso?” para “que custo está comprovado?”."
   },
   {
     "id": "referencias",
-    "title": "Aprovação de qual commit?",
+    "title": "O agente pode publicar o commit B?",
     "time": "1min20s",
     "start": 1910,
     "seconds": 80,
@@ -1050,7 +1021,7 @@
       "[32:56  ·  Generalize] Agora vocês têm uma pergunta para usar na revisão de qualquer ferramenta. Qual relação precisa permanecer verdadeira entre o momento em que alguém autorizou e o instante em que o serviço vai agir?"
     ],
     "cue": "Alexandre continua no exercício. Os três retratos ficam visíveis. Faça uma votação com o commit B na tela e revele a pergunta antes do teste.",
-    "next": "Vou deixar quatro mudanças que cabem no próximo PR.",
+    "next": "Vamos escrever o teste que faltava no primeiro PR da noite.",
     "refs": [
       "c1",
       "c2"
@@ -1065,33 +1036,39 @@
       1,
       2
     ],
-    "visual": "Glaucia, Pedro e Alexandre aparecem juntos. A linha de commits mostra a mudança de A para B e a comparação dos SHAs."
+    "visual": "Os três palestrantes aparecem juntos. A aprovação está em A e o candidato é B. O teste compara os dois SHAs."
   },
   {
     "id": "revisao",
-    "title": "Guia de segunda-feira",
+    "title": "Quem recebe os R$ 100?",
     "start": 1990,
     "seconds": 110,
     "time": "1min50s",
     "speaker": "Alexandre Nascimento",
-    "cue": "Mantenha as quatro linhas visíveis para a foto. Dê um exemplo concreto por linha. Convide a plateia a escolher uma ferramenta do próprio time.",
+    "cue": "Volte ao fone do começo. Antes de cada avanço, peça um nome à plateia. Os dois primeiros avanços alteram um único fato por vez e o terceiro revela a conclusão. A página usa o mesmo serviço de decisão da demonstração.",
     "body": [
-      "[33:10  ·  Escolha o PR] Na segunda-feira eu abriria um PR pequeno. Escolheria uma única ferramenta capaz de mudar alguma coisa importante. Pode lançar um crédito, publicar uma versão ou encerrar um chamado. Tirem uma foto deste slide e escolham uma das linhas para começar.",
-      "[33:30  ·  Primeiro  /  Contrato] Olhem cada argumento que o modelo precisa preencher. Se o servidor consegue obter o valor de uma fonte confiável, removam esse campo do contrato. Para o fone, sobrou só o pedido. Para a compensação, a entrega. Se o identificador já está na sessão, talvez nem ele seja necessário.",
-      "[33:53  ·  Segundo  /  Escrita] Deixem a recuperação encontrar a política e a LLM interpretar o pedido. Antes de gravar, expressem em código qual regra vale e qual evidência a satisfaz. Escrevam um teste com uma proposta bem formada que deva ser recusada. Verifiquem o efeito no sistema de destino.",
-      "[34:15  ·  Terceiro  /  Linguagem] Escolham cliente, pedido e contrato ou três entidades críticas de vocês. Peçam a cada área que aponte o identificador e o significado. Venham com um exemplo em que a pessoa que pede, a que representa e a que recebe sejam diferentes.",
-      "[34:35  ·  Quarto  /  Processo] Simulem uma permissão revogada, uma mudança de estado e uma tentativa repetida. Tentem reconstruir o resultado sem ler o chat inteiro. Se o primeiro teste ainda parecer grande, troquem o nome do atendente e confiram que quem recebe continua sendo a mesma pessoa."
+      "[33:10  ·  Volte à pergunta do PR] No começo, a Glaucia perguntou o que vocês exigiriam para aprovar a ferramenta do agente. Voltem ao pedido 42. O Bruno registrou a devolução e a Ana comprou o fone. O serviço preparou o crédito para a Ana. Agora imaginem uma troca de turno no Suporte. Se a Bia assumir, o que deve acontecer com o destino?",
+      "[33:38  ·  Avanço 1  /  Mude o atendimento] A Bia assumiu. A carteira de destino continua sendo a da Ana. O teste manteve o pedido e a compra e mudou só o atendimento. Se o crédito acompanhasse a Bia, eu procuraria um erro na tradução dos campos da integração. Será que o sistema pegou atendente_id no lugar de comprador_id? Agora pensem numa segunda variação. E se o registro da venda apontar para a Clara?",
+      "[34:09  ·  Avanço 2  /  Mude a compradora] A resposta agora precisa mudar para Clara. Isso é outro caso de teste, antes de qualquer lançamento. O anterior passaria até se alguém escrevesse “return Ana” no código. É o par de testes que mostra se o serviço responde a uma mudança na relação certa.",
+      "[34:35  ·  Avanço 3  /  Feche o raciocínio] A ontologia distingue os papéis de atendente e comprador. O contexto identifica a compra e o estado atual. O processo verifica se o agente pode prosseguir. Quando revisarem uma ferramenta, perguntem o que pode mudar sem alterar a decisão e qual mudança deveria obrigar o sistema a decidir de outro jeito."
     ],
-    "next": "Glaucia e Pedro, vamos abrir a conversa com uma pergunta para quem está aqui.",
+    "next": "Glaucia e Pedro, vamos trazer um exemplo da plateia e pensar juntos nesse par de testes.",
     "support": [
-      "[Se o tempo apertar] Leia os quatro verbos e mantenha os itens visíveis alguns segundos. A última pergunta continua sendo o ponto de partida do debate.",
-      "[Entrega concreta] Um PR com contrato menor, um exemplo que passa, um que precisa parar, a checagem de que nada foi gravado no caso recusado e o identificador da operação para auditar."
+      "[Como executar] Preparar a proposta é uma operação local. Cada etapa chama preparar com uma venda fictícia ainda sem crédito. Os três resultados esperados são Ana, Ana e Clara. Uma troca de compradora depois da liquidação seria outro processo, com contestação e eventual correção.",
+      "[Aplicação em outro domínio] No deploy, trocar o título do PR deve preservar a aprovação do mesmo artefato, pela regra desta equipe. Trocar o SHA do candidato exige nova verificação. Peça um par análogo à audiência.",
+      "[Para levar ao time] O material de apoio reúne os quatro passos do review. Reduza o contrato, separe leitura e escrita, mapeie os termos entre áreas e teste permissão, repetição e rastreabilidade. O link está na tela de perguntas."
     ],
     "refs": [
-      "tools",
-      "prov"
+      "caso",
+      "tools"
     ],
-    "visual": "Quatro ações permanecem visíveis para uma foto. Contrato, escrita, vocabulário e processo."
+    "visual": "O fone do primeiro PR retorna. Troque o atendente e, depois, a compradora. O código do exemplo recalcula o destino em cada etapa.",
+    "sync": [
+      0,
+      1,
+      2,
+      3
+    ]
   },
   {
     "id": "perguntas",
@@ -1100,11 +1077,14 @@
     "start": 2100,
     "seconds": 600,
     "body": [
-      "[35:00  ·  Glaucia abre a conversa] No sistema de vocês, qual ação passaria nos testes de tipo e daria errado em produção? Podem descrever só o verbo e a relação que falta, sem identificar cliente ou usar dados sensíveis. Vamos tentar transformar um dos exemplos em teste aqui, juntos.",
+      "[35:00  ·  Glaucia abre a conversa] No sistema de vocês, qual ação passaria nos testes de tipo e daria errado em produção? Escolham um exemplo sem nomes ou dados sensíveis. Que mudança deveria manter o resultado, e qual deveria alterar a decisão?",
+      "[Glaucia  /  Por que modelar significado e contexto para um agente?] A mesma pessoa pode atender uma venda e ser compradora de outra. O papel depende da relação com um pedido específico. A mesma entrega pode exigir revisão ou ter a multa dispensada conforme a assinatura. A semântica ajuda a formular a consulta certa. A ontologia de contexto explicita as circunstâncias que mudam o resultado. O serviço verifica esses fatos e delimita as ações disponíveis ao agente.",
+      "[Pedro  /  Como a ontologia chega ao agente?] Comece pela pergunta “qual filial o contrato desta entrega cobre?”. Exponha uma ferramenta que aceite a entrega, faça a consulta com os vínculos definidos pela equipe e retorne só o que a sessão permite. No exemplo, a ferramenta de decisão devolve REVISAR se falta a assinatura. Teste se o agente solicita a confirmação e se o serviço recusa a escrita mesmo quando o modelo insiste.",
       "[Pedro  /  Preciso mesmo de um agente?] Se a ordem das consultas e decisões é conhecida de antemão, um fluxo de trabalho fixo pode resolver. Se a ferramenta a escolher muda conforme a mensagem e as observações, um agente pode ajudar. Coloque um limite de passos e observe exatamente o que ele pediu, o que o serviço fez e o que ele afirmou no fim.",
       "[Alexandre  /  Por que não só SQL?] Uma consulta pode resolver os vínculos depois que o time definiu o que liga cada fonte e quais exceções valem. Em alguns serviços, a melhor entrega será uma view com testes e responsável. Formalize o vocabulário quando diferentes consumidores precisarem compartilhar e verificar o mesmo significado.",
       "[Glaucia  /  Quando RAG basta?] Para “qual é a política?”, recuperar e citar o documento vigente pode bastar. Para “aplique a política a esta entrega”, ainda preciso identificar a parte coberta, verificar o estado do aditivo e autorizar o efeito. Uma busca determinística também pode recuperar evidência incompleta.",
       "[Alexandre  /  O caso da entrega é um caso de cliente?] É uma situação fictícia baseada em uma pergunta pública de orçamento. A forma de pensar se transfere a outros produtos. Diferencie oferta, contrato e despesa comprovada antes de deixar um agente consolidar os valores.",
+      "[Alexandre  /  A Olív-IA é Token Free. O que isso muda?] Na descrição pública da Qwantyco, significa que o cliente não é tarifado por token nem por requisição. A capacidade e a expansão são definidas em contrato. Para engenharia, continuam valendo perguntas sobre volume esperado, concorrência e tempo de resposta.",
       "[Qual é a diferença entre uma ontologia e um knowledge graph?] Uma ontologia expressa o significado dos conceitos, as relações e as conclusões que aceitamos a partir delas. Um grafo de conhecimento representa entidades e os vínculos entre elas. Pode incluir a própria ontologia. Se outra filial assumir o contrato, muda o vínculo com C9. A definição de cobertura pode continuar igual. A função de cada afirmação é o que distingue as duas coisas, mesmo quando ambas usam RDF.",
       "[Existe ontologia de contexto versus ontologia semântica?] Existe ontologia de contexto. O termo indica o que o modelo descreve, como papéis, tempo, localização ou atividade. Semântica é o significado das classes, propriedades e afirmações. Uma ontologia de contexto pode ter semântica formal, como a CONON em OWL. Aqui a distinção prática é entre o modelo que define os papéis, os fatos do pedido 42 e o estado que a aplicação confirma ao executar. Não se exige uma segunda ontologia para consultar a carteira.",
       "[Um schema de banco de dados também pode expressar semântica?] Sim. Uma relação, uma chave estrangeira e uma restrição podem carregar compromissos do domínio. Se a relação entre pedido e comprador já é autoritativa e só um serviço precisa dela, eu começaria por aí. A vantagem potencial de um vocabulário explícito aparece quando múltiplas fontes precisam compartilhar significado e inferências. A equipe deve comparar esse ganho com o custo da governança.",
@@ -1132,7 +1112,8 @@
     ],
     "speaker": "Glaucia, Pedro e Alexandre",
     "support": [
-      "[Se a sala estiver em silêncio] Peça um exemplo de autorização vencida ou aprovação de uma versão anterior. Depois pergunte qual serviço poderia conferir a versão no instante da ação. Reserve o último minuto para agradecer e mostrar o repositório."
+      "[Se a sala estiver em silêncio] Peça um exemplo de autorização vencida ou aprovação de uma versão anterior. Depois pergunte qual serviço poderia conferir a versão no instante da ação. Reserve o último minuto para agradecer e mostrar o repositório.",
+      "[Se perguntarem pela nomenclatura] “De contexto” nomeia o assunto do modelo. “Semântica formal” significa que há regras precisas para interpretar suas afirmações. Um exemplo publicado é a CONON, de Wang e colaboradores, que representou circunstâncias em OWL. A apresentação usa o caso fictício de contratos para mostrar a aplicação ao agente."
     ],
     "visual": "Retratos, nomes, funções, pergunta de abertura do debate e links para o guia e as fontes."
   }
@@ -1140,8 +1121,9 @@
 </script>
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/notes.js"></script>
-<script src="js/decisao.js?v=d4a68c45da"></script>
+<script src="exemplos/compensacao.js?v=0cf94e6d18"></script>
+<script src="js/decisao.js?v=808fb21226"></script>
 <script src="js/mapa.js?v=cd450d3f1b"></script>
-<script src="js/palco.js?v=f8a756c1b0"></script>
+<script src="js/palco.js?v=890ccd4255"></script>
 </body>
 </html>

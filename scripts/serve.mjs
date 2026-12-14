@@ -10,7 +10,7 @@ const server = createServer(async (req,res)=>{
     if (!['GET','HEAD'].includes(req.method)) {res.writeHead(405);return res.end()}
     const url = new URL(req.url,'http://localhost');
     const rel = url.pathname==='/'?'index.html':decodeURIComponent(url.pathname).slice(1);
-    if(!/^(?:index\.html|(?:assets|js|styles|vendor)\/[a-zA-Z0-9_./-]+)$/.test(rel)||rel.includes('..'))throw Error();
+    if(!/^(?:index\.html|exemplos\/compensacao\.js|(?:assets|js|styles|vendor)\/[a-zA-Z0-9_./-]+)$/.test(rel)||rel.includes('..'))throw Error();
     const file = await realpath(path.join(root,rel));
     const type = contentTypes[path.extname(file)];
     if(!type||!file.startsWith(root+path.sep))throw Error();

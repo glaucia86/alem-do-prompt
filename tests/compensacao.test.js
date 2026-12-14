@@ -39,3 +39,8 @@ test('Lançamento confirmado evita nova autorização para a mesma operação',(
   assert.equal(avaliar({operacao:op},{filiais:[]}),'NEGAR');
   assert.equal(avaliar({operacao:{...op,lancamentoId:undefined}}),'REVISAR');
 });
+
+test('No palco, a proposta para E12 é a mesma nos quatro estados da demonstração',()=>{
+  const {testarEntrega} = require('../exemplos/compensacao.js');
+  assert.deepEqual([0,1,2,3].map(testarEntrega),['REVISAR','DISPENSADA','AUTORIZADA','REPETIDO']);
+});

@@ -1,6 +1,6 @@
 # O primeiro teste para uma ferramenta de IA
 
-[Ver os slides](https://glaucia86.github.io/alem-do-prompt/) · [Consultar o mapa e as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1) · [Abrir o guia de segunda-feira](https://glaucia86.github.io/alem-do-prompt/#/revisao)
+[Ver os slides](https://glaucia86.github.io/alem-do-prompt/) · [Consultar o mapa e as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1) · [Executar o teste do pedido 42](https://glaucia86.github.io/alem-do-prompt/#/revisao)
 
 Escolha uma ferramenta que altere um registro. Antes de escrever o teste, complete esta frase com o time.
 
@@ -25,7 +25,7 @@ Se a sessão já determina um único pedido, até o identificador pode ficar no 
 | Mude só um fato | O que esperar | O que uma falha revela |
 | --- | --- | --- |
 | Uma colega assume o atendimento | A destinatária continua Ana | O atendente virou comprador na integração |
-| O registro da venda passa a identificar Bia | O serviço prepara o crédito para Bia | O destino anterior foi reutilizado |
+| O registro da venda passa a identificar Clara | O serviço prepara o crédito para Clara | O destino anterior foi reutilizado |
 | O agente pede o 43 com uma sessão restrita ao 42 | Acesso negado, sem dados da carteira | O serviço confiou no ID proposto |
 | O serviço responde que a proposta está elegível | A resposta ao cliente aguarda confirmação | O agente confundiu autorização com execução |
 | Uma segunda chamada tenta o mesmo crédito integral | Um único lançamento confirmado | Faltou proteção no ponto de escrita |
@@ -59,11 +59,21 @@ No caso fictício da entrega E12, “cliente” tem três leituras locais. O con
 
 Em DDD, um contexto delimitado define a fronteira de um modelo e de seu vocabulário. Para uma LLM, o contexto de entrada é a informação fornecida àquela chamada. Um serviço pode consultar o registro completo e devolver ao modelo apenas o resultado permitido.
 
+### Como o agente usa esse modelo?
+
+O contrato de uma ferramenta traduz uma pergunta de negócio em uma consulta que o serviço sabe executar. Por exemplo, `consultarCobertura("E12")` recebe a entrega. O serviço confere o acesso, identifica a versão do contrato e obtém a filial coberta. A ferramenta de decisão `avaliarCompensacao("E12")` também precisa saber se há uma dispensa válida. O serviço resolve esses dados com a sessão autenticada. Uma referência à filial no texto do contrato, por si só, não permite inferir o papel de beneficiária.
+
+No [diagrama de estados](https://glaucia86.github.io/alem-do-prompt/#/estados), mantenha o contrato, a filial e o atraso. Mude apenas o que a fonte confirma sobre a assinatura. Com a assinatura incerta, o agente deve pedir revisão. Com a dispensa assinada e válida, deve explicar a dispensa. Com ausência de dispensa confirmada e todos os requisitos de aprovação atendidos, a operação pode prosseguir. Mesmo assim, a confirmação do lançamento cabe à carteira.
+
+**Quando vale formalizar?** Para uma ferramenta que já encontra o comprador diretamente na venda, comece pela consulta e pelos testes. Se várias ferramentas precisarem combinar registros de diferentes equipes e inferir o mesmo papel, experimente uma ontologia pequena. Compare os erros e o esforço de manter esse modelo com os da implementação anterior.
+
 ### Teste do contrato C9
 
 A cláusula hipotética só prevê multa **acima de dez dias** de atraso. Se E12 atrasou doze dias e o aditivo vigente a dispensa, qual conclusão resiste à verificação? Houve atraso, e a multa foi dispensada. Há ainda uma cotação de frete emergencial de R$ 800. Para afirmar o valor da despesa realizada, procure o lançamento correspondente, o vínculo com E12 e o período contábil. Um valor desconhecido continua desconhecido.
 
-A pergunta sobre o impacto dos atrasos no orçamento vem da apresentação pública da [Qwantyco](https://www.qwantyco.com/). Os nomes, prazos, contratos e valores são fictícios. A arquitetura é um exemplo independente para discussão técnica.
+A pergunta sobre o impacto dos atrasos no orçamento vem do site da [Qwantyco](https://qwantyco.com/). A empresa descreve a Olív-IA como IA corporativa com instância dedicada e acesso às fontes autorizadas para cada usuário. **Token Free** indica ausência de tarifa por token ou requisição. O contrato define a capacidade e as condições de expansão.
+
+O exemplo de compensação é fictício. Os diagramas, a política e o código ilustram decisões de engenharia e são independentes da implementação da Olív-IA.
 
 ## 4. Confira o que pode alterar o estado
 
