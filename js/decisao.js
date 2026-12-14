@@ -40,7 +40,28 @@
   ].map(([nome, destinatario, ajuste])=>({
     nome, proposta:{pedido:42, destinatario, centavos:10000}, pedido:{...registro, ...ajuste}
   }));
-  const modelo = Object.freeze({formato, decidir, preparar, registro, contexto, cenarios});
+  // O serviço determina a rota. Os textos são exemplos fixos de comunicação ao usuário.
+  const retornos = [
+    {nome:'Já creditado', alteracoes:{creditado:true}},
+    {nome:'Sem confirmação', alteracoes:{creditado:null}},
+    {nome:'Elegível', alteracoes:{}},
+    {nome:'Sem acesso', alteracoes:{}, acesso:false}
+  ];
+  function proximoPasso(indice) {
+    const caso=retornos[indice];
+    const acesso=caso.acesso===false?{...contexto,podeReembolsar:false}:contexto;
+    const {rota}=preparar(42,{...registro,...caso.alteracoes},acesso);
+    // O destinatário e o valor permanecem no serviço, fora da resposta à LLM.
+    const opcoes={
+      REPETIDO:['Informar e encerrar','O crédito do pedido 42 já consta na carteira.'],
+      REVISAR:['Pedir revisão','Ainda não consegui confirmar o crédito. É preciso verificar a carteira.'],
+      PROSSEGUIR:['Aguardar registro','O pedido está elegível. Falta a confirmação do crédito.'],
+      NEGAR:['Interromper','Esta sessão não permite solicitar o reembolso.']
+    };
+    const [acao,mensagem]=opcoes[rota];
+    return {resultado:{rota},acao,mensagem};
+  }
+  const modelo = Object.freeze({formato, decidir, preparar, registro, contexto, cenarios, retornos, proximoPasso});
   if (typeof module !== 'undefined' && module.exports) module.exports = modelo;
   else root.Caso = modelo;
 })(typeof window !== 'undefined' ? window : globalThis);

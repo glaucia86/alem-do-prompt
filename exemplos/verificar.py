@@ -39,8 +39,13 @@ print("SPARQL identifica Ana como a única compradora do pedido 42.")
 fatos.remove((loja.ana, loja.fezPedido, loja.pedido42))
 assert compradores(fatos) == set()
 assert not valido(fatos)
-for pessoa in (loja.ana, loja.bruno):
-    fatos.add((pessoa, loja.fezPedido, loja.pedido42))
+# A integração copiou o ID de quem atendeu. A contagem é válida, o vínculo está errado.
+fatos.add((loja.bruno, loja.fezPedido, loja.pedido42))
+assert valido(fatos)
+assert compradores(fatos) == {loja.bruno}
+assert compradores(fatos) != compradores(com_inferencia)
+print("SHACL aceita o ID errado quando ele é o único. Confira o mapeamento com Vendas.")
+fatos.add((loja.ana, loja.fezPedido, loja.pedido42))
 assert len(compradores(fatos)) == 2
 assert not valido(fatos)
 print("SHACL rejeita o pedido sem comprador ou com dois compradores.")

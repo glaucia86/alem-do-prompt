@@ -57,18 +57,10 @@ body,.reveal{font-family:Space,Arial,sans-serif;-webkit-font-smoothing:antialias
 .firstcall{margin-top:80px}
 .firstcall h3{font-size:91px}
 .firstcall p{max-width:590px}
-.records,.orders,.factset,.attempts{margin-top:85px}
-.records>div,.orders>div,.factset>div,.procedure>div,.attempts>div{display:grid;border-top:2px solid var(--line);align-items:center;column-gap:30px;padding:38px 0;grid-template-columns:405px 1fr}
+.records,.factset,.attempts{margin-top:85px}
+.records>div,.factset>div,.procedure>div,.attempts>div{display:grid;border-top:2px solid var(--line);align-items:center;column-gap:30px;padding:38px 0;grid-template-columns:405px 1fr}
 .records p{font-size:38px}
 .records b,.attempts b{color:var(--hi)}
-.orders>div{grid-template-columns:485px 1fr;padding:45px 0}
-.orders span{font-weight:700;font-size:76px;letter-spacing:-.055em}
-.orders p{font-size:46px;line-height:1.26}
-.reveal .network{width:100%;height:410px;display:block;margin-top:37px;color:var(--hi);overflow:visible}
-.network .relation{font:32px DM;text-anchor:middle;fill:var(--hi)}
-.network .object{font:700 67px Space;letter-spacing:-.05em;fill:var(--ink)}
-#grafo .network .object{fill:var(--hi)}
-#grafo .network .relation{fill:var(--ink)}
 .compare,.trade{margin-top:108px}
 .compare h3{font-size:62px;margin:40px 0 40px}
 .compare code{display:block;font-size:30px;margin-top:37px;color:var(--hi)}
@@ -140,14 +132,11 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
 .trade h3{font-size:67px;margin:40px 0 42px}
 .trade p{font-size:36px;max-width:635px}
 .reveal #qwantyco .brand{width:296px}
-#qwantyco .intro{font-size:35px;letter-spacing:-.03em;margin-top:69px;color:#eef2ff}
-#qwantyco h2{font-size:104px;margin-top:75px;line-height:1.03}
-#qwantyco em{color:#c1deff}
 .talk{margin-top:87px}
 .talk h3{font-size:55px;letter-spacing:-.05em}
 .talk>div{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;gap:16px;font-size:32px}
 .talk b{font:30px DM;color:var(--hi);margin-right:15px}
-.reveal .finish h2{font-size:112px;line-height:1.01;margin-top:71px}
+.reveal .finish h2{font-size:104px;line-height:1.01;margin-top:44px}
 .finishlink{position:absolute;bottom:94px;font:31px DM;letter-spacing:-.04em;color:var(--hi)}
 .reveal .finish .tag{display:none}
 .reveal .slides .fragment{transition:opacity .24s ease,transform .35s var(--ease);transform:translateY(14px)}
@@ -163,9 +152,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
 .reveal:not(.overview) .present :is(.split,.sub){animation-delay:.10s}
 .reveal:not(.overview) .present .coverword,.reveal:not(.overview) .present h1 em{animation:wipe .73s var(--ease) .13s backwards}
 .reveal:not(.overview) .present .cursor{animation:blink 1.1s steps(1) .77s 3}
-.reveal:not(.overview) .present :is(.records,.orders,.procedure,.factset)>div:not(.fragment){animation:rise .55s var(--ease) backwards;animation-delay:calc(.08s + var(--i,0) * .09s)}
-.reveal:not(.overview) .present .edge path{stroke-dasharray:800;animation:route .88s var(--ease) both;animation-delay:calc(.15s + var(--i,0) * .23s)}
-.reveal:not(.overview) .present .network .object{animation:rise .55s var(--ease) .10s backwards}
+.reveal:not(.overview) .present :is(.records,.procedure,.factset)>div:not(.fragment){animation:rise .55s var(--ease) backwards;animation-delay:calc(.08s + var(--i,0) * .09s)}
 .reveal:not(.overview) .present .phones{animation:lens 2.6s var(--ease) both}
 #speaker:not([hidden]){animation:voice 4.4s var(--ease) both}
 #speaker .person{animation:wipe .52s var(--ease) .09s backwards}
@@ -212,7 +199,6 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
 .reveal .tag::before{content:"M   Índice";font:18px DM;opacity:0;display:inline-block;margin-right:24px;text-transform:none;color:var(--hi);transition:opacity .2s}
 .reveal .tag:is(:hover,:focus-visible)::before{opacity:1}
 .reveal .tag b{pointer-events:none}
-.reveal .slides .network .from-types,.reveal .slides .network .signal{display:none}
 #chamada pre em:nth-child(2),#contexto .queries pre em,#api code .retained,#api code .omit{position:relative;display:inline-block}
 #chamada pre em:nth-child(2)::after,#contexto pre em::after,#api .omit::after{content:"";position:absolute;bottom:0;left:0;right:0;height:.08em;transform-origin:0 50%;background:currentColor;transform:scaleX(0);transition:transform .45s var(--ease)}
 #chamada:has(.verdict.visible) pre em:nth-child(2)::after,#contexto .queries>div:last-child pre em::after,#api:has(.apirow.visible) .omit::after{transform:scaleX(1)}
@@ -241,7 +227,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
 #simulacao .outcome h3[data-state="DESTINO"]{color:#ffb39a}
 #camadas .checks>div:last-child{font-weight:700}
 .reveal .slides .fragment{transition:opacity .23s ease,transform .43s var(--ease)}
-#capitulos{border:0;color:#edf4ff;background:#080d20;padding:0;margin:auto;max-width:none;max-height:100dvh;width:min(91vw,1020px);font:clamp(17px,2.5vmin,28px) Space}
+#capitulos{border:0;color:#edf4ff;background:#080d20;padding:0;margin:auto;max-width:none;max-height:100dvh;width:min(91vw,1020px);font:clamp(17px,2.32vmin,27px) Space}
 #capitulos::backdrop{background:rgba(3,6,20,.86)}
 #capitulos nav{padding:clamp(22px,4vmin,50px)}
 #capitulos header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.3em}
@@ -258,8 +244,6 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
 @keyframes markTrace{0%{opacity:0;stroke-dashoffset:1}10%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
 @keyframes unfurl{from{transform:translateY(105%)}to{transform:translateY(0)}}
 @keyframes offsetIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes eraseType{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-23px)}}
-@keyframes flow{0%{stroke-dashoffset:.11;opacity:0}13%,80%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
 @keyframes underline{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes revealIdentifier{from{opacity:0;transform:translateX(-17px)}to{opacity:1;transform:translateX(0)}}
 @media screen and (prefers-reduced-motion:no-preference){
@@ -269,17 +253,12 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
   .reveal:not(.overview) .present.cover .sub i{animation:unfurl .69s var(--ease) backwards;animation-delay:calc(.15s + var(--step) * .072s)}
   .reveal:not(.overview) .present.cover .byline{animation:rise .46s var(--ease) .48s backwards}
   .reveal:not(.overview) .present.cover h1 em{animation:wipe .68s var(--ease) .05s backwards}
-  .reveal:not(.overview) .present :is(.sentence:not(.second) code,.checks>div:not(.fragment),tbody tr){animation:rise .44s var(--ease) backwards;animation-delay:calc(.07s + .093s * var(--i))}
+  .reveal:not(.overview) .present :is(.sentence:not(.second) code,.checks>div:not(.fragment),tbody tr:not(.fragment)){animation:rise .44s var(--ease) backwards;animation-delay:calc(.07s + .093s * var(--i))}
   .reveal:not(.overview) .present :is(.sentence:not(.second) code){animation-name:revealIdentifier;animation-duration:.6s}
-  .reveal:not(.overview) #grafo.present .network .edge path{animation:none;stroke-dasharray:none}
-  .reveal:not(.overview) #grafo.present .network .from-types{display:block;animation:eraseType .27s var(--ease) .04s both;fill:#f6f8ff}
-  .reveal:not(.overview) #grafo.present .network .object:not(.from-types){animation:offsetIn .4s var(--ease) .23s both}
-  .reveal:not(.overview) #grafo.present .network .signal{display:block;pointer-events:none}
-  .reveal:not(.overview) #grafo.present .network .signal path{stroke:#f7fbff;stroke-width:7;stroke-dasharray:.11 1.02;animation:flow .98s var(--ease) both;animation-delay:calc(.34s + .2s * var(--i))}
   .reveal:not(.overview) #comparacao.present .compare>div:last-child{animation:revealIdentifier .42s var(--ease) .22s backwards}
-  .reveal:not(.overview) #contexto.present .queries>div:last-child pre em::after{animation:underline .72s var(--ease) .34s backwards}
-  .reveal:not(.overview) #contexto.present .queries>div:last-child h3{animation:rise .43s var(--ease) .63s backwards;color:var(--hi)}
-  .reveal:not(.overview) #contexto.present .queries>div:last-child p{animation:rise .35s var(--ease) .73s backwards}
+  .reveal:not(.overview) #contexto.present .queries>div:last-child.visible pre em::after{animation:underline .72s var(--ease) .34s backwards}
+  .reveal:not(.overview) #contexto.present .queries>div:last-child.visible h3{animation:rise .43s var(--ease) .63s backwards;color:var(--hi)}
+  .reveal:not(.overview) #contexto.present .queries>div:last-child.visible p{animation:rise .35s var(--ease) .73s backwards}
   .reveal:not(.overview) #camadas.present .fragment.visible b{animation:revealIdentifier .48s var(--ease) .09s backwards}
   .reveal:not(.overview) #processo.present .stop{animation:rise .58s var(--ease) .4s backwards}
   #speaker:not([hidden]) .portrait{animation:offsetIn .5s var(--ease) .06s backwards}
@@ -328,20 +307,20 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
 .reveal #escopo table{margin-top:65px;font-size:34px}
 #escopo th{padding-bottom:22px}
 #escopo td{padding:26px 20px 26px 0}
-#escopo td:first-child{width:37%}
-.reveal .pull h2{font-size:98px;margin-top:60px}
-.commits{display:flex;gap:99px;align-items:center;margin-top:111px;position:relative}
+#escopo td:first-child{width:48%}
+.reveal .pull h2{font-size:86px;margin-top:24px}
+.commits{display:flex;gap:99px;align-items:center;margin-top:55px;position:relative}
 .commits:before{content:'';position:absolute;top:50%;left:0;right:0;height:3px;background:#aabad6}
 .commits>div{display:flex;align-items:center;gap:29px;z-index:1;background:var(--bg);padding-right:51px}
 .commits b{display:grid;width:99px;height:99px;place-items:center;border:3px solid var(--hi);border-radius:100%;font:42px DM}
 .commits>div:first-child b{background:var(--hi);color:white}
 .commits span{font-size:37px}
-.pull .question{font-size:62px;font-weight:700;letter-spacing:-.055em;margin-top:94px}
+.pull .question{font-size:62px;font-weight:700;letter-spacing:-.055em;margin-top:39px}
 .pull .sources{position:absolute;bottom:60px;font-size:25px;letter-spacing:-.025em;color:var(--dim)}
 .pull .sources a,.finishlink .coyle{color:var(--hi)}
 .reveal .finishlink .coyle{display:block;font:25px Space;letter-spacing:-.03em;color:#d5e3fb;margin-bottom:13px}
 .reveal .finishlink{bottom:60px}
-#capitulos nav>button{padding:.55em .3em}
+#capitulos nav>button{padding:.40em .3em}
 /* Uma única imagem transparente por avanço. O alinhamento é idêntico na tela e na impressão. */
 .reveal .slides>section.diagram{--bg:#f9fafb}
 .reveal .slides .layers{position:absolute;inset:0;width:100%;height:100%;margin:0}
@@ -362,3 +341,146 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:5px}
   .reveal .slides #repeticao .layers .fragment{clip-path:inset(0 0 100% 0)}
   .reveal .slides .layers .fragment.visible,.reveal .slides #repeticao .layers .fragment.visible,.reveal.overview .layers img.fragment{clip-path:inset(0)}
 }
+/* A mesma estrutura de frase liga a definição do domínio aos fatos de um pedido. */
+.lesson .definition{font-size:46px;letter-spacing:-.038em;line-height:1.21;margin-top:36px;max-width:1405px;color:var(--dim)}
+.lesson .definition b,.entail b{color:var(--hi)}
+.phrase{display:grid;grid-template-columns:35% 32% 33%;align-items:baseline;margin-top:80px}
+.phrase span,.meaning span,.entail span,.turns span,.origin span,.evidence span,.audit span,.takeaway span,.dialogue span{font:30px DM;letter-spacing:-.035em;color:var(--hi)}
+.phrase strong{font-size:75px;line-height:1.12;display:block;border-top:2px solid var(--line);padding-top:26px;margin-top:21px;letter-spacing:-.06em}
+.phrase div:nth-child(2) strong{color:var(--hi);font-weight:400}
+.phrase.continued{margin-top:12px}
+.entail{display:flex;gap:64px;align-items:baseline;position:absolute;bottom:109px}
+.entail p{font-size:58px;letter-spacing:-.045em}
+#grafo .phrase{margin-top:55px}
+#grafo .phrase strong{font-size:68px;padding-top:18px}
+#grafo .phrase.continued{margin-top:5px}
+#grafo .phrase>div:nth-child(2) strong{color:var(--ink)}
+#grafo .phrase>div:not(:nth-child(2)) strong{color:var(--hi)}
+#agente .definition{font-size:40px}
+.turns,.dialogue,.origin,.audit,.takeaway,.evidence{margin-top:59px}
+.turns>div,.dialogue>div,.origin>div,.audit>div,.takeaway>div,.evidence>div{display:grid;align-items:center;grid-template-columns:345px 1fr;border-top:2px solid var(--line);padding:24px 0}
+.turns p,.evidence p,.dialogue p,.takeaway p{font-size:39px;line-height:1.2;letter-spacing:-.035em}
+.turns>div:nth-child(2) span,.turns>div:nth-child(4) span{color:white;font-weight:700}
+#cliente h2{font-size:87px;margin-top:70px;letter-spacing:-.047em;font-weight:400}
+#cliente .specific{font-weight:700;font-size:105px;letter-spacing:-.062em}
+#cliente .specific em{color:#c8e0ff}
+.origin>div,.audit>div{grid-template-columns:28% auto 16%;font-size:45px;letter-spacing:-.045em}
+.origin code,.audit code{font-size:37px}
+.origin b,.audit b{text-align:right}
+#semantica h2{font-size:70px}
+.meaning{display:grid;grid-template-columns:1fr 1fr;margin-top:90px;gap:75px}
+.meaning>div{border-top:2px solid var(--line);padding-top:25px}
+.meaning h3{font-size:63px;line-height:1.06;margin:33px 0 29px}
+.meaning p{color:var(--dim);font-size:36px;line-height:1.26}
+#resposta .options{margin:45px 0 24px;gap:36px;border-bottom:2px solid var(--line)}
+#resposta .options button{border:0;border-bottom:5px solid transparent;padding:10px 0 20px;color:var(--dim);min-width:0}
+#resposta .options button[aria-pressed=true]{background:transparent;color:var(--hi);border-bottom-color:currentColor}
+#resposta .options button:hover{color:var(--hi)}
+#resposta .dialogue{margin:0}
+#resposta .dialogue>div{grid-template-columns:415px auto;padding:21px 0}
+#resposta .dialogue>div:first-child{border:none}
+#resposta .dialogue code{font-size:39px}
+#resposta .dialogue p{font-weight:700;font-size:40px}
+#toolResult{color:var(--hi)}
+#rastro h2{margin-top:45px}
+.audit>div:last-child{color:#ffb39a}
+.audit>div:last-child span{color:inherit}
+#rastro .action{margin-top:60px;font-size:49px;font-weight:700;letter-spacing:-.045em}
+.reveal #qwantyco .brand{width:240px}
+#qwantyco h2{font-size:88px;margin-top:65px}
+#qwantyco .evidence{margin-top:57px}
+.evidence>div{padding:26px 0}
+#qwantyco .bottom{color:#e2ecff}
+.voices{display:grid;grid-template-columns:32% 35% 33%;align-items:center;padding-bottom:33px;margin-bottom:53px;border-bottom:2px solid var(--line)}
+.voices>div{display:flex;align-items:center;gap:23px}
+.voices b{display:block;letter-spacing:-.05em;font-size:34px}
+.voices span{display:block;margin-top:6px;font-size:23px;letter-spacing:-.025em;color:var(--dim)}
+.voices .portrait{width:87px;height:87px;font-size:32px;color:white;background:#1a43cf}
+#referencias .face,#perguntas .face{padding-top:61px}
+#referencias .sha{display:block;margin-top:14px;font-size:37px}
+#perguntas .voices{margin-bottom:53px}
+#perguntas .finishlink{position:absolute;bottom:61px}
+#revisao h2{margin-top:66px}
+#revisao .takeaway{margin-top:88px}
+.takeaway span{font-size:33px;color:#c7dcff}
+.takeaway>div{grid-template-columns:310px auto;padding:30px 0}
+.takeaway p{font-size:46px;font-weight:700;letter-spacing:-.041em}
+@media screen and (prefers-reduced-motion:no-preference){
+  .reveal:not(.overview) .lesson.present .phrase:not(.continued)>div{animation:rise .5s var(--ease) both}
+  .reveal:not(.overview) .lesson.present .phrase:not(.continued)>div:nth-child(2){animation-delay:.15s}
+  .reveal:not(.overview) .lesson.present .phrase:not(.continued)>div:nth-child(3){animation-delay:.30s}
+  .reveal:not(.overview) .present .voices{animation:rise .4s var(--ease) both}
+  #resposta .options button{transition:border-color .2s,color .2s}
+}
+
+/* Dados e relações do caso corporativo. */
+#chamada .firstcall .label{white-space:nowrap}
+#agente h2,#camadas h2,#estados h2{margin-top:42px}
+#agente h2,#loop h2{font-size:72px}
+.experiment{display:grid;grid-template-columns:38% 62%;margin-top:68px}
+.experiment strong{display:block;font-size:238px;line-height:.92;letter-spacing:-.038em;color:var(--hi);margin:0 0 22px -18px}
+.experiment p{font-size:43px;letter-spacing:-.04em}
+.experiment>div+div>p{font-weight:700;font-size:49px;margin-bottom:35px}
+.experiment>div>div{border-top:2px solid var(--line);padding:24px 0 28px}
+.experiment span,.paths span,.program span{font:28px DM;color:var(--hi);letter-spacing:-.03em}
+.experiment span{display:block;margin-bottom:12px}
+#agente .bottom a{color:var(--hi);border-bottom:2px solid currentColor}
+#cliente h2{font-weight:700;font-size:96px;margin-top:42px}
+.origin{margin-top:50px}
+.origin>div{grid-template-columns:23% 53% 24%;padding:21px 0;font-size:42px}
+.origin span{color:#cee2ff}
+.origin>div:last-child b{color:#cfebff}
+.entail p{font-size:48px}
+.entail{gap:48px}
+.phrase{grid-template-columns:38% 27% auto}
+.relations{margin-top:72px}
+.relations>div,.machine>div{display:grid;grid-template-columns:35% 32% 33%;align-items:center;border-top:2px solid var(--line);font-size:51px;letter-spacing:-.045em;padding:30px 0}
+.relations small{font:30px DM;color:var(--hi)}
+.relations span{font-size:41px;display:flex;align-items:center;gap:20px;padding-right:60px;color:var(--dim)}
+.relations span:after,.machine i{content:"";display:block;flex:1;background:currentColor;height:2px;position:relative}
+.relations span:before{content:"";width:48px;height:2px;background:currentColor}
+.relations span{position:relative}
+.relations span:after{height:22px;clip-path:polygon(0 44%,calc(100% - 18px) 44%,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,calc(100% - 18px) 56%,0 56%)}
+.relations>div:last-child,.relations>div:last-child span{color:var(--hi)}
+#camadas td:first-child{width:29%;font-weight:700}
+#camadas td:nth-child(2){width:38%}
+#camadas td{padding:20px 21px 20px 0;font-size:32px}
+#camadas table{margin-top:49px}
+.program{margin-top:52px}
+.program>div{display:grid;grid-template-columns:1fr 326px;align-items:center;min-height:63px}
+.program code{font-size:35px}
+.program span{font-size:27px}
+.program>div:nth-child(5){background:#173cc8;margin:0 -19px;padding:0 19px}
+.program>div:nth-child(5) span{color:white}
+#simulacao dd{font-size:37px}
+.machine{margin-top:57px}
+.machine>div{grid-template-columns:21% 1fr 38% 1fr 22%;gap:28px;padding:27px 0;font-size:43px}
+.machine i{color:var(--hi)}
+.machine i:nth-of-type(2):after{content:'';display:block;position:absolute;right:0;top:-7px;width:14px;height:14px;transform:rotate(45deg);border:solid currentColor;border-width:3px 3px 0 0}
+.machine small{color:var(--dim);font-size:35px;text-align:center;letter-spacing:-.025em}
+.machine b{color:var(--hi)}
+#virtual .topology{margin-top:68px}
+.endpoints{display:flex;align-items:center;gap:33px;font-size:46px;font-weight:700;letter-spacing:-.04em}
+.endpoints span:nth-child(3){font:38px DM;letter-spacing:-.055em;color:var(--hi)}
+.endpoints em{position:relative;flex:1;font:27px DM;text-align:center;padding-bottom:11px;border-bottom:2px solid currentColor}
+.endpoints em:after{content:'';position:absolute;right:0;bottom:-8px;width:12px;height:12px;transform:rotate(45deg);border:solid currentColor;border-width:3px 3px 0 0}
+.paths{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.paths>div{border-top:2px solid var(--line);padding-top:26px}
+.paths h3{font-size:56px;margin:20px 0}
+.paths p{font-size:36px;color:var(--dim)}
+#perguntas h2{font-size:91px;line-height:1.02;margin-top:25px}
+#perguntas .voices{margin-bottom:42px}
+#revisao h2{margin-top:42px;font-size:94px}
+#revisao .takeaway{margin-top:52px}
+#revisao .takeaway>div{padding:24px 0;grid-template-columns:345px auto}
+#revisao .takeaway p{font-size:41px}
+#revisao .takeaway span{font-size:30px}
+#referencias .sources{font-size:23px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .reveal:not(.overview) #revisao.present .takeaway>div{animation:rise .48s var(--ease) backwards}
+  #revisao.present .takeaway>div:nth-child(2){animation-delay:.1s}
+  #revisao.present .takeaway>div:nth-child(3){animation-delay:.2s}
+  #revisao.present .takeaway>div:nth-child(4){animation-delay:.3s}
+}
+
+.reveal .layers:after{content:""}
