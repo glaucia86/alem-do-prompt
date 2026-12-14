@@ -447,12 +447,26 @@
     return;
   }
   if(!isReceiver)window.addEventListener('keydown',key,true);
+  // Os identificadores são únicos por slide. Medir em coordenadas da tela
+  // evita saltos quando o mesmo elemento muda de contêiner entre diagramas.
+  function matchAnchors(from,to) {
+    const previous=new Map($$('[data-id]',from).map(el=>[el.dataset.id,el]));
+    return $$('[data-id]',to).filter(el=>previous.has(el.dataset.id)).map(el=>{
+      const id=el.dataset.id;
+      const options={
+        measure:node=>node.getBoundingClientRect(),
+        styles:['background-color','border-color','border-radius','color']
+      };
+      return {from:previous.get(id),to:el,options};
+    });
+  }
   Reveal.initialize({
     width:1600,height:900,center:false,margin:0,minScale:.05,maxScale:5,
     controls:false,progress:false,hash:true,history:false,slideNumber:false,
     hashOneBasedIndex:false,respondToHashChanges:true,transition:'fade',
     backgroundTransition:'none',transitionSpeed:'fast',view:'slide',scrollActivationWidth:null,
-    autoAnimate:!reduced,autoAnimateUnmatched:true,disableLayout:false,overview:true,keyboard:true,touch:true,
+    autoAnimate:!reduced,autoAnimateMatcher:matchAnchors,
+    autoAnimateUnmatched:true,disableLayout:false,overview:true,keyboard:true,touch:true,
     help:true,showNotes:false,plugins:hasHTTP ? [RevealNotes] : []
   }).then(()=>{
     Reveal.on('slidechanged',e=>{
