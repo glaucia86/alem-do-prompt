@@ -125,3 +125,17 @@ O caso adapta uma discussão de Frank Coyle sobre um agente que confunde o compr
 - [SQLite UPSERT](https://www.sqlite.org/lang_upsert.html) e [AWS Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) sobre operações idempotentes.
 - [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/).
 - [Reveal.js](https://github.com/hakimel/reveal.js/releases/tag/6.0.2) sob [licença MIT](vendor/reveal/LICENSE). Fontes [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt), [IBM Plex Sans](assets/fonts/IBMPlexSans-OFL.txt) e [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) sob a SIL Open Font License. As marcas e os retratos pertencem a seus respectivos titulares.
+
+## Conferência visual
+
+Instale Python 3.10 ou superior, além do Node.js, para rodar a conferência no Chromium.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+npm run qa
+```
+
+O comando percorre todos os slides, fragmentos e escolhas das duas demonstrações em 1280 × 720 e 1920 × 1080. Verifica as margens de 10%, os limites de texto, os cruzamentos entre traços e rótulos, o contraste e a largura do código. A contagem considera o título e o corpo, inclusive o código. Ignora a paginação e as notas. Para guardar uma captura por etapa e o relatório, use `npm run qa -- --screenshots local/quadros --out local/qa.json`.
+
+Confira os movimentos também com as setas, com a redução de movimento desativada. No slide 12, o arco deve percorrer as quatro posições junto com o foco em `data-line-numbers`. O controlador lê os intervalos no avanço do Reveal e mantém uma única cópia do código no DOM. Nos slides 14 e 15, siga o campo `pedido: 42` nos dois sentidos. A impressão e o mapa mostram o último estágio de cada diagrama.
