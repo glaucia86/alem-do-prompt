@@ -44,7 +44,32 @@ for(const [number,id,count] of [[9,'comparacao',4],[17,'processo',5],[20,'repeti
   });
 }
 
-test('A distribuição pública reserva o roteiro para importação local', () => {
-  assert.match(html, /<!-- LOCAL_NOTES -->/);
-  assert.doesNotMatch(html, /window\.ROTEIRO\s*=/);
+const embedded = html.match(/<script id="roteiro" type="application\/json">([\s\S]*?)<\/script>/);
+test('O link público contém todas as falas, na ordem e nos tempos dos slides', () => {
+  assert.ok(embedded);
+  assert.ok(embedded.index < html.indexOf('<script src="js/palco.js'));
+  const notes = JSON.parse(embedded[1]);
+  assert.deepEqual(notes.map(n=>n.id), slides.map(s=>s.id));
+  let start = 0;
+  for(const [i,n] of notes.entries()){
+    assert.equal(n.start,start,n.id);
+    assert.equal(n.seconds,slides[i].seconds,n.id);
+    assert.ok(n.body.length && n.support.length,n.id);
+    for(const part of [n.cue,n.speaker,n.next,n.time,...n.body,...n.support]){
+      assert.ok(typeof part === 'string' && part.trim().length,n.id);
+    }
+    start+=n.seconds;
+  }
+});
+
+test('Cada etapa interativa aponta para um parágrafo do roteiro público', () => {
+  const notes=JSON.parse(embedded[1]);
+  for(const [i,s] of slides.entries()){
+    const fragments=new Set([...s.content.matchAll(/data-fragment-index="(\d+)"/g)].map(m=>m[1]));
+    const scenarios=[...s.content.matchAll(/data-preset="/g)].length;
+    if(!fragments.size && !scenarios) continue;
+    const {sync,body}=notes[i];
+    assert.equal(sync.length, scenarios || fragments.size+1,s.id);
+    assert.ok(sync.every(k=>Number.isInteger(k) && k>=0 && k<body.length),s.id);
+  }
 });

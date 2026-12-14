@@ -12,7 +12,21 @@
     {name:'Pedro Mello',role:'Gerente de Desenvolvimento',initials:'PM',photo:''},
     {name:'Alexandre Nascimento',role:'CTO',initials:'AN',photo:'assets/images/alexandre.jpg',close:true}
   ];
-  let notes = window.ROTEIRO || [];
+  function checkNotes(json){
+    if(Array.isArray(json)&&json.length!==slides.length)throw new RangeError('Este arquivo tem '+json.length+' notas. Use o roteiro de '+slides.length+' slides desta edição.');
+    if(!Array.isArray(json)||json.some((n,i)=>n.id!==slides[i].id||!Array.isArray(n.body)||!n.body.length||
+      !Array.isArray(n.support??[])||![n.time,n.cue,n.next,...n.body,...(n.support??[])].every(t=>typeof t==='string')||
+      (n.sync&&(!Array.isArray(n.sync)||n.sync.some(k=>!Number.isInteger(k)||k<0||k>=n.body.length)))))throw Error();
+    return json;
+  }
+  let notes=[];
+  if($('#roteiro'))try{
+    notes=checkNotes(JSON.parse($('#roteiro').textContent));
+  }catch(error){
+    // Um erro no roteiro não deve interromper a projeção.
+    console.error(error);
+    notes=[];
+  }
   const hasHTTP = /^https?:$/.test(location.protocol);
   const isReceiver = /[?&]receiver/.test(location.search);
   let panel=null, started=0, elapsed=0, ticker, banner, flash, preset=0;
@@ -43,14 +57,13 @@
   graph.append(motion);
   $$('.sentence,.checks,tbody').forEach(group=>Array.from(group.children).forEach((item,j)=>
     item.style.setProperty('--i',group.matches('.sentence')?j%3:j)));
-  function hints(s){return [s.dataset.title]}
   function loadNotes() {
     slides.forEach((s,i)=>{
       $('.notes',s)?.remove();
       const n=notes[i];
       const aside=document.createElement('aside'); aside.className='notes';
-      const lines=n?[n.cue,...n.body,n.next]:hints(s);
-      aside.innerHTML='<b>'+esc(n?.time||'Guia público')+' &nbsp; '+esc(s.dataset.title)+'</b>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('');
+      const lines=n?[n.cue,...n.body,n.next,...(n.support||[])]:[s.dataset.title];
+      aside.innerHTML='<b>'+esc(n?.time||'')+' &nbsp; '+esc(s.dataset.title)+'</b>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('');
       s.append(aside);
     });
   }
@@ -177,8 +190,7 @@
     const d=q=>$(q,doc);
     const shown=new Set($$('.fragment.visible',s).map(el=>el.dataset.fragmentIndex)).size;
     d('#position').textContent=pad(i+1)+' / '+slides.length+(s.querySelector('.fragment')?'    •    '+shown+'/'+new Set($$('.fragment',s).map(el=>el.dataset.fragmentIndex)).size+' destaques':'');
-    d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Guia público';
-    d('#quick').hidden=!!n;
+    d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Roteiro indisponível';
     d('#map').disabled=s.classList.contains('phase');
     d('#title').textContent=s.dataset.title;
     const slot=plan[i];
@@ -191,15 +203,14 @@
     d('#jump').value=String(i);
     if(force||noteKey!==s.id){
       noteKey=s.id;
-      const lead=n?esc(n.cue):'Você está no guia público. Para ler a fala completa, abra o HTML de palco ou carregue o roteiro JSON nesta janela. A importação vale até recarregar os slides.';
+      const lead=n?esc(n.cue):'Não foi possível ler as notas desta edição. Atualize a página ou abra Configurar para selecionar uma cópia local.';
       const backup=n?.support?.length?'<div class="support"><h2>Para consulta</h2>'+n.support.map(formatParagraph).join('')+'</div>':'';
-      d('#body').innerHTML='<div class="cue">'+lead+'</div><div id="story">'+(n?.body||hints(s)).map(formatParagraph).join('')+'</div>'+
+      d('#body').innerHTML='<div class="cue">'+lead+'</div><div id="story">'+(n?.body||[s.dataset.title]).map(formatParagraph).join('')+'</div>'+
         (n?'<div class="pass">'+esc(n.next)+'</div>':'')+backup;
       d('#body').scrollTop=0;
       activeBeat=-1;
     }
-    const sync=n?.sync||(s.classList.contains('diagram')?hints(s).map((_,i)=>i):null);
-    const beat=sync?.[s.id==='simulacao'?preset:shown];
+    const beat=n?.sync?.[s.id==='simulacao'?preset:shown];
     if(Number.isInteger(beat)&&beat!==activeBeat){
       const story=d('#story'),line=story.children[beat];
       if(line){
@@ -273,7 +284,6 @@
     #next{font-size:18px;color:#bdd3ff;flex:1}strong{font-weight:600}#mode{font-size:13px;color:#b1c4e4}
     #story .current{padding:10px 17px 14px;border-left:4px solid #76aeff;background:#121f3b}
     #story .current .beat{margin-top:0}
-    #quick{color:white;border-color:#5979ff;background:#2041ac}
     .support{margin-top:1.45em;font-size:.89em;color:#d7e4ff;border-top:1px solid #303b52}
     .support h2{font-size:1.05em;color:#a5caff}
     #open,#demo{background:#1c43ec;color:white;border-color:#5878fd}
@@ -284,7 +294,7 @@
     @media(max-height:580px){header,footer{padding:6px 12px}#mode{display:none}button,select{font-size:14px;padding:5px}#title{margin:4px 0 0;font-size:23px}}
     </style>
     <body><header><div class="bar"><span id="mode"></span><span id="position"></span><span id="duration"></span><div class="spacer"></div><span id="chrono">00:00</span>
-    <button id="quick" hidden>Carregar roteiro JSON</button><button id="toggle">Iniciar</button><button id="reset">Zerar</button><button id="less">A−</button><button id="more">A+</button></div><h1 id="title"></h1></header>
+    <button id="toggle">Iniciar</button><button id="reset">Zerar</button><button id="less">A−</button><button id="more">A+</button></div><h1 id="title"></h1></header>
     <main id="body"></main>
     <footer><div class="bar">A seguir <strong id="next"></strong><button id="demo" hidden></button><button id="back">Anterior</button><button id="open">Avançar</button></div><div class="bar" id="team"></div></footer>
     <dialog id="setup"><div class="bar"><strong>Preparação local</strong><span class="spacer"></span><button id="close">Fechar</button></div>
@@ -293,14 +303,13 @@
     <div class="bar"><select id="jump" aria-label="Ir ao slide"></select><select id="map" aria-label="Vinheta ao entrar no slide"><option value="">Sem vinheta automática</option></select></div>
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
-    <h3>Roteiro</h3><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
+    <h3>Roteiro</h3><p>A apresentação já inclui as falas completas. Se você carregar outra versão, ela ficará apenas nesta sessão.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
     <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. D alterna o cenário do reembolso. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
     const d=q=>$(q,doc), bind=(q,fn)=>d(q).onclick=()=>{fn();d(q).blur()};
     const setSize=delta=>{scale=Math.max(18,Math.min(46,scale+delta));d('#body').style.fontSize=scale+'px'};
     setSize(0);
-    bind('#quick',()=>d('#read').click());
     bind('#less',()=>setSize(-2));bind('#more',()=>setSize(2));
     bind('#toggle',()=>updateTimer('switch'));bind('#reset',()=>updateTimer('reset'));
     bind('#back',()=>Reveal.prev());bind('#open',()=>Reveal.next());
@@ -338,13 +347,9 @@
     d('#read').onchange=async e=>{
       if(!e.target.files[0])return;
       try{
-        const json=JSON.parse(await e.target.files[0].text());
-        if(Array.isArray(json)&&json.length!==slides.length)throw new RangeError('Este arquivo tem '+json.length+' notas. Use o roteiro de '+slides.length+' slides desta edição.');
-        if(!Array.isArray(json)||json.some((n,i)=>n.id!==slides[i].id||!Array.isArray(n.body)||!n.body.length||
-          !Array.isArray(n.support??[])||![n.time,n.cue,n.next,...n.body,...(n.support??[])].every(t=>typeof t==='string')||
-          (n.sync&&(!Array.isArray(n.sync)||n.sync.some(k=>!Number.isInteger(k)||k<0||k>=n.body.length)))))throw Error();
-        notes=json;loadNotes();refresh(true);
-        d('#msg').textContent='Roteiro carregado. '+notes.length+' notas disponíveis até recarregar os slides.';
+        notes=checkNotes(JSON.parse(await e.target.files[0].text()));
+        loadNotes();refresh(true);
+        d('#msg').textContent='Roteiro local carregado. Recarregue a apresentação para voltar ao roteiro original.';
         d('#save').disabled=false;
       }catch(err){
         d('#msg').textContent=err instanceof RangeError?err.message:'Use o roteiro JSON com uma fala por slide na ordem desta edição.';

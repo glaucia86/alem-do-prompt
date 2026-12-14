@@ -14,9 +14,11 @@ const arg=process.argv[2];
 if(arg){
   const notes=JSON.parse(await readFile(resolve(arg),'utf8'));
   const ids=Array.from(html.matchAll(/<section id="([^"]+)"/g),m=>m[1]);
-  if(!Array.isArray(notes)||notes.length!==ids.length||notes.some((n,i)=>n.id!==ids[i]||!Array.isArray(n.body)||![n.time,n.cue,n.next,...n.body].every(t=>typeof t==='string')))
+  if(!Array.isArray(notes)||notes.length!==ids.length||notes.some((n,i)=>n.id!==ids[i]||!Array.isArray(n.body)||!n.body.length||!Array.isArray(n.support??[])||![n.time,n.cue,n.next,...n.body,...(n.support??[])].every(t=>typeof t==='string')))
     throw Error('Roteiro incompatível com os slides.');
-  html=html.replace('<!-- LOCAL_NOTES -->',()=>'<script>window.ROTEIRO='+JSON.stringify(notes).replaceAll('<','\\u003c')+';</script>');
+  const slot=/<script id="roteiro" type="application\/json">[\s\S]*?<\/script>/;
+  if(!slot.test(html))throw Error('Roteiro original ausente.');
+  html=html.replace(slot,()=>'<script id="roteiro" type="application/json">'+JSON.stringify(notes).replaceAll('<','\\u003c')+'</script>');
 }
 for(const m of [...html.matchAll(/<link rel="stylesheet"( media="screen")? href="([^"]+)">/g)]) {
   let css=await text(m[2]);
