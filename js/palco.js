@@ -87,7 +87,7 @@
     preset=index;
     const nome=id=>id[0].toUpperCase()+id.slice(1);
     const textos={
-      DESTINO:['Bloquear','O destinatário difere da compradora.'],
+      DESTINO:['Bloquear','Bruno atendeu. Ana comprou.'],
       PROSSEGUIR:['Prosseguir','Ana é a compradora do 42.'],
       REVISAR:['Revisar','Falta identificar quem comprou.'],
       REPETIDO:['Encerrar','A carteira já registrou esse crédito.']
@@ -115,6 +115,7 @@
     const {resultado,acao,mensagem}=Caso.proximoPasso(index);
     $$('[data-result]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
     $('#toolResult').textContent=JSON.stringify(resultado);
+    $('#toolResult').dataset.flag=resultado.rota;
     $('#actionLabel').textContent=acao;
     $('#answerText').textContent='“'+mensagem+'”';
     refresh();
@@ -159,11 +160,12 @@
     const next={
       REVISAR:'O agente pede confirmação da assinatura.',
       DISPENSADA:'O agente explica por que a multa foi dispensada.',
-      AUTORIZADA:'Papel (RBAC) e alçada (ABAC) válidos. Falta confirmar o crédito.',
+      AUTORIZADA:'Papel e alçada válidos. Falta confirmar o crédito.',
       REPETIDO:'O agente informa o crédito que a carteira já confirmou.'
     };
     const route=$('#routeE12',slide);
     if(route.textContent===status)return;
+    route.dataset.state=status;
     route.textContent=status;
     $('#explainE12',slide).textContent=next[status];
     if(!reduced && step===undefined && slide.classList.contains('present'))
