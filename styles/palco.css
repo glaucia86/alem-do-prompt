@@ -170,3 +170,74 @@ body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antia
   .reveal .fragment {visibility:visible!important;opacity:1!important}
   .backgrounds,.slide-number,.reveal .pause-overlay,.reveal .speaker-notes,#speaker,#notice,.reveal .aria-status,.reveal .playback,#capitulos {display:none!important}
 }
+
+/* Os quatro passos do agente compartilham o mesmo índice de fragmento. */
+.runtime {--cols: 636px 620px;gap:24px}
+.reveal .runtime .walk {font-size:28px;line-height:1.72}
+.orbit-glow {fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transform-origin:310px 260px;transform:rotate(-123deg)}
+.station circle {fill:var(--muted);stroke:var(--bg);stroke-width:4}
+.runtime .station text {font:500 30px var(--mono);color:var(--muted);letter-spacing:-.03em}
+#loop:is([data-step="0"],:not([data-step])) .station:first-of-type,
+#loop[data-step="1"] .station:nth-of-type(2),
+#loop[data-step="2"] .station:nth-of-type(3),
+#loop[data-step="3"] .station:nth-of-type(4) {--lit:var(--accent)}
+.runtime .station circle {fill:var(--lit,var(--muted))}
+.runtime .station text {color:var(--lit,var(--muted))}
+#loop[data-step="1"] .orbit-glow {transform:rotate(-33deg)}
+#loop[data-step="2"] .orbit-glow {transform:rotate(57deg)}
+#loop[data-step="3"] .orbit-glow {transform:rotate(147deg)}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .orbit-glow {transition:transform .68s var(--ease)}
+  .runtime .station text {transition:color .3s}
+  #loop .caution {transition:opacity .32s}
+}
+@media screen {
+  html:not(.mapa) #loop:not([data-step="3"]) .caution {opacity:0}
+}
+.options {position:relative;display:flex;align-items:baseline;gap:42px}
+.options button {padding:7px 0 11px;border:0;background:none;color:var(--muted);font-size:32px;cursor:pointer}
+.options button[aria-pressed=true] {color:var(--text);font-weight:600}
+.options button:hover {color:var(--accent)}
+.options kbd {margin-left:auto;color:var(--accent);font:500 28px/1.38 var(--mono);border:2px solid var(--line);padding:0 13px;border-radius:7px}
+.indicator {position:absolute;bottom:0;height:4px;background:var(--accent);transform-origin:left}
+#resposta [aria-pressed=true] {box-shadow:0 4px 0 var(--accent)}
+.demo {gap:100px}
+.demo dl>div {display:flex;justify-content:space-between;gap:20px;padding:18px 0}
+.demo dl>div+div {border-top:2px solid var(--line)}
+.demo dt {color:var(--muted)}
+.demo dd {font-weight:600}
+.reveal .outcome h3 {font-size:90px;color:var(--accent)}
+#route:is([data-state="DESTINO"],[data-state="REVISAR"]), #routeE12[data-state="REVISAR"], #toolResult:is([data-flag="NEGAR"],[data-flag="REVISAR"]) {color:var(--danger)}
+.outcome p {margin-top:15px;min-height:2.8em}
+.signature {align-self:center}
+.reveal .signature code {display:block;font-size:54px;line-height:1.33;color:var(--text)}
+.signature [data-id] {display:inline-block}
+.signature [data-id="order-key"] {color:var(--accent)}
+#api .signature {width:1050px}
+#api .signature code {display:grid;grid-template-columns:2ch 9.6ch auto}
+#api [data-id="operation"] {grid-column:1 / 3;grid-row:1}
+#api [data-id="start"] {grid-column:3;grid-row:1;margin-left:-2ch;width:2ch}
+#api [data-id="order-key"] {grid-column:2;grid-row:2}
+#api .omit {grid-column:3;grid-row:2;color:var(--muted)}
+#api .fields {grid-column:2 / 4;grid-row:3}
+#api [data-id="end"] {grid-column:1;grid-row:4}
+#contrato .signature {background:var(--surface);padding:44px 54px;border-radius:var(--radius)}
+#contrato .signature code {white-space:nowrap}
+@media screen and (prefers-reduced-motion:no-preference){
+  #api .omit {transition:opacity .24s,transform .45s var(--ease)}
+  #api.past .omit {opacity:0;transform:translateX(55px)}
+}
+#estados .wallet,#repeticao .wallet {font-size:36px}
+.machine .diagram-stage text:not(.hint) {font-size:34px}
+.return-line {display:flex;align-items:center;gap:40px;min-height:74px}
+.return-line .mono, .return-line code {font-size:36px;color:var(--accent)}
+#explainE12 {font-size:32px}
+#repeticao .strap {justify-content:space-between}
+#repeticao .strap .claim {font:700 69px/1.26 var(--display);letter-spacing:-.045em}
+#repeticao .strap code {font-size:36px}
+#resposta .prompt {color:var(--muted);font-size:34px}
+#answerText {font:700 55px/1.18 var(--display);letter-spacing:-.032em;min-height:2.4em}
+#testes table {border-spacing:0;width:100%;font-size:38px}
+#testes th {font:500 28px/1.28 var(--mono);color:var(--muted)}
+#testes td, #testes th {padding:18px 0;text-align:left;border-bottom:2px solid var(--line)}
+#testes td:last-child {width:39%;color:var(--accent);font-weight:600}
