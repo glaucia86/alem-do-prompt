@@ -16,7 +16,7 @@ function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
     .mapa .controls{font-size:16px;margin-left:auto}
     .mapa .controls select{min-width:0;max-width:min(34vw,460px);background:#101b38;font:inherit;color:white;border:1px solid #576486;padding:6px 8px}
     .mapa .opening{padding:48px 0 55px}
-    .mapa .kicker,.mapa .meta,.mapa .beat,.mapa .heading{color:var(--brand);font:15px/1.45 var(--mono);letter-spacing:-.025em}
+    .mapa .opening .kicker,.mapa .meta,.mapa .beat,.mapa .heading{color:var(--brand);font:15px/1.45 var(--mono);letter-spacing:-.025em}
     .mapa .opening h1{margin:18px 0;font-size:clamp(50px,7.5vw,122px);font-family:var(--display);letter-spacing:-.05em;line-height:1.02}
     .mapa .opening p{max-width:812px;margin:16px 0 36px;font-size:clamp(21px,2.25vw,31px);letter-spacing:-.036em;line-height:1.21}
     .mapa .schedule{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
@@ -74,7 +74,7 @@ function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
   const url=new URL(location.href);
   url.searchParams.delete('mapa');url.hash='';
   const logo=slides[0].querySelector('.brand').src;
-  document.body.innerHTML='<header class="bar"><div class="book"><img alt="Qwantyco" src="'+esc(logo)+'"><div class="controls"><select aria-label="Ir para um slide"><option value="">Ir para um slide</option></select><button type="button">Imprimir</button><a href="'+esc(url.href)+'">Palco ↗</a></div></div></header>'+
+  document.body.innerHTML='<header class="bar"><div class="book"><img alt="Qwantyco" src="'+esc(logo)+'"><div class="controls"><select aria-label="Ir para um slide"><option value="">Ir para um slide</option></select><button type="button">Imprimir</button><a href="'+esc(url.href)+'">Palco</a></div></div></header>'+
     '<main class="book"><div class="opening"><span class="kicker">TECH LEADS CLUB &nbsp; / &nbsp; 17 DEZ 2026</span><h1>Além do Prompt</h1><p>Como Ontologias, Contexto e Processos Transformam LLMs em IA Corporativa</p>'+
     '<h2 class="heading">Mapa da palestra &nbsp; · &nbsp; '+slides.length+' slides &nbsp; · &nbsp; 35 min de fala + 10 min de perguntas</h2><nav class="schedule">'+entries+'</nav></div></main>';
   const book=document.querySelector('main.book'), picker=document.querySelector('.controls select');
@@ -86,12 +86,13 @@ function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
     article.innerHTML='<div class="left"><div class="meta">'+pad(i+1)+' / '+slides.length+' &nbsp; · &nbsp; '+asClock(n.start)+'–'+asClock(n.start+n.seconds)+' &nbsp; · &nbsp; '+esc(n.time)+'</div>'+
       '<h2>'+esc(n.title)+'</h2><span class="personName">'+esc(n.speaker)+'</span>'+
       '<div class="preview reveal" inert aria-hidden="true"><div class="slides"></div></div>'+
-      '<p class="visual">'+esc(n.visual)+'</p><a class="open-slide" href="'+link+'" target="_blank" rel="noopener">Abrir slide '+pad(i+1)+' ↗</a></div>'+
+      '<p class="visual">'+esc(n.visual)+'</p><a class="open-slide" href="'+link+'" target="_blank" rel="noopener">Abrir slide '+pad(i+1)+'</a></div>'+
       '<div class="words"><h3 class="heading">Condução</h3><p class="cue">'+esc(n.cue)+'</p><h3 class="heading">'+(n.id==='perguntas'?'Perguntas e respostas sugeridas':'Fala sugerida')+'</h3>'+
       n.body.map(formatParagraph).join('')+'<h3 class="heading">'+(n.id==='perguntas'?'Fechamento':'Transição')+'</h3><p class="pass">'+esc(n.next)+'</p>'+
       '<details><summary>Apoio técnico e alternativas</summary>'+n.support.map(formatParagraph).join('')+'</details></div>';
     s.querySelectorAll('.notes,.tag').forEach(el=>el.remove());
     s.querySelectorAll('.fragment').forEach(el=>el.classList.add('visible'));
+    s.querySelectorAll('.walk span').forEach(line=>line.className='');
     s.dataset.step=String(new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size);
     article.querySelector('.preview .slides').append(s);
     book.append(article);
@@ -109,5 +110,5 @@ function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
   document.querySelector('.bar button').onclick=()=>window.print();
   window.addEventListener('hashchange',show);
   document.fonts.ready.then(show);
-  book.insertAdjacentHTML('beforeend','<div class="ref"><a class="sources-link" href="https://github.com/glaucia86/alem-do-prompt/blob/main/GUIA.md">Exercícios e referências ↗</a></div>');
+  book.insertAdjacentHTML('beforeend','<div class="ref"><a class="sources-link" href="https://github.com/glaucia86/alem-do-prompt/blob/main/GUIA.md">Exercícios e referências</a></div>');
 }
