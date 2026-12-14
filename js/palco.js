@@ -39,10 +39,23 @@
   const isReceiver = /[?&]receiver/.test(location.search);
   let panel=null, started=0, elapsed=0, ticker, banner, flash, preset=0;
   let scale=25, noteKey='', activeBeat=-1, scheduled={};
+  // A mesma geometria da capa reaparece na abertura do debate.
+  $('.last-q svg').replaceChildren(...$$('.emblem>use, .emblem>g').map(shape=>shape.cloneNode(true)));
+  const etched = new Set(['inicio','conceito','chamada','busca','agente','abordagem',
+    'conclusao','qwantyco','revisao','perguntas']);
   slides.forEach((s,i)=>{
-    if(i>0){
+    for(const decoration of [etched.has(s.id) && 'etch',s.dataset.entry && 'wash',s.id==='perguntas' && 'ripple']){
+      if(!decoration)continue;
+      const layer=document.createElement('div');
+      layer.className=decoration;
+      layer.setAttribute('aria-hidden','true');
+      s.prepend(layer);
+    }
+    if(i>0 && !s.classList.contains('phase')){
       const tag=document.createElement('button'); tag.className='tag';
       tag.type='button';
+      tag.style.setProperty('--progress',(100*(i+1)/slides.length)+'%');
+      if(s.id==='testes')tag.dataset.id='review-dial';
       tag.title='M · Índice de capítulos';
       tag.tabIndex=0;
       tag.setAttribute('aria-label','Slide '+(i+1)+' de '+slides.length+'. Abrir capítulos');
@@ -68,9 +81,11 @@
     clearTimeout(flash);flash=setTimeout(()=>el.hidden=true,3400);
   }
   function positionLine(animate=false) {
-    const active=$('#simulacao button[aria-pressed=true]');
+    const scene=$('.interactive.present');
+    if(!scene)return;
+    const active=$('button[aria-pressed=true]',scene);
     if(!active||!active.offsetWidth)return;
-    const indicator=$('#simulacao .indicator');
+    const indicator=$('.indicator',scene);
     const x=active.offsetLeft, w=active.offsetWidth;
     const oldX=indicator.offsetLeft, oldW=indicator.offsetWidth;
     indicator.getAnimations().forEach(a=>a.cancel());
@@ -119,6 +134,10 @@
     $('#toolResult').dataset.flag=resultado.rota;
     $('#actionLabel').textContent=acao;
     $('#answerText').textContent='“'+mensagem+'”';
+    positionLine(true);
+    if($('#resposta').classList.contains('present')){
+      play($('#answerText'),[{opacity:.22,translate:'0 15px'},{opacity:1,translate:'0 0'}],340);
+    }
     refresh();
   }
   $$('[data-result]').forEach((btn,i)=>btn.addEventListener('click',()=>{showReturn(i);btn.blur()}));
@@ -452,6 +471,56 @@
     return;
   }
   if(!isReceiver)window.addEventListener('keydown',key,true);
+  // Uma passagem de voz acompanha a própria navegação, sem temporizador de slide.
+  // Os morphs de objetos continuam a cargo do Reveal.
+  const movements = new Set();
+  function settle(){
+    for (const animation of movements) animation.cancel();
+    movements.clear();
+  }
+  function play(target, frames, duration, delay=0, easing='cubic-bezier(.18,.8,.21,1)'){
+    if (!target || reduced || isReceiver || Reveal.isOverview()) return;
+    const a=target.animate(frames,{duration,delay,easing,fill:'backwards'});
+    movements.add(a);
+    a.onfinish=()=>movements.delete(a);
+  }
+  function frameScene(current,previous){
+    settle();
+    const bg=getComputedStyle(current).getPropertyValue('--bg').trim();
+    document.body.style.setProperty('--matte',bg);
+    if(!previous || reduced || isReceiver || Reveal.isOverview())return;
+    const forward=slides.indexOf(current)===slides.indexOf(previous)+1;
+    if(forward && current.dataset.entry){
+      const final=current.id==='perguntas';
+      const origin={conceito:'74% 48%',abordagem:'16% 51%',conclusao:'88% 14%',perguntas:'44% 50%'}[current.id];
+      const wash=$('.wash',current);
+      // O campo nasce no centro do objeto compartilhado com o slide anterior.
+      const from=getComputedStyle(previous).getPropertyValue('--bg').trim();
+      const circle=[{clipPath:'circle(0px at '+origin+')'},{clipPath:'circle(1760px at '+origin+')'}];
+      const sweep='cubic-bezier(.52,0,.16,1)';
+      if(final)play($('.ripple',current),circle,800,0,sweep);
+      play(current,[{backgroundColor:from},{backgroundColor:from}],890);
+      play(wash,circle,800,final?65:0,sweep);
+      play($('.etch',current),[{opacity:0,transform:'scale(.64) rotate(-18deg)'},{opacity:1,transform:'none'}],1080,125);
+      play($('h2',current),[{clipPath:'inset(0 0 100% 0)',translate:'0 50px'},{clipPath:'inset(0 0 -12% 0)',translate:'0 0'}],590,current.id==='abordagem'?525:405);
+      play($('.question',current),[{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],520,610);
+      const speakers=$$(final?'.voices>div':'.persona>*',current);
+      speakers.forEach((el,i)=>play(el,[{opacity:0,translate:'-42px 0'},{opacity:1,translate:'0 0'}],510,670+i*105));
+      play($('.chapter',current),[{opacity:0,scale:'.68'},{opacity:1,scale:'1'}],490,320);
+      play($('.last-q svg',current),[{rotate:'-50deg',scale:'.56'},{rotate:'0deg',scale:'1'}],950);
+    }else if(current.id==='chamada' && forward){
+      play($('.product img',current),[{opacity:0,translate:'105px 15px',rotate:'15deg',scale:'.88'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],810,45);
+    }
+  }
+  function traceFragment(event){
+    if(reduced || isReceiver || Reveal.isOverview())return;
+    for(const item of event.fragments || [event.fragment]){
+      for(const [i,line] of $$('path:is(.wire,.curve,.mark)',item).entries()){
+        const length=line.getTotalLength();
+        play(line,[{strokeDasharray:length+' '+length,strokeDashoffset:length},{strokeDasharray:length+' '+length,strokeDashoffset:0}],485,i*92);
+      }
+    }
+  }
   // Os identificadores são únicos por slide. Medir em coordenadas da tela
   // evita saltos quando o mesmo elemento muda de contêiner entre diagramas.
   function matchAnchors(from,to) {
@@ -462,6 +531,7 @@
         measure:node=>node.getBoundingClientRect(),
         styles:['background-color','border-color','border-radius','color']
       };
+      if (['agent-hub','review-dial','return','orbit'].includes(id)) options.styles=[];
       // O ID se move antes da assinatura crescer para não cruzar o nome da função.
       if (['order-key','operation','end'].includes(id)) {
         const first=(id!=='operation') === (to.id==='contrato');
@@ -482,8 +552,12 @@
     help:true,showNotes:false,plugins:hasHTTP ? [RevealNotes] : []
   }).then(()=>{
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    motion.addEventListener('change',()=>{reduced=motion.matches;Reveal.configure({autoAnimate:!reduced})});
+    motion.addEventListener('change',()=>{reduced=motion.matches;settle();Reveal.configure({autoAnimate:!reduced})});
+    frameScene(Reveal.getCurrentSlide());
+    Reveal.on('overviewshown',settle);
+    Reveal.on('fragmentshown',traceFragment);
     Reveal.on('slidechanged',e=>{
+      frameScene(e.currentSlide,e.previousSlide);
       switchVoice(-1);
       const trigger=scheduled[e.currentSlide.id]??'';
       if(trigger!=='' && !e.currentSlide.classList.contains('phase'))switchVoice(Number(trigger));
@@ -491,12 +565,12 @@
       if(e.currentSlide.id==='simulacao'){swap(0,false);requestAnimationFrame(()=>positionLine())}
       refresh();
     });
-    if(Reveal.getCurrentSlide().id==='simulacao')positionLine();
+    positionLine();
     refresh();
     document.fonts.ready.then(()=>positionLine());
     Reveal.on('resize',()=>positionLine());
     Reveal.on('fragmentshown',()=>refresh());Reveal.on('fragmenthidden',()=>refresh());
-    window.addEventListener('beforeprint',()=>{switchVoice(-1);swap(0,false);showReturn(0);showTest(3);showPolicy(3)});
+    window.addEventListener('beforeprint',()=>{settle();switchVoice(-1);swap(0,false);showReturn(0);showTest(3);showPolicy(3)});
     window.addEventListener('afterprint',()=>{showTest();showPolicy()});
   });
 })();
