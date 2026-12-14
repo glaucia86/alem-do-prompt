@@ -65,3 +65,12 @@ test('O retorno ao agente comunica a rota sem expor a venda nem prometer um cré
     if(rota === 'NEGAR') assert.doesNotMatch(mensagem,/42|carteira/);
   });
 });
+
+test('No teste do pedido 42, o crédito acompanha a compradora mesmo ao voltar um avanço',()=>{
+  const {testarVinculo} = require('../js/decisao.js');
+  const inicial = {atendente:'bruno',comprador:'ana',destino:'ana'};
+  const turno = {...inicial,atendente:'bia'};
+  const outraVenda = {atendente:'bia',comprador:'clara',destino:'clara'};
+  assert.deepEqual([0,1,2,3,2,1,0].map(testarVinculo),
+    [inicial,turno,outraVenda,outraVenda,outraVenda,turno,inicial]);
+});

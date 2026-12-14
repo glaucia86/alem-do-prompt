@@ -61,7 +61,14 @@
     const [acao,mensagem]=opcoes[rota];
     return {resultado:{rota},acao,mensagem};
   }
-  const modelo = Object.freeze({formato, decidir, preparar, registro, contexto, cenarios, retornos, proximoPasso});
+  // Cada etapa parte de uma venda fictícia ainda sem crédito. Muda um campo por vez.
+  function testarVinculo(etapa) {
+    const venda={...registro,atendente:etapa>=1?'bia':'bruno',compradores:[etapa>=2?'clara':'ana']};
+    const decisao=preparar(42,venda,contexto);
+    return {atendente:venda.atendente,comprador:venda.compradores[0],destino:decisao.proposta?.destinatario};
+  }
+
+  const modelo = Object.freeze({testarVinculo, formato, decidir, preparar, registro, contexto, cenarios, retornos, proximoPasso});
   if (typeof module !== 'undefined' && module.exports) module.exports = modelo;
   else root.Caso = modelo;
 })(typeof window !== 'undefined' ? window : globalThis);

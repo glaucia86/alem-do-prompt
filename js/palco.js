@@ -48,10 +48,9 @@
       tag.onclick=toggleIndex;
       tag.innerHTML='<b>'+pad(i+1)+'</b> / '+slides.length;s.append(tag);
     }
-    $$('.records,.procedure,.factset',s).forEach(g=>Array.from(g.children).forEach((child,j)=>child.style.setProperty('--i',j)));
   });
-  $$('.sentence,.checks,tbody').forEach(group=>Array.from(group.children).forEach((item,j)=>
-    item.style.setProperty('--i',group.matches('.sentence')?j%3:j)));
+  $$('tbody').forEach(group=>Array.from(group.children).forEach((item,j)=>
+    item.style.setProperty('--i',j)));
   function loadNotes() {
     slides.forEach((s,i)=>{
       $('.notes',s)?.remove();
@@ -88,10 +87,10 @@
     preset=index;
     const nome=id=>id[0].toUpperCase()+id.slice(1);
     const textos={
-      DESTINO:['Bloquear','Bruno atendeu o chamado. Ana fez a compra.'],
-      PROSSEGUIR:['Prosseguir','A proposta indica Ana, a compradora do pedido 42.'],
-      REVISAR:['Revisar','O registro não identifica quem comprou. Consulte Vendas antes de prosseguir.'],
-      REPETIDO:['Encerrar','A carteira já registrou os R$ 100. O serviço evita um segundo crédito.']
+      DESTINO:['Bloquear','O destinatário difere da compradora.'],
+      PROSSEGUIR:['Prosseguir','Ana é a compradora do 42.'],
+      REVISAR:['Revisar','Falta identificar quem comprou.'],
+      REPETIDO:['Encerrar','A carteira já registrou esse crédito.']
     };
     $$('[data-preset]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
     $('#destino').textContent=nome(proposta.destinatario);
@@ -125,6 +124,36 @@
     if(Reveal.getCurrentSlide().id==='resposta')showReturn((returnIndex+1)%Caso.retornos.length);
     else swap((preset+1)%Caso.cenarios.length);
   }
+  function showPolicy(step) {
+    const slide=$('#estados');
+    const index=step ?? $$('.fragment.visible',slide).length;
+    const status=Compensacao.testarEntrega(index);
+    const next={
+      REVISAR:'O agente pede confirmação da assinatura.',
+      DISPENSADA:'O agente explica por que a multa foi dispensada.',
+      AUTORIZADA:'Papel (RBAC) e alçada (ABAC) válidos. Falta confirmar o crédito.',
+      REPETIDO:'O agente informa o crédito que a carteira já confirmou.'
+    };
+    const route=$('#routeE12',slide);
+    if(route.textContent===status)return;
+    route.textContent=status;
+    $('#explainE12',slide).textContent=next[status];
+    if(!reduced && step===undefined && slide.classList.contains('present'))
+      route.parentElement.animate([{opacity:.15,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'});
+  }
+
+  function showTest(step) {
+    const s=$('#revisao');
+    const index=step ?? $$('.fragment.visible',s).length;
+    const {destino}=Caso.testarVinculo(index);
+    const result=$('#testCredit',s);
+    const name=destino ? destino[0].toUpperCase()+destino.slice(1) : 'Revisar';
+    if(result.textContent===name)return;
+    result.textContent=name;
+    if(!reduced && step===undefined && s.classList.contains('present'))
+      result.animate([{opacity:.1,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'});
+  }
+
   function switchVoice(id) {
     clearTimeout(banner);
     const p=team[id], box=$('#speaker');
@@ -153,9 +182,9 @@
     ['resposta','Resposta do agente e testes'],
     ['conclusao','03 · Conclusão e estratégia'],
     ['virtual','Grafos virtuais e MCP'],
-    ['qwantyco','Qwantyco e o custo do atraso'],
+    ['qwantyco','Olív-IA e o custo de um atraso'],
     ['referencias','Aprovação de qual commit?'],
-    ['revisao','Guia de segunda-feira'],
+    ['revisao','O teste do pedido 42'],
     ['perguntas','Perguntas e referências']
   ].map(([id,label])=>({i:slides.findIndex(s=>s.id===id),label}));
   chapters.forEach(({i,label},order)=>{
@@ -199,6 +228,8 @@
     clock();
   }
   function refresh(force=false){
+    if($('#revisao').classList.contains('present'))showTest();
+    if($('#estados').classList.contains('present'))showPolicy();
     if(!panel || panel.closed || !panel.document.querySelector('#body') || !Reveal.isReady())return;
     const doc=panel.document, i=Reveal.getIndices().h, s=slides[i], n=notes[i];
     const d=q=>$(q,doc);
@@ -375,6 +406,7 @@
   }
   swap(0,false);showReturn(0);
   if(!isReceiver && new URLSearchParams(location.search).get('mapa')==='1' && notes.length && typeof mostrarMapa==='function'){
+    showTest(3);showPolicy(3);
     mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph});
     return;
   }
@@ -396,9 +428,11 @@
       refresh();
     });
     if(Reveal.getCurrentSlide().id==='simulacao')positionLine();
+    refresh();
     document.fonts.ready.then(()=>positionLine());
     Reveal.on('resize',()=>positionLine());
     Reveal.on('fragmentshown',()=>refresh());Reveal.on('fragmenthidden',()=>refresh());
-    window.addEventListener('beforeprint',()=>{switchVoice(-1);swap(0,false);showReturn(0)});
+    window.addEventListener('beforeprint',()=>{switchVoice(-1);swap(0,false);showReturn(0);showTest(3);showPolicy(3)});
+    window.addEventListener('afterprint',()=>{showTest();showPolicy()});
   });
 })();
