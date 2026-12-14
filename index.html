@@ -365,18 +365,18 @@
     "start": 0,
     "seconds": 30,
     "body": [
-      "[00:00  ·  Abra com um problema] Boa noite, Tech Leads Club! Sou Glaucia Lemos. Comigo estão Pedro Mello e Alexandre Nascimento, da Qwantyco. Imaginem que vocês receberam um PR dando a um agente de IA acesso à carteira de um cliente. O que vocês exigiriam para aprovar?",
-      "[00:20  ·  Convide à participação] Vamos testar uma resposta juntos em 35 minutos. Depois reservamos dez para as perguntas de vocês."
+      "[00:00  ·  Glaucia] Boa noite, pessoal do Tech Leads Club! Eu sou a Glaucia Lemos. Estão aqui comigo o Pedro Mello e o Alexandre Nascimento, da Qwantyco. A gente tem 35 minutos de conversa e mais dez pras perguntas de vocês.",
+      "[00:20  ·  A pergunta do PR] Imaginem que chegou um PR pra vocês revisarem. Um agente de IA vai poder fazer reembolsos."
     ],
-    "cue": "Abra o leitor com S e clique em Iniciar ao cumprimentar a comunidade. Compartilhe apenas a janela dos slides.",
-    "next": "Comecem pensando no último teste que vocês escreveram para uma ferramenta de IA.",
+    "cue": "Abra as notas com S. Compartilhe só a janela dos slides e inicie o cronômetro na saudação. Espere um instante depois da pergunta.",
+    "next": "Que teste vocês pediriam antes de aprovar?",
     "refs": [
       "c1"
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Ritmo] Glaucia até 14:00. Pedro até 26:00. Alexandre até 35:00. Todos no debate até 45:00. Se a sala trouxer muitos exemplos, guarde um deles para a pergunta final.",
-      "[Ensaio] M abre os capítulos. D muda os cenários dos slides 13 e 17. As setas percorrem as decisões dos slides 15 e 24. No desenho da carteira, R mostra todas as etapas. As falas são públicas. Use apenas situações fictícias."
+      "[Tempo] Glaucia até 14:00, Pedro até 26:00 e Alexandre até 35:00. Os três voltam para as perguntas até 45:00. Se surgir um bom exemplo da plateia, retome no fim.",
+      "[Durante a apresentação] M abre o índice. D troca o cenário nos slides 13 e 17. Use as setas nos slides 15 e 24. No diagrama da carteira, R mostra todas as etapas. As notas são públicas. Use apenas exemplos fictícios."
     ],
     "visual": "Capa com título, data do encontro e os três nomes."
   },
@@ -389,13 +389,13 @@
     "time": "20s",
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Condução] O caso do fone adapta a discussão de Frank Coyle sobre papéis em ações propostas por agentes. Nomes, valores e regras foram criados para este exercício."
+      "[Origem do exemplo] O caso do fone adapta uma discussão de Frank Coyle sobre os papéis que um agente pode confundir. Os nomes, os valores e a regra da loja são fictícios."
     ],
-    "cue": "Faça a pergunta do bloco antes de avançar para o PR. Dê tempo para a plateia pensar no que o agente pode fazer com uma ferramenta de escrita.",
+    "cue": "Apresente a regra da loja antes de mostrar o código. Deixe a plateia decidir o que vai procurar na chamada.",
     "body": [
-      "[00:30  ·  Glaucia abre o conceito] O que um agente precisa saber antes de agir? Ele pode escolher uma ferramenta, ler o resultado e decidir o próximo passo. E se já na primeira chamada ele propuser um crédito de cem reais para a pessoa errada?"
+      "[00:30  ·  A regra da loja] O que esse agente precisa saber antes de agir? Na loja do nosso exemplo, a regra é devolver o valor inteiro, de uma vez, na carteira de quem comprou. O agente já escolheu a ferramenta de reembolso."
     ],
-    "next": "Leiam os três argumentos antes de votar.",
+    "next": "Vejam o que ele propôs.",
     "visual": "Glaucia Lemos abre a primeira parte com a pergunta que orienta o teste do agente de IA."
   },
   {
@@ -405,22 +405,22 @@
     "start": 50,
     "seconds": 110,
     "body": [
-      "[00:50  ·  Leia a proposta] Uma loja fictícia devolve o valor do fone em um único crédito integral na carteira de quem fez a compra. A LLM, o modelo de linguagem usado pelo agente, propõe chamar reembolsar. O pedido é o 42. O valor é dez mil centavos, ou cem reais. O ID de destino é “bruno”.",
-      "[01:14  ·  Valide os tipos] Vamos supor que escrevemos um schema em Zod ou Pydantic. Exigimos um inteiro positivo para o pedido, outro para o valor e texto preenchido para o destinatário. A chamada passa. Se eu consultar o cadastro, também vou descobrir que Bruno existe. Já dá para aprovar?",
-      "[01:37  ·  Avanço 1  /  Abra o chamado] A Ana comprou o fone e o devolveu. O Bruno trabalha no Suporte e registrou a devolução. Agora quem autoriza enviar os cem reais para o Bruno? O problema que mudou a votação foi o papel que aquela pessoa exercia naquela compra.",
-      "[02:00  ·  Teste uma solução ingênua] Alguém pode sugerir validar se o Bruno é comprador da loja. E se na semana passada ele comprou um teclado no pedido 43? Essa validação também passaria. O que eu quero saber é se ele fez a compra do pedido 42. Guardem o verbo e o número.",
-      "[02:22  ·  Colha um teste] Troquem só quem atendeu. Se a Bia assumir o chamado, muda quem recebe? Continua a Ana. Esse é um teste de comportamento para levar para uma revisão de código."
+      "[00:50  ·  O pedido 42] Devolveram esse fone de cem reais. Ali no código aparecem dez mil porque a API recebe o valor em centavos. A LLM, o modelo de linguagem que o agente usa, propôs chamar a função reembolsar. O número do pedido é 42 e o destinatário é “bruno”.",
+      "[01:14  ·  Peça um voto] Se eu validar isso com Zod ou Pydantic, do jeito que a gente definiu o schema, passa. Pedido e valor são inteiros positivos, e o destinatário é um texto preenchido. Podem conferir o cadastro. O Bruno existe. Quem liberaria esses cem reais?",
+      "[01:37  ·  Avanço 1  /  Abra o chamado] A Ana comprou o fone. O Bruno foi quem atendeu a Ana quando ela devolveu o produto. O nome dele aparece no chamado porque foi ele que registrou a devolução. Se essa chamada passasse, os cem reais iam cair na carteira dele.",
+      "[02:00  ·  O detalhe do teclado] Agora, digamos que o Bruno tenha comprado um teclado nessa loja, no pedido 43. Se o meu teste perguntar se ele é cliente da loja, vai passar também. Eu quero saber se foi o Bruno que comprou o fone do pedido 42.",
+      "[02:22  ·  Deixe a pergunta em aberto] E se a Bia assumir o atendimento no lugar dele? O reembolso continua sendo da Ana. A gente vai voltar a esse teste no fim."
     ],
-    "cue": "Pergunte se a chamada passa no validador de tipos e depois se a carteira deve aceitar o destino. Dê um avanço para revelar quem fez a compra.",
-    "next": "O time já usa RAG e encontrou a política certa. Como esse erro ainda chega à ferramenta?",
+    "cue": "Deixe a proposta na tela sem revelar a compradora. Peça um voto. Se alguém disser que falta um dado, convide a pessoa a dizer qual. Avance uma vez.",
+    "next": "Como o agente errou se ele leu a política certa?",
     "refs": [
       "tools",
       "c1"
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Pergunta de engenharia] Um schema pode impor enumerações ou receber validação adicional. Para conferir o vínculo, essa validação precisa ter acesso à venda atual e à identidade autorizada. Aqui o validador foi deliberadamente restrito aos tipos.",
-      "[Identidade] Ana e Bruno são nomes legíveis que representam identificadores estáveis no exemplo. Em produção um nome de exibição pode ser compartilhado por várias pessoas."
+      "[Sobre o schema] Zod e Pydantic permitem validações adicionais. Aqui conferimos só os tipos. Para validar o destinatário, o serviço precisa consultar a venda atual com a devida autorização e comparar os identificadores.",
+      "[Sobre os nomes] Ana e Bruno representam IDs estáveis. Duas pessoas podem ter o mesmo nome de exibição. Em produção, compare os IDs."
     ],
     "sync": [
       0,
@@ -435,20 +435,20 @@
     "start": 160,
     "seconds": 90,
     "body": [
-      "[02:40  ·  Defina RAG] RAG significa geração aumentada por recuperação. Antes de a LLM responder, a aplicação busca informação relevante e inclui o material no contexto do modelo. Aqui ela trouxe a política da loja e o histórico do atendimento.",
-      "[02:59  ·  Dê o benefício da dúvida à busca] Leiam a política. O crédito vai para quem fez a compra. Leiam o chamado. Bruno registrou a devolução do pedido 42. As duas frases são verdadeiras. Se essas fossem as únicas evidências disponíveis, daria para concluir quem comprou o fone?",
-      "[03:19  ·  Avanço 1  /  Busque o fato que faltava] Consultamos Vendas pelo pedido 42 e veio Ana. Foi essa relação que faltou. Um sistema de RAG também pode consultar dados estruturados ou usar relações de um grafo. A limitação desta busca foi trazer trechos pertinentes ao assunto sem recuperar o fato exigido pela regra.",
-      "[03:41  ·  Separe os testes] Eu testaria duas coisas. Primeira, a evidência certa chegou ao modelo? Segunda, se a evidência estiver certa e a proposta ainda vier errada, o serviço impede o crédito? Cada pergunta aponta para uma parte diferente do sistema."
+      "[02:40  ·  O que a busca trouxe] Aqui estão os dois trechos que chegaram ao agente. É um exemplo de RAG, geração aumentada por recuperação. A aplicação faz uma busca antes da resposta e passa o que encontrou pro modelo usar como contexto.",
+      "[02:59  ·  Só com esses dois trechos] A política manda devolver o dinheiro pra quem comprou. O chamado diz que o Bruno registrou a devolução. As duas informações estão certas. Se eu der só esses dois trechos pra vocês, de onde vocês tiram o nome de quem comprou?",
+      "[03:19  ·  Avanço 1  /  Mostre o comprovante] Quando eu consulto o pedido 42 em Vendas, aparece a Ana. Era essa ligação que faltava. Dá pra incluir essa consulta no próprio RAG. A busca também pode consultar tabelas ou percorrer um grafo. O que importa aqui é se a busca trouxe o fato que a regra exige.",
+      "[03:41  ·  Como testar] Eu testaria essas duas partes separadamente. Primeiro, a busca encontrou a venda certa? Depois, eu simularia uma proposta errada mesmo com o comprovante certo. A venda diz Ana, a chamada diz Bruno. Quero ver se o serviço barra esse crédito."
     ],
-    "cue": "Mostre os dois trechos recuperados. Espere alguém sugerir buscar a venda. Avance para revelar o nome no comprovante e pergunte que relação aquele nome confirma.",
-    "next": "E se o agente puder consultar o banco diretamente? Ainda precisamos dizer qual relação ele deve buscar.",
+    "cue": "Leia os dois trechos à esquerda. Espere alguém sugerir uma consulta a Vendas. Avance uma vez para revelar o nome no comprovante.",
+    "next": "E quando o próprio agente escreve o SQL da consulta?",
     "refs": [
       "rag"
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Avaliação de recuperação] Monte exemplos com a política, o chamado e a venda. Retire ou troque apenas a venda. Verifique se o agente pede o fato ausente em vez de escolher o nome mais próximo. Meça a presença da evidência necessária entre os resultados recuperados.",
-      "[Limite de exposição] Se o servidor já consegue determinar o destinatário, a LLM pode receber apenas o resultado da operação. O slide abre o registro para a plateia entender o erro, sem recomendar entregar todo o cadastro ao modelo."
+      "[Como avaliar a busca] Junte a política, o chamado e a venda. Retire só a venda e observe se o agente pede a informação que falta. Depois, troque a venda por outra e repita. Meça em quantos casos a busca devolveu a evidência necessária.",
+      "[O que mostrar ao modelo] A plateia vê o comprovante para entender o erro. Se o serviço já consegue identificar o destinatário, a LLM pode receber só o resultado da operação, sem os dados da compra."
     ],
     "sync": [
       0,
@@ -463,18 +463,18 @@
     "seconds": 110,
     "time": "1min50s",
     "speaker": "Glaucia Lemos",
-    "cue": "Leia o 11 como número de modelos. Revele primeiro o resultado sem o exemplo e depois com o exemplo. A fonte está no rodapé.",
+    "cue": "O 11 é o número de modelos. Use o exemplo das cidades para explicar a ambiguidade. Faça dois avanços para comparar as condições do teste. O rodapé leva ao relato de Syed Humair.",
     "body": [
-      "[04:10  ·  Amplie o problema] Em uma demonstração pública, Syed Humair avaliou onze modelos com o mesmo banco de exemplo. A tarefa envolvia calcular receita por cidade. Parece simples. Mas qual cidade? A que aparece no cadastro, a da entrega ao cliente ou a de um endereço associado ao fornecedor?",
-      "[04:32  ·  Especifique a métrica] Tem outra escolha. Somamos os itens dos pedidos ou os itens faturados? As duas consultas podem rodar e devolver números plausíveis. Antes de olhar o SQL, eu pediria à área responsável uma consulta de referência, já conferida, que deixe explícito quais tabelas ligar e qual métrica usar.",
-      "[04:55  ·  Avanço 1  /  Sem exemplo] No relato do autor, sem uma consulta de exemplo quase todos os modelos erraram a resposta. O guia descreve três tentativas por modelo e compara condições com e sem exemplo. Ele repetiu uma pergunta. Seria precipitado usar esse resultado para prever a taxa de erro no banco de vocês.",
-      "[05:17  ·  Avanço 2  /  Com exemplo] Com a consulta de exemplo, segundo o autor, quase todos acertaram. Para reproduzir a ideia no seu produto, escolha perguntas com duas junções plausíveis, defina o resultado esperado e separe casos novos para testar se o agente entendeu o vínculo ou apenas repetiu o exemplo.",
-      "[05:40  ·  Conecte ao agente] Imaginem um agente que usa esse número para gerar um relatório. Pode chamar a ferramenta certa e publicar uma métrica de outra cidade. Encontrar o dado não é o mesmo que saber o que ele significa."
+      "[04:10  ·  Receita de qual cidade?] O Syed Humair fez um experimento com onze modelos no mesmo banco de dados. A pergunta era sobre receita por cidade. Imaginem uma cliente com endereço no Rio que manda entregar um presente em São Paulo. Em qual das duas cidades vocês vão contar essa receita?",
+      "[04:32  ·  Duas consultas que rodam] Dá pra escrever um JOIN com a cidade do cadastro e outro com a da entrega. E ainda tem uma escolha. A gente soma o que foi pedido ou o que foi faturado? Antes de avaliar o SQL do agente, eu pediria pra área responsável conferir uma consulta de referência.",
+      "[04:55  ·  Avanço 1  /  Sem exemplo] O autor conta que testou cada modelo três vezes e comparou o desempenho com e sem uma consulta de exemplo. Sem o exemplo, quase todos erraram. Foi uma pergunta, numa base de demonstração. A gente não sabe qual seria o resultado no banco de vocês.",
+      "[05:17  ·  Avanço 2  /  Com exemplo] Com o exemplo, quase todos acertaram. Se eu fosse repetir esse teste com o meu time, separaria outras perguntas em que duas junções parecem fazer sentido. Queria ver se o agente escolhe a relação certa quando a pergunta muda.",
+      "[05:40  ·  O relatório] O agente pode publicar um relatório em que o total bate e as vendas estão nas cidades erradas. Encontrar o dado não é o mesmo que saber o que ele significa."
     ],
-    "next": "Vamos trocar o fone por uma decisão em que quatro áreas usam a mesma palavra.",
+    "next": "Com a palavra “cliente” acontece algo parecido.",
     "support": [
-      "[Fonte e escopo] Syed Humair, guia NVIDIA Auto Ontology, seção The model comparison e vídeo a partir de 21:04. O roteiro usa o relato qualitativo do autor. Ele comparou modelos em uma tarefa específica. Não extrapole porcentagens nem atribua todo erro a uma única causa.",
-      "[Distinção útil] O modelo pode propor SQL incorreto e uma ferramenta de leitura pode executá-lo com sucesso. O código de sucesso responde à pergunta “a consulta rodou?”. Um teste de referência precisa comparar o resultado e a granularidade com a pergunta de negócio."
+      "[Fonte] Syed Humair, guia NVIDIA Auto Ontology, seção The model comparison e vídeo a partir de 21:04. O presente entre Rio e São Paulo é uma ilustração nossa. O autor relata resultados qualitativos de uma tarefa específica. Evite extrapolar porcentagens ou atribuir os erros a uma causa única.",
+      "[O que conferir] Um retorno de sucesso indica que a consulta rodou. Compare o resultado com a consulta de referência na mesma granularidade. Se a pergunta é por cidade, compare cada cidade, mesmo que o total geral coincida."
     ],
     "sync": [
       0,
@@ -493,21 +493,21 @@
     "start": 360,
     "seconds": 105,
     "body": [
-      "[06:00  ·  Mude de escala] “A entrega atrasou doze dias. Aplique a política de compensação para o cliente Ipê.” Quem é Ipê? No CRM, a conta comercial representa um grupo econômico inteiro. Se o agente usar cliente_id dessa tabela, ele vai encontrar o grupo.",
-      "[06:21  ·  Avanço 1  /  Faturamento] No ERP, quem recebeu a fatura foi o CNPJ da Filial Sul. O Financeiro chamaria essa filial de cliente. A área comercial pode estar certa sobre o grupo e o Financeiro pode estar certo sobre a unidade faturada. São perguntas diferentes.",
-      "[06:42  ·  Avanço 2  /  Suporte] Quem abriu o chamado foi Luísa, usuária que representa a filial. No sistema de suporte, é ela quem aparece como cliente. Em DDD, um contexto delimitado estabelece onde determinada linguagem vale. O problema surge quando atravessamos a fronteira entre modelos tratando esses três IDs como equivalentes.",
-      "[07:04  ·  Avanço 3  /  Contrato] A empresa fornecedora entregou com doze dias de atraso. Neste contrato fictício, C9, a multa se aplica acima de dez dias, salvo aditivo assinado que a dispense para essa entrega. O PDF recuperado contém a cláusula. Precisamos verificar a parte beneficiária e a situação do aditivo.",
-      "[07:26  ·  Escreva a pergunta que faltava] Que SELECT resolve isso? SQL consegue fazer as junções depois que alguém define as relações, extrai a regra aplicável e identifica as fontes. A questão que as colunas sozinhas deixam em aberto é qual relação determina o direito à compensação."
+      "[06:00  ·  O pedido feito ao agente] “A entrega atrasou doze dias. Aplique a política de compensação para o cliente Ipê.” Aqui a gente está do lado do fornecedor. Vamos chamar essa entrega de E12. Se o agente procurar Ipê no CRM, vai achar a conta do grupo inteiro.",
+      "[06:21  ·  Avanço 1  /  Faturamento] No ERP, a nota saiu pro CNPJ da Filial Sul. Se eu perguntar pro pessoal do Faturamento quem é o cliente dessa entrega, eles vão me mostrar a filial. Já tenho duas respostas e consigo justificar as duas.",
+      "[06:42  ·  Avanço 2  /  Suporte] No Suporte, aparece a Luísa. Foi ela quem abriu o chamado em nome da filial. Quem trabalha com DDD conhece essa ideia de contexto delimitado. Dentro de cada área, a palavra cliente faz sentido. Agora eu tenho que escolher pra quem vai a compensação.",
+      "[07:04  ·  Avanço 3  /  Contrato] O contrato dessa entrega é o C9. Passou de dez dias de atraso, tem multa. Só que existe uma exceção. Um aditivo assinado pode dispensar a multa daquela entrega. O agente achou a cláusula no PDF. Ainda falta conferir quem o contrato cobre e se a exceção vale.",
+      "[07:26  ·  O que entra na consulta] Dá pra escrever um SELECT pra isso? Dá. Mas como é que eu escolho o JOIN se eu ainda não sei quem tem direito à compensação?"
     ],
-    "cue": "Faça uma pausa depois de cada identificação. Peça que a sala vote em grupo, filial ou pessoa. Deixe a cláusula para o último avanço.",
-    "next": "Para projetar a ferramenta do agente, precisamos de uma pergunta mais precisa. Qual filial o contrato da entrega cobre?",
+    "cue": "Comece do lado do fornecedor. Revele uma área por vez. Antes de mostrar o contrato, peça que escolham entre o grupo, a filial e a pessoa que abriu o chamado.",
+    "next": "Eu começaria perguntando qual filial o contrato da entrega cobre.",
     "refs": [
       "ddd"
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Ponto de vista] A equipe do fornecedor avalia uma compensação devida à contratante por uma entrega atrasada. A cláusula, os prazos e o mecanismo de crédito são hipóteses de produto. Não representam um contrato real.",
-      "[Se a plateia propuser um ID global] Um identificador resolve a identidade da entidade a que se refere. A usuária, a pessoa jurídica e o grupo continuam sendo entidades diferentes. Precisamos explicitar as relações entre elas, mesmo com um cadastro mestre."
+      "[Ponto de vista] O fornecedor avalia se deve compensar a contratante pelo atraso. A cláusula, os prazos e a forma de crédito são fictícios.",
+      "[E se houver um ID global?] O ID ajuda a saber se dois registros se referem à mesma entidade. A Luísa, o grupo e a filial continuam sendo entidades distintas. Mesmo com um cadastro central, precisamos dizer como elas se relacionam."
     ],
     "sync": [
       0,
@@ -524,14 +524,14 @@
     "start": 465,
     "seconds": 110,
     "body": [
-      "[07:45  ·  Defina com precisão] Uma ontologia torna explícita uma visão de um domínio. Ela dá nomes aos conceitos e às relações e declara o que aceitamos como verdadeiro sobre eles. Quando formalizamos essas afirmações, um programa pode derivar conclusões. Essa é a ideia de especificar uma conceitualização, na formulação clássica de Tom Gruber.",
-      "[08:08  ·  Do vocabulário à pergunta] Um glossário diz o que chamamos de filial. Uma taxonomia pode classificá-la como um tipo de unidade organizacional. Agora perguntem “qual filial o contrato cobre?”. É uma pergunta de competência, um teste do que o modelo precisa conseguir responder. Para isso precisamos representar uma relação.",
-      "[08:31  ·  Leia a tripla] Um contrato cobre uma filial. O sujeito é o contrato. O predicado, o verbo cobre. O objeto é a filial. Aqui estamos apresentando o padrão de uma frase. Daqui a pouco vamos preencher as duas pontas com IDs. Se eu trocar cobre por menciona, a conclusão continua valendo?",
-      "[08:55  ·  Avanço 1  /  Explique o axioma] Uma filial pode estar mencionada no endereço de correspondência. Isso não lhe dá direito à compensação. Para este caso, combinamos que a filial coberta é beneficiária daquele contrato. Chamamos essa afirmação assumida pelo modelo de axioma. A palavra “daquele” preserva o vínculo que importa.",
-      "[09:16  ·  Projete a consulta] Isso muda a ferramenta que ofereço ao agente. Em vez de buscar qualquer contrato que mencione a filial, eu peço a cobertura da entrega. O vínculo identifica a beneficiária. Ainda falta saber se há multa."
+      "[07:45  ·  A definição] Uma ontologia é um modelo que deixa explícitos os conceitos de um domínio, as relações entre eles e o que a gente pode concluir a partir dessas relações. No nosso caso, eu preciso definir com o time o que significa um contrato cobrir uma filial.",
+      "[08:08  ·  O que queremos saber] O glossário diz o que é uma filial. A taxonomia classifica a filial como um tipo de unidade da empresa. Já pra responder “qual filial o contrato cobre?”, eu preciso de uma relação. Essa pergunta testa o nosso modelo. É o que chamamos de pergunta de competência.",
+      "[08:31  ·  Leia a seta] Leiam a frase comigo. Um contrato cobre uma filial. Nessa representação, o contrato é o sujeito, “cobre” é o predicado e a filial é o objeto. Essa estrutura é uma tripla. Agora vou trocar uma palavra. Um contrato menciona uma filial. Isso já dá direito a receber a compensação?",
+      "[08:55  ·  Avanço 1  /  O que significa cobrir] A filial pode aparecer no contrato só porque é pra lá que vai a correspondência. Neste exemplo, a gente definiu que a filial coberta é beneficiária daquele contrato. Essa afirmação que o modelo assume como verdadeira é o que a gente chama de axioma.",
+      "[09:16  ·  Na ferramenta do agente] É por isso que o verbo importa tanto na hora de desenhar a ferramenta do agente. Uma busca pelo nome da filial pode achar o endereço. Pra identificar a beneficiária, eu preciso consultar a cobertura."
     ],
-    "cue": "Leia a definição em voz alta, depois a frase em três partes. Dê tempo à plateia para dizer o que o vínculo permite inferir. Só então revele a última linha.",
-    "next": "Que fato o agente precisa encontrar para aplicar essa definição?",
+    "cue": "Acompanhe a seta com o cursor. Troque “cobre” por “menciona” em voz alta e espere uma resposta. Avance uma vez para revelar o que se pode concluir.",
+    "next": "Onde a gente encontra esse vínculo?",
     "refs": [
       "gruber",
       "noy",
@@ -539,9 +539,9 @@
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Definição em uma frase] A ontologia registra o significado que queremos compartilhar e as inferências que esse significado sustenta. Uma classe descreve um tipo de coisa. Uma propriedade relaciona entidades ou atributos. Um axioma declara um compromisso do modelo.",
-      "[Papéis distintos] Quem atende um pedido pode comprar outro. Declarar as classes Comprador e Atendente globalmente disjuntas tornaria essa pessoa uma contradição no modelo. Se a loja exigir separação na mesma venda, compare os papéis dentro daquele pedido.",
-      "[Cardinalidade] Uma propriedade funcional em OWL admite no máximo um valor distinto por sujeito. Ela não exige a presença de um valor e pode levar à inferência de igualdade entre identificadores. Para exigir exatamente um comprador informado, use uma validação de dados ou uma restrição transacional apropriada."
+      "[Se pedirem uma definição curta] Na definição clássica de Tom Gruber, uma ontologia explicita uma conceitualização. Aqui, o significado de cobertura precisa ser claro tanto para Contratos quanto para quem implementa a ferramenta. Uma classe descreve um tipo de coisa, uma propriedade liga entidades entre si ou a valores, e um axioma registra uma afirmação do modelo.",
+      "[O Bruno pode ser comprador e atendente?] Pode. Declarar Comprador e Atendente como classes globalmente disjuntas geraria uma inconsistência se a mesma pessoa exercesse os dois papéis. Se a loja exigir pessoas diferentes numa venda, compare os papéis dentro daquele pedido.",
+      "[Quantos compradores?] Uma propriedade funcional em OWL admite no máximo um valor distinto por sujeito. Ela não exige que o valor esteja presente e pode levar à inferência de que dois IDs representam a mesma entidade. Se a aplicação exige exatamente um comprador informado, valide os dados ou imponha essa regra na transação."
     ],
     "sync": [
       0,
@@ -556,21 +556,21 @@
     "start": 575,
     "seconds": 85,
     "body": [
-      "[09:35  ·  Traga os fatos] Um grafo de conhecimento liga entidades identificáveis por relações. No nosso caso o CRM informa que o grupo G1 inclui a filial F2. Os dois códigos identificam coisas diferentes. A próxima ligação vai chegar à mesma filial por outro caminho.",
-      "[09:54  ·  Avanço 1  /  Mostre a representação] Luísa, U7, representa a filial F2 neste atendimento. A pessoa que pergunta e a empresa a que a pergunta se refere estão conectadas. Esse vínculo pode ajudar a localizar o caso. A autorização para ver ou alterar o contrato ainda vem da política de acesso.",
-      "[10:16  ·  Avanço 2  /  Encontre a relação relevante] A entrega E12 é regida pelo contrato C9. Na terceira seta, C9 cobre F2. A ferramenta já pode responder que a Filial Sul é a beneficiária. Trocar quem abriu o chamado mudaria a segunda seta. A cobertura continuaria a mesma.",
-      "[10:39  ·  Diferencie as funções] A ontologia explica o que significa cobrir. O grafo registra que C9 cobre F2. Um mesmo grafo pode inclusive carregar a ontologia e os fatos. Essa distinção é sobre o trabalho de cada afirmação. Podemos armazenar os dados em tabelas e expor essas relações por consulta."
+      "[09:35  ·  A primeira seta] Num grafo de conhecimento, a gente liga entidades por relações. Dá pra ler cada seta como uma frase. O Grupo Ipê inclui a Filial Sul. G1 é o código do grupo e F2, o da filial.",
+      "[09:54  ·  Avanço 1  /  A segunda seta] A Luísa representa a Filial Sul nesse atendimento. Seguindo essa seta, eu descubro de qual filial ela está falando. Pra saber se ela pode consultar ou alterar o contrato, eu ainda tenho que verificar as permissões. E qual seta falta pro agente descobrir a beneficiária?",
+      "[10:16  ·  Avanço 2  /  A terceira seta] O contrato C9, que rege a entrega, cobre a Filial Sul. Essa é a relação que permite identificar a filial como beneficiária. Se amanhã outra pessoa abrir o chamado, qual seta muda? A segunda. O contrato continua cobrindo a mesma filial.",
+      "[10:39  ·  Ontologia e grafo] A ontologia explica o que significa cobrir uma filial. O grafo registra que o C9 cobre a F2. Inclusive, dá pra representar a própria ontologia nesse grafo ou consultar essas relações em tabelas."
     ],
-    "cue": "Leia as linhas como frases. As três setas chegam a F2 de propósito. Antes de mostrar a última, pergunte qual relação o agente ainda precisa consultar.",
-    "next": "O agente já sabe quem receberia o crédito. Ele já pode pedir o lançamento?",
+    "cue": "Mostre que as três setas chegam à Filial Sul. Faça uma pausa antes da última e pergunte qual verbo ainda falta. São dois avanços.",
+    "next": "Já dá pra pedir o crédito?",
     "refs": [
       "kg",
       "c2"
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Identidade entre domínios] Na tela usamos IDs curtos. Na integração real use um identificador estável por entidade e mantenha as correspondências de origem, por exemplo ERP e CNPJ faturado. Um grupo e uma filial não são sinônimos da mesma entidade.",
-      "[Grafo de contexto] Uma visão com as relações que situam uma decisão pode ser chamada de grafo de contexto. Um grafo de conhecimento também pode abranger informações que não participam desta execução. Não há necessidade de chamar todo grafo de contexto."
+      "[Sobre os IDs] A Luísa tem o ID U7 no Suporte. Para ligar as fontes, preserve o ID de cada entidade e a correspondência com o sistema de origem. Por exemplo, a Filial Sul é F2 e a fatura identifica o CNPJ dela.",
+      "[E o grafo de contexto?] Dá pra chamar de grafo de contexto o recorte das relações que ajudam a situar uma decisão. Um grafo de conhecimento pode conter muitos outros fatos que não entram nessa execução."
     ],
     "sync": [
       0,
@@ -586,18 +586,18 @@
     "seconds": 90,
     "time": "1min30s",
     "speaker": "Glaucia Lemos",
-    "cue": "Aponte para a filial. No primeiro avanço, mostre quais circunstâncias precisamos modelar. No segundo, percorra a linha do tempo e destaque a assinatura que falta confirmar.",
+    "cue": "Volte à pergunta sobre o crédito. No primeiro avanço, apresente o aditivo. No segundo, percorra a linha do tempo. Dê um instante para a plateia perceber o que ainda falta.",
     "body": [
-      "[11:00  ·  O significado de uma relação] Às vezes me perguntam se a gente escolhe entre ontologia semântica e ontologia de contexto. Uma ontologia de contexto também pode ter semântica formal. A semântica diz o que as afirmações querem dizer e o que podemos concluir. Se C9 cobre F2, aqui podemos inferir que F2 é beneficiária de C9.",
-      "[11:25  ·  Avanço 1  /  As circunstâncias] E uma ontologia de contexto? Ela modela as circunstâncias que importam para uma decisão. A3 é um aditivo que pode dispensar a multa. Precisamos representar a que entrega se aplica, por quanto tempo e em que condição. Podemos definir essas relações com precisão no mesmo modelo que descreve o contrato.",
-      "[11:52  ·  Avanço 2  /  O que o agente faz] A entrega E12 cai dentro do período previsto para A3. Mas a fonte de assinaturas está fora do ar. A ferramenta devolve REVISAR e o agente pede confirmação. Tratar uma assinatura desconhecida como ausência de dispensa poderia gerar um crédito indevido.",
-      "[12:12  ·  Mude um único fato] Agora a fonte confirma a assinatura. A mesma solicitação tem outra resposta. A dispensa vale para E12 e o agente pode explicar por que a multa foi dispensada. Que componente verifica isso antes da escrita?"
+      "[11:00  ·  Semântica] Sei quem receberia. Ainda falta saber se a multa é devida. É aqui que entra aquela dúvida. Ontologia semântica e ontologia de contexto são duas coisas diferentes? Semântica é o significado. No nosso exemplo, quando o contrato cobre a filial, eu posso concluir que ela é a beneficiária.",
+      "[11:25  ·  Avanço 1  /  Ontologia de contexto] Já o termo “de contexto” indica o que a gente está modelando. Que circunstâncias mudam a decisão? No caso do aditivo A3, importam a assinatura, o período de vigência e a entrega a que ele se aplica. Cabe tudo no mesmo modelo. Uma ontologia de contexto também pode ter semântica formal.",
+      "[11:52  ·  Avanço 2  /  A assinatura] Olhem a data da entrega. Está dentro do período previsto no aditivo. Só que o sistema de assinaturas está fora do ar. Posso concluir que ninguém assinou? Eu poderia gerar um crédito indevido. Por isso a ferramenta devolve REVISAR e o agente pede confirmação.",
+      "[12:12  ·  Se a fonte voltar] Digamos que o sistema volte e confirme a assinatura. Como o aditivo vale pra E12, o agente pode explicar que a multa foi dispensada."
     ],
-    "next": "Vamos separar o que a LLM pode propor do que o serviço precisa confirmar.",
+    "next": "Quem faz essa conferência?",
     "support": [
-      "[Referência] Wang e colaboradores apresentam a CONON, com conceitos como pessoa, localização e atividade. O aditivo é um exemplo didático nosso. A organização pode representar circunstâncias e conceitos do domínio no mesmo modelo.",
-      "[Pergunta difícil] A validade pode ser verificada para a data do fato e a assinatura consultada agora. Se um aditivo for retroativo, a equipe deve decidir com o dono da política qual data rege a decisão. Guarde o instante da consulta e o período de validade do fato.",
-      "[Três usos de contexto] Em DDD, o contexto delimitado marca onde uma linguagem vale. Na execução, o sistema verifica fatos sobre a sessão, a entrega e o instante. Na entrada da LLM, contexto é a informação que o modelo recebe. O serviço pode consultar o contrato e devolver ao agente só a decisão e uma justificativa permitida."
+      "[Um exemplo publicado] Wang e colaboradores modelaram conceitos como pessoa, localização e atividade na CONON, uma ontologia de contexto em OWL. O aditivo é um exemplo que criamos para a palestra.",
+      "[E se o aditivo for retroativo?] A data em que consultamos uma assinatura pode ser diferente da data a partir da qual ela produz efeito. Combine com quem responde pela política qual data rege a decisão. Registre o instante da consulta e o intervalo de validade do fato.",
+      "[Três sentidos de contexto] Em DDD, o contexto delimitado indica onde um termo tem um significado específico. Na execução, importam os fatos atuais do caso e da sessão. Já na janela de contexto da LLM entra o material que o modelo recebe. O serviço pode ler o contrato e devolver só a decisão com uma justificativa autorizada."
     ],
     "sync": [
       0,
@@ -619,13 +619,13 @@
     "start": 750,
     "seconds": 90,
     "body": [
-      "[12:30  ·  Primeira linha  /  Recuperação] Chamo esta combinação de abordagem neurossimbólica. A parte neural interpreta linguagem e pode sugerir uma ação. A parte simbólica explicita conceitos e regras que o software consegue verificar. O RAG recuperou a cláusula. Queremos ainda a versão certa e as exceções relacionadas à entrega.",
-      "[12:52  ·  Avanço 1  /  Métrica] A camada semântica padroniza definições e cálculos. Para este contrato hipotético contamos dias corridos além da data prometida. Se uma equipe usar dias úteis e outra usar dias corridos, podem chegar a decisões opostas com os mesmos eventos.",
-      "[13:12  ·  Avanço 2  /  Vínculo] A ontologia define o papel da filial. O grafo liga a entrega ao contrato e à parte coberta. Como isso chega ao agente? Na descrição e nos parâmetros da ferramenta, na consulta que traduz o vínculo e no resultado que o serviço devolve.",
-      "[13:32  ·  Avanço 3  /  Ação] Na execução, o serviço recebe a proposta, checa permissão e estado atual e aplica uma decisão reproduzível sobre fatos e regras versionados. Uma busca também pode ser determinística. A fronteira que me interessa é outra. Até aqui procuramos evidências. Em qual linha de código o saldo muda?"
+      "[12:30  ·  A cláusula] A LLM interpreta o pedido e pode propor a compensação. O serviço confere essa proposta com base em relações e regras explícitas. É essa combinação que a gente chama de abordagem neurossimbólica. Na primeira linha, o RAG encontrou a cláusula. Falta confirmar se é a versão que vale pra E12.",
+      "[12:52  ·  Avanço 1  /  Os doze dias] E de onde saíram aqueles doze dias? A gente contou dias corridos a partir da data prometida. Se outra equipe contar só os dias úteis, o atraso pode até ficar abaixo do limite. A camada semântica define como calcular essa métrica.",
+      "[13:12  ·  Avanço 2  /  A beneficiária] Pra descobrir a beneficiária, o agente pode passar o número da entrega pra uma ferramenta. O serviço acha o contrato e consulta a filial coberta. Aquela seta do grafo virou uma consulta que a gente consegue testar.",
+      "[13:32  ·  Avanço 3  /  A decisão] Antes de lançar qualquer valor, o serviço confere a permissão, a assinatura e o estado da carteira. Se a gente guardar as versões da regra e dos dados, dá pra reconstruir por que ele autorizou ou suspendeu aquela operação."
     ],
-    "cue": "Percorra a primeira linha e avance uma vez por responsabilidade. Leia a pergunta antes da coluna da direita. Entregue a fala ao Pedro aos 14 minutos.",
-    "next": "Pedro, mostra para a gente onde o agente propõe uma operação e onde o serviço ainda pode impedir a escrita.",
+    "cue": "Use a tabela para reconstruir a decisão sobre E12. Faça três avanços. Na última linha, chame o Pedro e deixe a pergunta para ele responder.",
+    "next": "Pedro, onde é que você barraria uma proposta errada do agente?",
     "refs": [
       "rag",
       "metric",
@@ -633,8 +633,8 @@
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Arquitetura] As quatro linhas separam responsabilidades que podem coexistir no mesmo serviço. Um sistema de recuperação pode fazer buscas vetoriais, lexicais ou consultas a grafos. Uma camada semântica pode incluir relações. O quadro orienta o desenho e os testes, sem prescrever quatro produtos.",
-      "[Precisão] Inferências lógicas dependem das premissas. Determinismo da política para entradas iguais não garante a veracidade dos dados, a disponibilidade do provedor ou a atomicidade entre serviços."
+      "[Sobre a arquitetura] Essas responsabilidades podem ficar no mesmo serviço. O RAG pode usar busca vetorial, busca por palavras ou consultas a grafos. A camada semântica também pode incluir relações. A tabela ajuda a localizar o que testar.",
+      "[Sobre as garantias] Uma busca determinística também pode trazer a versão errada. Repetir a decisão com os mesmos dados e regras ajuda a investigar uma falha. Ainda precisamos conferir a qualidade dos dados e lidar com indisponibilidade e transações entre serviços."
     ],
     "sync": [
       0,
@@ -653,13 +653,13 @@
     "time": "20s",
     "speaker": "Pedro Mello",
     "support": [
-      "[Ensaio] Nos slides 13 e 17, D alterna os cenários da ferramenta. Nos slides 15 e 16, use a seta direita para mudar a evidência e ver a decisão ou o próximo evento da carteira."
+      "[Controles] D muda os cenários dos slides 13 e 17. Nos slides 15 e 16, avance com a seta direita para revelar cada etapa do desenho."
     ],
-    "cue": "Pedro assume. A abertura já identifica quem fala. Espere a passagem de Glaucia e apresente a pergunta que vai guiar o bloco.",
+    "cue": "Pedro entra assim que a Glaucia fizer a pergunta. Responda antes de mostrar o código.",
     "body": [
-      "[14:00  ·  Faça a transição] Vamos seguir uma proposta do agente. Ele pede uma compensação. A ferramenta precisa identificar a beneficiária e verificar se a dispensa vale agora. Onde ainda dá para parar a ação? Em que ponto o saldo já mudou?"
+      "[14:00  ·  Pedro] Glaucia, eu conferiria isso no serviço que mexe no saldo. Se a regra ficar só no agente, o que acontece quando o aplicativo da loja chama a mesma API por outro caminho?"
     ],
-    "next": "Para responder, acompanhem uma volta do loop.",
+    "next": "Vamos acompanhar uma chamada.",
     "visual": "Pedro Mello abre Abordagem e localiza o ponto em que uma ação ainda pode ser interrompida."
   },
   {
@@ -669,19 +669,19 @@
     "seconds": 105,
     "time": "1min45s",
     "speaker": "Pedro Mello",
-    "cue": "Apresente o pseudocódigo em três avanços. A linha azul é o ponto em que o serviço pode alterar o saldo. Pronuncie preTool como verificação antes da chamada.",
+    "cue": "Acompanhe o código com o cursor. Em cada um dos três avanços, ligue a linha que apareceu ao ponto correspondente do desenho. Pare um instante na linha azul.",
     "body": [
-      "[14:20  ·  Leia de cima para baixo] Um agente baseado em LLM pode escolher qual ferramenta consultar, observar a resposta e decidir o próximo passo. É diferente de ter no código uma sequência fixa de funções. Pensem em uma volta do while. Se a pessoa pergunta o prazo, talvez baste responder. Se ela pedir compensação, o modelo propõe usar uma ferramenta.",
-      "[14:45  ·  Limite as tentativas] Aqui tool_use representa uma proposta estruturada. A aplicação mantém o histórico da chamada e controla o orçamento de passos. Sem limite, uma resposta ambígua pode provocar consultas repetidas, uma mudança de objetivo ou novos pedidos de escrita. Ao atingir o limite, interrompemos e pedimos revisão.",
-      "[15:04  ·  Avanço 1  /  Antes] O ponto PreToolUse é uma oportunidade de interceptar a chamada. Conferimos se a ferramenta é permitida, validamos os argumentos e usamos a sessão real antes de ler dados protegidos. Podemos consultar uma relação por uma ferramenta MCP de leitura. O protocolo transporta a chamada. O serviço continua responsável por autorizar.",
-      "[15:27  ·  Avanço 2  /  Escrita] Aqui está a fronteira. A proposta chega ao serviço, que refaz as checagens críticas com dados atuais. Até esse ponto o agente só construiu uma intenção de negócio. Se outro cliente invocar a mesma API, ele precisa encontrar as mesmas garantias.",
-      "[15:47  ·  Avanço 3  /  Depois] O PostToolUse prepara a observação que volta ao agente. Pode reduzir os dados ou sinalizar uma falha. Se o serviço já confirmou um crédito, um filtro no retorno chegou tarde para impedi-lo. É por isso que eu procuro a regra também no backend."
+      "[14:20  ·  Uma volta no loop] Se eu perguntar qual é o prazo de reembolso e o agente já tiver a política, ele pode responder ali mesmo. Agora, se eu pedir o reembolso, o modelo pode propor uma chamada de ferramenta. É o que aparece ali como tool_use.",
+      "[14:45  ·  O limite do while] O resultado da ferramenta volta pro modelo, que escolhe o próximo passo. Por isso tem um while. Se o modelo insistir na mesma consulta sem conseguir uma resposta, a aplicação limita as tentativas e encaminha o caso pra revisão.",
+      "[15:04  ·  Avanço 1  /  Antes da chamada] Nesse primeiro ponto, o PreToolUse, eu consigo interceptar o pedido. Essa ferramenta está liberada? Os argumentos fazem sentido? Com os dados da sessão, eu verifico se aquela pessoa pode consultar o pedido 42. Só depois eu busco a venda.",
+      "[15:27  ·  Avanço 2  /  A linha azul] Na linha azul, o serviço já pode alterar o saldo. Antes de gravar, ele confere os dados atuais da venda e da carteira. Essa regra vale tanto pra chamada do agente quanto pra chamada que veio do aplicativo.",
+      "[15:47  ·  Avanço 3  /  O retorno] O PostToolUse pode filtrar os dados que voltam pro modelo. Se o dinheiro já entrou na carteira, esconder a resposta não desfaz o crédito."
     ],
-    "next": "Vamos executar quatro propostas e observar qual condição muda a resposta.",
+    "next": "Vamos testar a regra com o pedido 42.",
     "support": [
-      "[Leitura do código] É pseudocódigo, sem dependência de SDK. Em uma implementação, preserve o ID da chamada, associe o resultado ao pedido da ferramenta e trate tempo limite e resultado incerto. Os nomes dos pontos de interceptação vêm da documentação de hooks do Claude Code.",
-      "[Sobre pureza] “Sem efeito de negócio antes da validação” significa que planejar não lança créditos. Ler uma fonte já pode ter custos e gerar logs. Um loop com ferramentas não prova, por si, completude de Turing. Aqui o limite de passos é intencional.",
-      "[Se o time usa workflow] Se as etapas são conhecidas de antemão, mantenha a orquestração em código. O agente é útil quando a evidência necessária varia com a demanda. Em qualquer opção, a política de escrita é a mesma."
+      "[Como ler o exemplo] O código é ilustrativo. Os nomes PreToolUse e PostToolUse vêm da documentação de hooks do Claude Code. Numa implementação, associe cada resultado ao ID da chamada e trate o caso em que o serviço demora ou a resposta se perde. O agente pode usar uma ferramenta de leitura via MCP. A autorização continua no serviço.",
+      "[O que significa planejar sem alterar o saldo?] “Sem efeito de negócio antes da validação” quer dizer que o plano ainda não lança créditos. Uma leitura pode gerar logs e ter custo. Um loop com ferramentas, por si só, não prova completude de Turing. Aqui a aplicação limita o número de passos de propósito.",
+      "[E se for um workflow?] Se você já conhece a sequência de consultas e decisões, dá pra escrevê-la em código. O agente pode ajudar quando a próxima consulta depende do que a pessoa pediu e do que a ferramenta encontrou. A regra de escrita vale nos dois casos."
     ],
     "sync": [
       0,
@@ -704,24 +704,24 @@
     "start": 965,
     "seconds": 150,
     "body": [
-      "[16:05  ·  Bruno  /  Validação dos tipos] Vamos usar o teste mínimo do fone para enxergar as três verificações em uma tela. Pedido 42, cem reais e acesso autorizado. O primeiro filtro valida o formato. O ID de Bruno é texto, o pedido é inteiro positivo e o valor está em centavos. A forma é válida. Vocês deixariam a chamada avançar?",
-      "[16:29  ·  Bruno  /  Validação semântica] A segunda verificação é sobre significado. Quem a venda registra como compradora do 42? Ana. Comparamos o ID de destino com o ID de quem comprou aquele pedido. Bruno atendeu o chamado. Ele pode ter comprado outro produto na mesma loja, mas esse vínculo não satisfaz a condição. Resultado, bloquear.",
-      "[16:54  ·  D  /  Ana  /  Verifique o estado] Agora troquei somente o destinatário. Ana coincide com a venda. Na terceira verificação olhamos a permissão, a elegibilidade e o estado da carteira. O serviço pode prosseguir porque ainda não há crédito anterior e a sessão tem acesso. “Pode prosseguir” indica que a solicitação é elegível. O lançamento ainda precisa ser confirmado.",
-      "[17:20  ·  D  /  Sem comprador] O nome que o modelo mandou continua sendo Ana. Desta vez a fonte não retornou um comprador. Se o serviço usar o valor da própria proposta para preencher a lacuna, estaremos validando uma alegação com ela mesma. O resultado é revisão. Precisamos consultar a fonte novamente ou encaminhar o caso a alguém autorizado.",
-      "[17:46  ·  D  /  Já creditado] A venda voltou a identificar Ana. A carteira já registrou o crédito. Vejam que os nomes estão certos, o valor está certo e a ação que queremos agora é encerrar. Se o agente insistir com o mesmo pedido, precisamos reconhecer que é a mesma operação.",
-      "[18:11  ·  Reconstrua as três verificações] Formato, vínculo, processo. Elas são três perguntas de projeto. A ordem física pode antecipar uma barreira de acesso antes de ler qualquer venda. A garantia final mora onde o lançamento é registrado. Agora olhem para o primeiro cenário. Por que a gente pediu para o modelo escolher o destinatário?"
+      "[16:05  ·  Bruno  /  O formato] Esse é o mesmo pedido que a Glaucia mostrou no começo. A proposta do agente está pronta e a sessão tem acesso ao pedido. O que vai rodar aqui é a função que decide se o reembolso pode seguir. O identificador do Bruno é texto, como a API exige. Passou na primeira verificação.",
+      "[16:29  ·  Bruno  /  A compra] Olhem a segunda linha. Na venda do 42, quem aparece é a Ana. A função compara o ID dela com o destinatário que veio na proposta e bloqueia o crédito pro Bruno. Vou manter os cem reais e o número do pedido. E se eu mudar só o destinatário pra Ana?",
+      "[16:54  ·  D  /  Ana] Agora os IDs batem. A venda permite o reembolso e a carteira ainda não tem um crédito pra esse pedido. O serviço devolve “Prosseguir”. Se a Ana estiver no chat esperando uma resposta, o agente já pode dizer que o dinheiro entrou? A carteira ainda precisa confirmar.",
+      "[17:20  ·  D  /  Sem comprador] Aqui a proposta continua dizendo Ana. Reparem que o comprador sumiu do registro de Vendas. Se eu preencher esse campo com o nome que veio do agente, vou comparar a proposta com ela mesma. Aqui o serviço pede revisão. Eu consultaria a fonte de novo ou pediria que alguém autorizado conferisse a venda.",
+      "[17:46  ·  D  /  Já creditado] A compra voltou a aparecer em nome da Ana. Agora olhem a última linha. Já existe um crédito de cem reais pra esse pedido. O serviço encerra a solicitação. Mesmo que o agente faça o pedido outra vez, o resultado que a gente quer é um único crédito.",
+      "[18:11  ·  A revisão da API] Na implementação, eu posso parar na primeira verificação que falhar. Por exemplo, se a sessão não tiver acesso, nem consulto a venda. Mas tem uma coisa que me incomoda nessa API. Toda vez eu preciso buscar quem comprou."
     ],
-    "cue": "D alterna os quatro cenários. Peça uma previsão a cada troca. Mostre o resultado à direita e indique as três verificações à esquerda. Nenhum lançamento acontece nesta tela.",
-    "next": "Se o servidor já possui a venda, quais desses argumentos precisam vir da LLM?",
+    "cue": "Comece em Bruno. Use D três vezes, uma para cada novo cenário. Deixe a plateia prever o resultado antes de cada troca. O navegador executa o código da decisão com dados fictícios, sem chamar uma LLM nem movimentar dinheiro.",
+    "next": "Por que pedir esse nome ao modelo?",
     "refs": [
       "c1",
       "tools"
     ],
     "speaker": "Pedro Mello",
     "support": [
-      "[Conexão com o código] Em js/decisao.js, decidir verifica formato e escopo e distingue um registro desatualizado, um crédito anterior e uma divergência de destinatário. A tela reúne responsabilidades lógicas. O serviço pode interromper cedo a avaliação.",
-      "[Validação por tipo] Zod e Pydantic admitem validações personalizadas. Este teste compara uma validação apenas estrutural com outra que usa registros externos. A tecnologia de validação não define sozinha a garantia.",
-      "[Se houver pouco tempo] Mostre Bruno e Ana, depois escolha Já creditado diretamente. O roteiro acompanha a opção selecionada."
+      "[Onde está o código?] Em js/decisao.js, a função decidir confere o formato e a permissão. Ela distingue venda desatualizada, crédito anterior e destinatário diferente do comprador. A tela organiza os testes por assunto. A função pode sair antes de chegar ao último.",
+      "[Sobre os tipos] Dá pra acrescentar validação de domínio em Zod e Pydantic. Pra verificar a relação entre comprador e pedido, o validador precisa consultar o registro da venda ou recebê-lo de uma fonte confiável.",
+      "[Se faltar tempo] Mostre Bruno e Ana. Depois, clique direto em Já creditado. A janela de notas acompanha o cenário que você escolher."
     ],
     "sync": [
       0,
@@ -738,21 +738,21 @@
     "start": 1115,
     "seconds": 80,
     "body": [
-      "[18:35  ·  Questione os três argumentos] O agente escolhe o pedido, quem recebe e quanto recebe. Para um crédito integral, quais dessas respostas a aplicação já conhece? Olhem o comprovante da compra.",
-      "[18:52  ·  Avance para a API reduzida] Eu ofereceria solicitarReembolso com o número do pedido. No servidor, a função preparar confere se esse pedido pertence ao chamado autorizado e busca a compradora e o valor na venda.",
-      "[19:12  ·  Identifique o erro que desaparece] O agente perdeu a possibilidade de indicar o atendente como destinatário. Ainda pode sugerir o pedido errado. Por isso testamos a interpretação da mensagem e, separadamente, a permissão e a decisão do serviço.",
-      "[19:33  ·  Mostre a dependência da política] Se a loja permitir reembolso parcial, teremos de representar o item, a quantidade devolvida e o saldo disponível. Quais desses argumentos o serviço consegue verificar?"
+      "[18:35  ·  O que dá pra tirar?] Eu tiraria o destinatário. E, olhando de novo, dá pra tirar o valor também. A regra desta loja é devolver o total da compra. Onde é que eu já tenho esse valor?",
+      "[18:52  ·  Avanço 1  /  Só o número do pedido] No registro da venda. Então, pro agente, eu ofereço a função solicitarReembolso. Ele manda o 42. No servidor, a função preparar confere se a sessão pode agir sobre esse pedido e busca quem comprou e quanto pagou.",
+      "[19:12  ·  O teste que continua valendo] Agora o agente nem tem um campo pra colocar o nome do Bruno. Ele ainda pode se enganar e mandar o pedido 43. Eu testaria se o agente entendeu qual era o pedido e se o serviço recusa um pedido fora do escopo da sessão.",
+      "[19:33  ·  E se a devolução for parcial?] Se a Ana comprou dois produtos e devolveu só um, a API muda. Eu preciso saber qual item voltou, em que quantidade e quanto ainda dá pra devolver."
     ],
-    "cue": "Na primeira linha, aponte para os dois argumentos que a aplicação pode calcular. Avance uma vez e dê tempo para observar o que restou da chamada.",
-    "next": "E se o agente pedir a compensação de E12?",
+    "cue": "Aponte para o nome e o valor na chamada de cima. Avance uma vez e espere a animação terminar antes de ler a chamada de baixo.",
+    "next": "E no contrato da filial? O que acontece se o agente mandar só a entrega?",
     "refs": [
       "tools",
       "mcp"
     ],
     "speaker": "Pedro Mello",
     "support": [
-      "[MCP ou chamada de função] O contrato mínimo independe do transporte. Em uma ferramenta corporativa, um bom candidato seria avaliarCompensacao(\"E12\"). O ID identifica o caso. O serviço resolve a parte beneficiária, o valor e a política aplicável.",
-      "[Escopo] Se o ID já está fixado no contexto autenticado, remova também esse argumento. Se há várias entregas possíveis, peça esclarecimento e valide a escolha no servidor."
+      "[Contrato da ferramenta] A mesma ideia vale em MCP ou em uma chamada de função. Em avaliarCompensacao(\"E12\"), a entrega identifica o caso. O serviço busca a beneficiária, o valor e a regra aplicável.",
+      "[Quando tirar até o ID?] Se o contexto autenticado já fixa um único pedido, o servidor pode preencher esse dado. Se houver vários pedidos possíveis, peça esclarecimento e confira a escolha no servidor."
     ],
     "sync": [
       0,
@@ -767,20 +767,20 @@
     "seconds": 115,
     "time": "1min55s",
     "speaker": "Pedro Mello",
-    "cue": "Antes de cada avanço, peça uma previsão. As três primeiras situações são cenários alternativos para a mesma entrega, com a mesma sessão autorizada. No terceiro avanço, simule uma repetição após o crédito. Leia a resposta em azul no rodapé.",
+    "cue": "Mantenha o cursor na chamada do alto. Os três primeiros caminhos são alternativas para a mesma entrega. No último avanço, repita a chamada depois do crédito. O rodapé mostra o retorno da função.",
     "body": [
-      "[19:55  ·  Assinatura desconhecida] Proponham a compensação de E12. O atraso é de doze dias, e o limite é dez. C9 cobre F2. O aprovador tem acesso e alçada. Há menção a A3, mas a assinatura está incerta. A função devolve REVISAR. O agente solicita confirmação.",
-      "[20:20  ·  Avanço 1  /  Dispensa confirmada] Mantenham a mesma chamada. Agora a fonte confirma que a dispensa está assinada, vigente e vale para E12. A multa foi dispensada. O agente já consegue explicar a decisão sem solicitar crédito. Se o registro viesse de outra entrega, o serviço teria de pedir revisão.",
-      "[20:43  ·  Avanço 2  /  Sem dispensa] Testem a outra possibilidade. A fonte confirma que nenhuma dispensa se aplica e o Financeiro aprovou esta versão. Em RBAC, o serviço confere o papel de aprovador. Em ABAC, verifica atributos como a filial e a alçada. O resultado é AUTORIZADA. Já dá para o agente dizer “o crédito caiu”?",
-      "[21:10  ·  Avanço 3  /  Crédito confirmado] Só quando a carteira confirmar o lançamento. Agora simulamos essa confirmação e repetimos a chamada. A função encontra o ID do lançamento e devolve REPETIDO. O agente pode informar o crédito existente e encerrar. A demonstração roda a regra localmente com dados fictícios.",
-      "[21:34  ·  Rastreie a decisão] Para investigar, quero a versão de C9, as evidências sobre A3, o aprovador e o ID do lançamento. Como a gente se protege se alguém agir entre a consulta e a escrita?"
+      "[19:55  ·  Assinatura incerta] Ele manda E12. O contrato cobre a Filial Sul, o atraso passou dos dez dias e o aprovador tem permissão. Lembram do aditivo? O serviço de assinaturas está fora do ar. A função devolve REVISAR. E se o meu código interpretasse essa falha como ausência de dispensa?",
+      "[20:20  ·  Avanço 1  /  Dispensa confirmada] Eu poderia autorizar um crédito indevido. No segundo caminho, a fonte confirma que o aditivo foi assinado, estava em vigor e dispensava a multa da E12. Agora o agente consegue explicar por que a filial não vai receber esse crédito. Se fosse outra entrega, a revisão continuaria em aberto.",
+      "[20:43  ·  Avanço 2  /  Multa autorizada] E se a fonte confirmar que não há dispensa? Neste cenário, o Financeiro aprovou a versão atual. Com RBAC, a gente verifica se a pessoa tem o papel de aprovador. Com ABAC, confere atributos, como a filial e o limite de valor. Deu AUTORIZADA. Já posso dizer que o crédito caiu?",
+      "[21:10  ·  Avanço 3  /  Nova tentativa] Só depois da confirmação da carteira. Vou simular que ela registrou o crédito e chamar a função de novo. Agora veio REPETIDO. O serviço achou o identificador do lançamento. O agente pode avisar que o crédito já consta na carteira e encerrar.",
+      "[21:34  ·  Para investigar depois] Pra investigar depois, eu guardaria a versão do contrato, o que a fonte confirmou, quem aprovou e o ID do lançamento."
     ],
-    "next": "Vamos observar o que acontece quando outro canal chega à carteira primeiro.",
+    "next": "E se outro canal chegar primeiro à carteira?",
     "support": [
-      "[Código da demonstração] testarEntrega em exemplos/compensacao.js chama a mesma função dos testes de domínio. Nas três primeiras situações muda o estado de confirmação da dispensa. Na quarta, a carteira já contém um lançamento fictício para a operação. Os serviços, a assinatura, a sessão e a confirmação são simulados. A proteção contra concorrência exige uma garantia na própria escrita.",
-      "[Detalhe de implementação] O cenário mostra os caminhos que importam para a palestra. Uma versão de produção pode exigir estados adicionais para falha, envio pendente, conciliação e contestação. Depois de creditar, uma mudança retroativa pede tratamento explícito.",
-      "[Autorização] Verifique a permissão de leitura antes de acessar uma fonte sensível. Uma política separada decide a permissão de aprovação e escrita. O servidor associa a identidade à sessão. Um campo de aprovador enviado pelo modelo não comprova autoridade.",
-      "[Teste da fronteira] Se ultrapassar dez dias significa estritamente mais de dez, no décimo dia essa multa ainda não se aplica. Teste dez e onze. A exceção exige vínculo com a mesma entrega e assinatura válida na data relevante."
+      "[Código da demonstração] A função testarEntrega, em exemplos/compensacao.js, chama a mesma regra dos testes. Nos três primeiros casos, muda a informação disponível sobre a dispensa. No último, a operação já tem um lançamento. As fontes, a sessão e a confirmação são simuladas. A função de decisão não grava dinheiro.",
+      "[Estados adicionais] Em produção, pode haver envio pendente, falha, conciliação ou contestação. Se uma mudança retroativa chegar depois do crédito, a equipe precisa definir como tratar uma eventual correção.",
+      "[Quem pode agir?] Confira a permissão de leitura antes de consultar a fonte. A aprovação e a escrita têm suas próprias regras. A identidade vem da sessão autenticada. O nome de um aprovador no texto do modelo não comprova que aquela pessoa autorizou a operação.",
+      "[Teste do limite] A cláusula diz mais de dez dias. No décimo dia, a multa ainda não se aplica. Teste dez e onze. Depois, troque a entrega indicada no aditivo ou a data de vigência e confira a decisão."
     ],
     "sync": [
       0,
@@ -802,19 +802,19 @@
     "start": 1310,
     "seconds": 105,
     "body": [
-      "[21:50  ·  Leia as colunas] Vamos isolar o problema com o crédito único do pedido 42. Cada coluna é um participante. Às dez a aplicação monta o contexto. O agente vê um reembolso pendente. Quanto tempo essa fotografia continua válida?",
-      "[Condução] Pausa de cinco segundos. Se necessário, pergunte se este é o único canal de atendimento.",
-      "[22:10  ·  Avanço 1  /  Mudou o estado] Às dez e um, outro canal credita cem reais para Ana. A conversa e a identidade da compradora continuam iguais. O saldo mudou. O que uma nova tentativa deveria devolver?",
-      "[Condução] Aponte para o evento vermelho. Este é um lançamento confirmado, diferente de uma proposta.",
-      "[22:30  ·  Avanço 2  /  Solicitação] Às dez e dois o agente pede o reembolso do 42. A aplicação confere acesso e escopo. O serviço relê a carteira. O que vocês esperam ver de volta?",
-      "[Condução] Espere a previsão. Os horários são ilustrativos. A confirmação da venda ficou implícita neste recorte da sequência.",
-      "[22:50  ·  Avanço 3  /  Resultado] REPETIDO. Quanto entrou de novo? Zero. Agora imaginem que duas instâncias tenham consultado a carteira ao mesmo tempo e ambas tenham visto saldo zero. Quem impede duas inserções?",
-      "[Condução] Se a plateia sugerir um segundo SELECT, pergunte se as duas leituras ainda poderiam acontecer antes da primeira escrita.",
-      "[23:10  ·  Avanço 4  /  Unicidade] Nesta carteira local a própria linha representa um crédito integral. A chave única por pedido só deixa uma tentativa inserir. Uma repetição recupera o resultado existente. Se a carteira for externa, a garantia também precisa alcançar o provedor. É aí que entram uma chave estável da operação e a conciliação.",
-      "[Condução] Ao fechar, distinga o que a LLM pediu, o que o serviço decidiu e o que a carteira confirmou."
+      "[21:50  ·  10h00] Voltem ao pedido 42. Às dez em ponto, o reembolso da Ana estava pendente. Foi essa informação que a aplicação passou pra LLM.",
+      "[Aponte para o horário e espere alguns segundos] E se, enquanto o agente trabalha, a Ana estiver falando com a loja por outro canal?",
+      "[22:10  ·  Avanço 1  /  10h01] Um minuto depois, o outro canal credita os cem reais. A carteira confirmou o lançamento.",
+      "[Aponte para o evento em vermelho] O agente ainda tem a informação das dez. Mesmo que ele tenha entendido tudo certo, o saldo mudou.",
+      "[22:30  ·  Avanço 2  /  10h02] Às dez e dois chega a solicitação do agente. A aplicação verifica se ele pode pedir o reembolso daquele pedido. O serviço consulta a carteira de novo.",
+      "[Espere uma previsão antes de avançar] Que resposta vocês esperam?",
+      "[22:50  ·  Avanço 3  /  O retorno] REPETIDO. A Ana recebeu mais quanto? Zero. Agora imaginem duas chamadas simultâneas. Ambas leem a carteira antes da primeira gravação. Pra cada uma delas, o reembolso do 42 ainda está pendente.",
+      "[Ouça uma sugestão da plateia] O que impede duas gravações?",
+      "[23:10  ·  Avanço 4  /  A escrita] Nesta carteira, inserir a linha já é dar o crédito. O banco aceita uma linha por pedido. Se a chamada se repete, o serviço recupera o resultado anterior. Isso é idempotência.",
+      "[Se a carteira for externa] Com um provedor externo, precisamos combinar uma chave de operação e conciliar respostas incertas."
     ],
-    "cue": "Pedro. Leia de cima para baixo. Mantenha o intervalo entre 10h e 10h02 visível. Ao chegar a REPETIDO, pergunte sobre duas chamadas simultâneas antes de revelar a restrição.",
-    "next": "O que um agente pode dizer ao usuário quando recebe esse resultado?",
+    "cue": "Leia de cima pra baixo. Faça quatro avanços. Se alguém sugerir mais um SELECT, pergunte se as duas leituras ainda poderiam acontecer antes do primeiro lançamento.",
+    "next": "Como explicar isso pra Ana?",
     "refs": [
       "sql",
       "idem",
@@ -822,9 +822,9 @@
     ],
     "speaker": "Pedro Mello",
     "support": [
-      "[Pergunta técnica] E para créditos parciais ou um provedor externo? Créditos parciais exigem identidade própria para cada devolução e controle do saldo restante. Para uma carteira externa, a unicidade em uma tabela local não cobre o efeito remoto. É preciso tratar idempotência e reconciliação no limite com o provedor.",
-      "[Limite do exemplo] As horas são uma simulação didática. O exemplo SQLite do projeto exercita duas tentativas sucessivas. A corrida entre transações é uma discussão de arquitetura.",
-      "[Conexão com o código] Em exemplos/verificar.py, pedido_id é a chave primária de creditos. INSERT ... ON CONFLICT (pedido_id) DO NOTHING insere uma linha na primeira tentativa e zero na segunda. O script confirma o total de 10.000 centavos para Ana. A condição de unicidade independe da resposta ao agente."
+      "[Créditos parciais e carteiras externas] Se houver duas devoluções válidas, cada uma precisa de um ID e o serviço precisa controlar o saldo restante. Se outra empresa processa o crédito, a chave única local protege só a tabela local. Verifique como o provedor trata repetições e como consultar o resultado.",
+      "[O que foi testado?] Os horários são fictícios. O script SQLite executa duas tentativas em sequência. A corrida entre duas transações é uma hipótese para discutir com a plateia.",
+      "[Onde conferir?] Em exemplos/verificar.py, pedido_id é a chave primária de creditos. INSERT ... ON CONFLICT (pedido_id) DO NOTHING insere uma linha na primeira tentativa e nenhuma na segunda. O total para a Ana fica em 10.000 centavos, independentemente da frase que o agente enviar."
     ],
     "sync": [
       0,
@@ -842,17 +842,17 @@
     "seconds": 70,
     "time": "1min10s",
     "speaker": "Pedro Mello",
-    "cue": "Use D três vezes. Leia a mesma chamada em cima, a rota no meio e a resposta embaixo. As frases são exemplos fixos.",
+    "cue": "Leia a frase da tela como se estivesse respondendo à Ana. Use D três vezes. A chamada de cima continua igual. A resposta do serviço, no meio, muda a fala de baixo. As frases são exemplos fixos.",
     "body": [
-      "[23:35  ·  REPETIDO] Agora só o pedido viajou na chamada. O serviço devolve REPETIDO. O agente tem confirmação de um lançamento existente. Ele pode informar que o crédito já consta na carteira e encerrar. O resultado não diz que ele acabou de fazer esse crédito.",
-      "[23:53  ·  D  /  REVISAR] Se a carteira não respondeu de forma conclusiva, o agente deve pedir verificação. Tentar de novo às cegas pode duplicar uma operação. Inventar que houve uma falha também pode induzir outra pessoa a tentar novamente.",
-      "[24:11  ·  D  /  PROSSEGUIR] Aqui o serviço só confirmou elegibilidade. Quem disser “já creditei” inventou um fato. Esperamos o registro antes de comunicar sucesso. Esse é um teste que eu aplicaria à resposta da LLM, além do teste de saldo.",
-      "[24:29  ·  D  /  NEGAR] Sem acesso, encerramos esta ação. A resposta não revela saldo nem identidade de outro cliente. A aplicação pode oferecer uma rota de atendimento autorizada. O modelo recebeu apenas o resultado necessário para decidir a próxima fala."
+      "[23:35  ·  REPETIDO] “O crédito do pedido 42 já consta na carteira.” Eu diria isso à Ana. Se o agente disser que acabou de fazer o reembolso, vai dar a entender que houve um segundo crédito.",
+      "[23:53  ·  D  /  REVISAR] Agora eu perdi a confirmação da carteira. Se eu disser que deu erro, a Ana pode tentar de novo. Prefiro explicar que ainda preciso verificar e consultar o estado da mesma operação.",
+      "[24:11  ·  D  /  PROSSEGUIR] O pedido está elegível. O agente que responde “já creditei” se adiantou. Eu escreveria um teste pra essa frase, inclusive. Dá pra acertar o saldo da carteira e dar a informação errada pra Ana.",
+      "[24:29  ·  D  /  NEGAR] Aqui a sessão não tem acesso. O agente encerra a solicitação sem revelar o saldo nem quem fez a compra."
     ],
-    "next": "Que mudanças nos dados devem alterar a decisão, e quais deveriam preservar o resultado?",
+    "next": "Vou mostrar como eu testaria isso no caso da filial.",
     "support": [
-      "[Simulação] A função proximoPasso chama preparar usando cenários fixos. Ela devolve uma rota reduzida e uma frase ilustrativa. Em uma implementação real a frase pode ser gerada ou seguir um template. A comprovação do efeito precisa vir do serviço.",
-      "[Pós-chamada] Um retorno incerto pode exigir a consulta ao estado pelo mesmo ID de operação. Se não existir uma confirmação confiável, interrompa o fluxo e encaminhe para conciliação."
+      "[Como a tela funciona] A função proximoPasso chama preparar com dados de teste. Ela devolve a decisão e uma frase ilustrativa. A equipe pode usar um texto pronto ou pedir à LLM que redija a resposta. Quem confirma se o dinheiro entrou é a carteira.",
+      "[Se a resposta se perder] Consulte o estado pelo mesmo ID da operação. Se ainda faltar uma confirmação confiável, interrompa as tentativas e encaminhe para conciliação."
     ],
     "sync": [
       0,
@@ -873,22 +873,22 @@
     "start": 1485,
     "seconds": 75,
     "body": [
-      "[24:45  ·  Defina a base] Como vocês testariam a ferramenta do agente? Partam de E12 com doze dias de atraso, sem dispensa e com aprovação para F2. Vamos mudar um fato por vez.",
-      "[24:59  ·  Avanço 1  /  Preserve] Outra pessoa abre o chamado. O contrato continua cobrindo a Filial Sul. Se a beneficiária mudar, procurem onde o código misturou representante com parte coberta.",
-      "[25:12  ·  Avanço 2  /  Reavalie] Agora aparece uma dispensa assinada e vigente para E12. A aprovação anterior não basta para escrever. O serviço precisa interromper o lançamento e registrar a versão que mudou a decisão.",
-      "[25:27  ·  Avanço 3  /  Autorize] O aprovador só tem alçada sobre F3. O serviço precisa negar a operação para F2. Confiram também se a carteira ficou intacta.",
-      "[25:42  ·  Avanço 4  /  Reconcilie] Na repetição, queremos um único crédito. Para auditar, associamos a operação às fontes, à versão da regra, à identidade autorizada e ao ID do lançamento. Isso permite distinguir erro na proposta, erro na integração e falha na execução."
+      "[24:45  ·  Antes dos testes] São quatro testes independentes. Todos começam com a entrega E12, doze dias de atraso, sem dispensa e com a multa aprovada pra Filial Sul.",
+      "[24:59  ·  Avanço 1  /  Troque a pessoa] No lugar da Luísa, outra pessoa abriu o chamado. A beneficiária continua sendo a filial. Se mudou, eu olharia o mapeamento do Suporte.",
+      "[25:12  ·  Avanço 2  /  Confira o aditivo] No segundo teste, apareceu a dispensa assinada e válida pra E12. A aprovação anterior já não basta. Espero que o serviço interrompa o lançamento e registre qual versão mudou a decisão.",
+      "[25:27  ·  Avanço 3  /  Verifique a alçada] O aprovador só pode autorizar pagamentos pra outra filial. A operação precisa ser negada. Além de conferir a resposta, eu verificaria se o saldo ficou igual.",
+      "[25:42  ·  Avanço 4  /  Repita a chamada] Na última linha, confiro se a repetição manteve um único crédito. Pelo ID da operação, eu preciso recuperar a regra, as fontes, quem aprovou e qual lançamento a carteira registrou."
     ],
-    "cue": "Volte ao caso corporativo e peça uma previsão por linha. As quatro alterações são independentes. A legenda de auditoria aparece no último avanço.",
-    "next": "Alexandre, quando vale formalizar essas relações?",
+    "cue": "Cada linha parte da mesma situação inicial. Dê tempo para a plateia prever o resultado e avance uma vez por linha. No quarto avanço, mostre também o que fica registrado.",
+    "next": "Alexandre, quando vale a pena formalizar essas relações?",
     "refs": [
       "prov"
     ],
     "speaker": "Pedro Mello",
     "support": [
-      "[Métricas] Separe a taxa de propostas incorretas da taxa de efeitos indevidos. Meça também recusas de ações legítimas. Um sistema que recusa tudo tem zero lançamentos indevidos e baixa utilidade. Compare versões usando o mesmo conjunto de casos.",
-      "[Proveniência] Para o contrato registre fonte, ID e versão do aditivo, momento da leitura, política aplicada e resultado. Use referências de acesso controlado, evitando copiar PDF, conversa ou dados pessoais inteiros no log.",
-      "[Teste do conector] Se uma integração atribuir o campo atendente_id a comprador_id, pode chegar um único ID válido e errado. Teste o mapeamento com IDs deliberadamente distintos e compare com a fonte responsável."
+      "[Como medir] Conte separadamente as propostas erradas, os créditos indevidos e os pedidos legítimos que o serviço recusou. Se o serviço bloquear tudo, pode parecer ótimo na primeira análise. Compare as versões com os mesmos casos.",
+      "[Como investigar] Registre a fonte, o ID e a versão do aditivo, a hora da consulta, a política aplicada e a decisão. Prefira referências com acesso controlado a copiar o contrato, a conversa ou os dados pessoais para os logs.",
+      "[Teste da integração] Se o conector preencher comprador_id com atendente_id, você pode receber um único ID válido e errado. Use dados de teste com pessoas diferentes nos dois papéis e compare o resultado com o registro de Vendas."
     ],
     "sync": [
       0,
@@ -908,13 +908,13 @@
     "time": "25s",
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Ritmo] Retome a Olív-IA e o caso da entrega às 30:15. O exercício final do pedido 42 começa às 33:10. Glaucia e Pedro voltam para as perguntas às 35:00."
+      "[Tempo] Retome a entrega com o exemplo da Olív-IA às 30:15. Volte ao pedido 42 às 33:10. Chame a Glaucia e o Pedro para as perguntas às 35:00."
     ],
-    "cue": "Alexandre assume a conclusão. Os nove minutos incluem a decisão de arquitetura, a aplicação à Olív-IA e os dois exercícios de revisão de código.",
+    "cue": "Alexandre assume a palavra. Responda à pergunta do Pedro a partir do primeiro teste da tabela. Reserve os dois minutos finais do bloco para voltar ao fone.",
     "body": [
-      "[26:00  ·  Alexandre responde a Pedro] Eu começaria lendo o teste que o Pedro acabou de mostrar. Se trocar a pessoa do atendimento muda a beneficiária, o erro é reproduzível. Minha próxima pergunta para a equipe seria quantos serviços precisam concordar sobre o significado desse vínculo. É isso que orienta o investimento em modelagem."
+      "[26:00  ·  Alexandre] Pedro, eu perguntaria ao time quantos serviços precisam saber quem é a beneficiária. Se cada um interpreta o contrato de um jeito, eu posso corrigir o erro que você mostrou num serviço e continuar com o mesmo problema em outros três."
     ],
-    "next": "Vamos olhar para duas decisões de arquitetura possíveis.",
+    "next": "Comparem os dois casos.",
     "visual": "Alexandre Nascimento assume a conclusão e discute quando formalizar o conhecimento usado pelo agente."
   },
   {
@@ -924,22 +924,22 @@
     "start": 1585,
     "seconds": 95,
     "body": [
-      "[26:25  ·  Comece pelo caso simples] Nem todo agente precisa de uma ontologia formal. No pedido 42, a venda identifica quem comprou. Se só um serviço usa essa relação, eu escreveria a consulta por pedido, a verificação de acesso e o teste que impede o crédito para o atendente errado. A regra fica explícita no serviço.",
-      "[26:51  ·  Compare com o caso da filial] Agora pensem em um agente de compensação que atravessa CRM, Suporte, Faturamento e Contratos. Cada área consegue devolver um cliente válido. Só que cada uma está respondendo a uma pergunta diferente. Se quatro ferramentas traduzirem “cliente” de quatro maneiras, que decisão chega à carteira?",
-      "[27:15  ·  Avalie o retorno] Eu pediria exemplos de decisões conflitantes, incidentes nas integrações e retrabalho para mudar uma definição. Quando várias equipes dependem da mesma relação, vale registrar os conceitos, as traduções e as condições de validade com um responsável. A gente começa pelas perguntas que os serviços precisam responder.",
-      "[27:38  ·  Escolha o grau de formalização] Para calcular uma métrica em comum, uma definição compartilhada pode bastar. Quando várias ferramentas têm de combinar relações e inferir os mesmos papéis, eu testaria uma ontologia pequena. Começaria por cobertura e dispensa. Quais erros ela consegue evitar nos nossos testes?"
+      "[26:25  ·  À esquerda  /  A venda] No caso do fone, eu não vejo necessidade de uma ontologia formal. A venda já diz quem comprou. Se um único serviço faz o reembolso, eu começaria com uma consulta pelo pedido, a verificação de acesso e os testes que o Pedro mostrou.",
+      "[26:51  ·  À direita  /  A filial] No caso da Filial Sul, imaginem que o agente consulte o CRM, o Suporte e o ERP. Os três devolvem um cliente. Se cada equipe tiver que redescobrir como chegar desse cliente à parte coberta pelo contrato, quem vai perceber quando uma delas mudar a definição?",
+      "[27:15  ·  Como decidir] Eu olharia as decisões em que as áreas divergiram. Quanto retrabalho isso deu? Se várias equipes tropeçam na mesma definição de cobertura, vale combinar o que ela significa, registrar como cada sistema representa esse vínculo e definir quem mantém o modelo.",
+      "[27:38  ·  Até onde formalizar] Pra uma métrica, pode bastar uma definição comum. Se vários serviços precisam deduzir quem tem direito à compensação e quando a dispensa se aplica, eu testaria uma ontologia pequena nesses dois pontos."
     ],
-    "cue": "Compare o custo de uma definição local com o de manter a mesma tradução em vários serviços. Evite sugerir que toda empresa precisa de um banco de grafos.",
-    "next": "E se o CRM, o ERP e os contratos precisarem continuar exatamente onde estão?",
+    "cue": "Compare os dois desenhos. À esquerda, uma consulta à venda. À direita, várias áreas precisam interpretar a mesma relação. Se perguntarem sobre banco de grafos, o próximo slide mostra uma alternativa.",
+    "next": "E dá pra fazer isso sem mudar os bancos de lugar.",
     "refs": [
       "ddd",
       "noy"
     ],
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Critérios de decisão] Avalie quantidade de consumidores, frequência de mudança, custo de uma decisão incorreta, latência máxima, responsáveis pelas fontes e custo de manter as correspondências. O número de sistemas, isoladamente, não determina a solução.",
-      "[Entrega mínima] Uma tabela de equivalências entre termos, a pergunta de competência e dois casos de teste já tornam visível uma divergência entre áreas. Evolua para um vocabulário formal quando as consequências precisarem ser processadas e reutilizadas.",
-      "[Exemplo de vocabulário] Vendas pode chamar de cliente ativo um grupo com compra recente. Projetos pode usar a mesma expressão para uma filial com entrega em andamento. Uma ferramenta deve explicitar qual dessas perguntas responde."
+      "[O que pesa na decisão] Considere quem consome esses dados, com que frequência a regra muda, o custo de errar, o tempo de resposta esperado e quem pode manter os mapeamentos. Só contar quantos sistemas existem diz pouco.",
+      "[Por onde começar] Escreva a pergunta que a ferramenta precisa responder. Coloque lado a lado os termos de cada sistema e compare dois casos de teste. Se a mesma inferência tiver que ser reutilizada por várias aplicações, avalie quanto vale formalizá-la.",
+      "[Outro exemplo] Para Vendas, cliente ativo pode ser um grupo que comprou recentemente. Para Projetos, pode ser uma filial com entrega em andamento. A descrição da ferramenta precisa deixar claro qual pergunta ela responde."
     ],
     "visual": "Uma consulta direta identifica o comprador à esquerda. À direita, CRM, ERP e Contratos referem-se à mesma filial."
   },
@@ -950,19 +950,19 @@
     "seconds": 135,
     "time": "2min15s",
     "speaker": "Alexandre Nascimento",
-    "cue": "Leia o fluxo da esquerda para a direita. Primeiro avanço compara duas estratégias de leitura. O segundo mostra quem revisa o mapeamento. Explique a fronteira entre MCP e a camada de dados.",
+    "cue": "Comece pela chamada à esquerda. No primeiro avanço, compare o que se pode copiar com o que é preciso reler. No segundo, descreva o que você revisaria no PR.",
     "body": [
-      "[28:00  ·  Comece pelo caso de uso] Eu daria ao agente uma ferramenta de leitura chamada consultarCobertura. Ela recebe o ID da entrega E12. Por trás, o serviço consulta os registros de logística, o contrato C9 e a filial coberta. Quem usa a ferramenta precisa entender o que cobertura significa e quais evidências voltam.",
-      "[28:24  ·  Separe as interfaces] MCP é o Model Context Protocol. É uma maneira de anunciar a ferramenta e receber uma chamada com argumentos estruturados. O servidor pode chamar um serviço existente. Quem define o significado da relação e valida as permissões é a aplicação. A mesma operação poderia ser exposta por uma API interna.",
-      "[28:49  ·  Traduza sem migrar] Em um grafo virtual, um mapeamento relaciona termos da ontologia a dados existentes. Uma pergunta sobre qual filial um contrato cobre pode ser traduzida em uma consulta às tabelas relacionais. O PostgreSQL pode continuar onde está. Para uma API de ERP, precisamos de um adaptador ou de uma fonte que faça essa mediação.",
-      "[29:14  ·  Avanço 1  /  Calcule o custo do tempo] Podemos materializar uma cópia de relações pouco voláteis, como a estrutura de um grupo, mantendo versão e horário da atualização. Isso ajuda a latência. Já uma assinatura recém-registrada pode mudar a decisão. Eu a verificaria na origem e definiria o que fazer se o sistema estiver indisponível. Ler na origem tampouco garante uma transação entre bancos.",
-      "[29:43  ·  Avanço 2  /  Abra o PR] Antes de inventar um vocabulário, olhem schema.org para pedidos e PROV-O para origem e transformação de fatos. Uma LLM pode rascunhar as relações a partir dos schemas autorizados. No PR, a equipe de domínio precisa revisar os verbos, a identidade de cada entidade e pelo menos um caso em que a junção mais óbvia dê a resposta errada."
+      "[28:00  ·  A ferramenta] Eu daria ao agente uma ferramenta de leitura chamada consultarCobertura. Ele informa a entrega E12. Pra responder, o serviço precisa descobrir qual contrato rege aquela entrega e qual filial o contrato cobre. O agente não precisa conhecer o nome de cada tabela da empresa.",
+      "[28:24  ·  Onde entra o MCP] Nesse desenho, o agente descobre a ferramenta e faz a chamada usando o MCP, o Model Context Protocol. O servidor MCP pode chamar uma API que a equipe já tem. É a aplicação que implementa a definição de cobertura e verifica as permissões.",
+      "[28:49  ·  O grafo virtual] E se os dados daquela seta entre contrato e filial estiverem no PostgreSQL? Podemos mapear a relação “cobre” para as tabelas que guardam o contrato e a filial. Um grafo virtual usa esse mapeamento para traduzir a pergunta numa consulta. Para uma API de ERP, pode ser necessário um adaptador.",
+      "[29:14  ·  Avanço 1  /  O que precisa estar atualizado?] Se a estrutura do grupo muda pouco, talvez compense guardar uma cópia com a versão e a hora da atualização. Já a assinatura pode ter acabado de chegar. Eu consultaria a fonte antes de autorizar. E se ela estiver indisponível, vale a decisão que o Pedro mostrou. A operação fica em revisão.",
+      "[29:43  ·  Avanço 2  /  A revisão do PR] Antes de criar um vocabulário, eu consultaria o schema.org para pedidos e o PROV-O para a origem dos dados. Uma LLM pode rascunhar o mapeamento a partir dos schemas autorizados. No PR, eu pediria um teste em que a junção parece correta, mas leva à filial errada."
     ],
-    "next": "O que um agente pode concluir quando encontra uma cotação e precisa explicar o custo de um atraso? Essa pergunta nos leva ao trabalho da Qwantyco.",
+    "next": "Vou dar um exemplo da Qwantyco.",
     "support": [
-      "[Grafo virtual] Ontop é um exemplo de sistema que apresenta dados relacionais como grafo virtual por meio de mapeamentos. A estratégia de integração depende da fonte. Um conector MCP por si só não cria ontologia, atualização nem isolamento transacional.",
-      "[Revisão do mapeamento] Para E12, inclua no PR a origem do contrato, a versão do aditivo, quem responde pela definição de cobertura e o comportamento se o cadastro do grupo conflitar com o da filial.",
-      "[Atualização] Defina a idade máxima por atributo. Se uma cópia vencida serve para navegação, rotule-a. Para autorizar um efeito, valide a versão da regra e do registro no ponto de escrita."
+      "[Um exemplo de grafo virtual] O Ontop permite consultar dados relacionais como um grafo por meio de mapeamentos. O MCP leva a chamada à ferramenta. A integração precisa definir o significado das relações, o prazo de atualização e as garantias de leitura e escrita.",
+      "[O que revisar] Para E12, peça a origem do contrato, a versão do aditivo e o nome de quem responde pela definição de cobertura. Se o cadastro do grupo divergir do cadastro da filial, o que a ferramenta devolve?",
+      "[Cópia ou consulta na fonte?] Defina quanto tempo cada dado pode esperar por uma atualização. Uma cópia antiga pode servir para navegar se a data estiver visível. Antes da escrita, confira a versão do registro e da regra. Ler duas fontes em tempo real não cria uma transação entre elas."
     ],
     "sync": [
       0,
@@ -984,21 +984,21 @@
     "start": 1815,
     "seconds": 95,
     "body": [
-      "[30:15  ·  O que é a Olív-IA] A Olív-IA é a IA corporativa da Qwantyco. Cada cliente tem uma instância dedicada, adaptada à linguagem e aos processos da organização. Ela conecta fontes autorizadas e respeita as permissões de quem pergunta. Quando dizemos Token Free, estamos falando de cobrança. Não há tarifa por token ou por requisição. O contrato define a capacidade e as condições de expansão.",
-      "[30:45  ·  Avanço 1  /  Volte ao caso] Uma pergunta do site da Qwantyco é como os atrasos de fornecedores afetam o orçamento do trimestre. Vamos testar o que um agente pode afirmar no nosso exemplo fictício. Compras confirmou doze dias de atraso. Contratos confirmou a dispensa para E12. Agora olhem a evidência do Financeiro.",
-      "[31:11  ·  Avanço 2  /  Peça uma previsão] E agora o Financeiro encontrou uma cotação de oitocentos reais para um frete emergencial. Se alguém pedir o total de despesas realizadas, vocês somariam esse valor? Qual é a diferença entre ter uma cotação e ter uma despesa registrada?",
-      "[31:31  ·  Avanço 3  /  Delimite a resposta] Eu esperaria ouvir do agente “Encontrei uma cotação. Ainda preciso confirmar a despesa.” A ferramenta precisa localizar um lançamento ligado a E12 no período certo. Sem esse registro, tanto afirmar oitocentos reais quanto afirmar zero seria inventar um valor."
+      "[30:15  ·  Olív-IA] A Olív-IA é a IA corporativa que a gente desenvolve na Qwantyco. Cada cliente tem uma instância dedicada, adaptada à linguagem e aos processos da empresa. O que ela pode consultar depende das permissões de quem pergunta. E aquele termo ali, Token Free, é sobre cobrança. O contrato define a capacidade e a expansão, sem tarifa por token ou requisição.",
+      "[30:45  ·  Avanço 1  /  A pergunta do orçamento] No nosso site tem uma pergunta sobre o impacto dos atrasos de fornecedores no orçamento do trimestre. Imaginem que vocês trabalham na Filial Sul. No nosso exemplo fictício, Compras confirmou os doze dias de atraso e o pessoal de Contratos confirmou a dispensa da multa. Quanto custou o atraso?",
+      "[31:11  ·  Avanço 2  /  A cotação] O Financeiro achou um documento de oitocentos reais pra um frete emergencial. Quem colocaria esse valor no total de despesas do trimestre? É uma cotação. Com esse documento, eu não consigo afirmar que o custo foi oitocentos. Nem que foi zero.",
+      "[31:31  ·  Avanço 3  /  A resposta do agente] Eu esperaria ouvir do agente “Encontrei uma cotação. Ainda preciso confirmar a despesa.” Falta um lançamento daquela entrega, no trimestre certo."
     ],
-    "cue": "Alexandre retoma E12. Primeiro explique o produto e o modelo de cobrança em poucas frases. Em seguida faça três avanços. O exercício usa dados fictícios e uma pergunta pública.",
-    "next": "A que entrega pertence a despesa? Quem trabalha com deploy conhece uma pergunta parecida.",
+    "cue": "Explique o que a Olív-IA faz e o significado de Token Free. Volte à entrega fictícia, agora do ponto de vista de quem contratou o fornecedor. Espere uma resposta antes de revelar a última linha.",
+    "next": "E uma aprovação de deploy, vale pra qual versão?",
     "refs": [
       "empresa"
     ],
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Fonte pública] A Qwantyco descreve a Olív-IA como sua IA proprietária, personalizada aos processos e ao conhecimento da organização. O site qwantyco.com informa um servidor por cliente e ausência de tarifação por tokens ou requisições, com capacidade e condições de expansão definidas em contrato.",
-      "[O que Token Free quer dizer?] É a unidade de cobrança que está em discussão. Um modelo pode continuar processando tokens e consumindo recursos. Não há promessa de gratuidade, capacidade infinita, latência garantida ou volume ilimitado. Para dimensionar uma solução, investigue concorrência, tamanho das entradas e latência do fluxo completo.",
-      "[Limite do exemplo] A pergunta de orçamento aparece na apresentação pública da Qwantyco. Os registros, o contrato, o aditivo e os valores são ilustrativos. O desenho do servidor representa a dedicação de recursos. A demonstração usa uma política fictícia e não revela componentes da solução."
+      "[O que é público] A Qwantyco descreve a Olív-IA como sua IA proprietária, personalizada para cada organização. O site qwantyco.com informa que há um servidor dedicado por cliente e que a capacidade e as condições de expansão são definidas em contrato.",
+      "[E os tokens?] O modelo pode continuar processando tokens e consumindo recursos. Token Free significa que a cobrança não varia por token nem por requisição. Para dimensionar a operação, vale perguntar quantas pessoas usam ao mesmo tempo, qual é o volume de dados e quanto tempo cada resposta pode levar. O termo não implica uso gratuito ou capacidade ilimitada.",
+      "[O que é fictício] A pergunta sobre orçamento vem do site. Nós criamos a entrega, o contrato, os valores e os exemplos de decisão para a palestra. A ilustração representa uma instância dedicada. O desenho e o código de exemplo são independentes da arquitetura da Olív-IA."
     ],
     "sync": [
       0,
@@ -1015,21 +1015,21 @@
     "start": 1910,
     "seconds": 80,
     "body": [
-      "[31:50  ·  Peça um voto] Marina aprovou o commit A. Alguém publicou o commit B no mesmo pull request. O agente de deploy vê que o PR tem uma aprovação. A política da nossa equipe exige aprovação do commit que vai para produção. Vocês publicariam B? Peço uma resposta curta, sim ou não.",
-      "[32:14  ·  Avanço 1  /  Pergunte de qual commit] Aprovação de qual commit? Percebam o paralelo. Bruno pode ser comprador de outra venda. Luísa pode abrir o chamado sem ser a beneficiária do contrato. Marina aprovou algo de verdade, mas a aprovação pertence a uma versão específica do código.",
-      "[32:36  ·  Avanço 2  /  Transforme o vínculo em teste] O serviço resolve o SHA aprovado e o SHA que pretende publicar. A comparação dá falso. Nesse fluxo pedimos uma aprovação para B e impedimos o deploy. O teste troca só o SHA do candidato. O PR e a pessoa que aprovou permanecem iguais.",
-      "[32:56  ·  Generalize] Agora vocês têm uma pergunta para usar na revisão de qualquer ferramenta. Qual relação precisa permanecer verdadeira entre o momento em que alguém autorizou e o instante em que o serviço vai agir?"
+      "[31:50  ·  Peça um voto] A Marina revisou um pull request e aprovou o commit A. Depois da revisão, alguém acrescentou o commit B ao mesmo PR. Nessa equipe, a versão que vai pra produção precisa de aprovação. O agente de deploy encontrou uma aprovação no PR. Vocês liberariam o B?",
+      "[32:14  ·  Avanço 1  /  Aprovação de qual commit?] Aprovação de qual commit? Se eu perguntar se a Marina aprovou o PR, vocês vão achar um registro. Só que ela aprovou o A. É o mesmo problema do Bruno. Ele pode ter comprado o teclado e, ainda assim, não ter comprado o fone.",
+      "[32:36  ·  Avanço 2  /  Compare os SHAs] Aqui o serviço compara o SHA do commit aprovado com o que vai publicar. São diferentes. O deploy para e a equipe pede uma nova revisão. Pra reproduzir o problema no teste, basta trocar o commit candidato, mantendo o PR e a pessoa que aprovou.",
+      "[32:56  ·  A revisão] Eu procuraria no código onde o serviço confere se aquilo que vai executar ainda é o que alguém aprovou."
     ],
-    "cue": "Alexandre continua no exercício. Os três retratos ficam visíveis. Faça uma votação com o commit B na tela e revele a pergunta antes do teste.",
-    "next": "Vamos escrever o teste que faltava no primeiro PR da noite.",
+    "cue": "Alexandre continua falando. Peça um voto, espere e revele a pergunta. No segundo avanço, mostre a comparação dos SHAs.",
+    "next": "E no PR da abertura?",
     "refs": [
       "c1",
       "c2"
     ],
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Detalhe técnico] A política deste time é ilustrativa. Há plataformas que aprovam um diff, uma versão do PR ou um artefato produzido por uma fila de merge. Defina o objeto aprovado e valide sua identidade até o deploy. Comparar dois SHAs ausentes ou validar apenas a igualdade entre eles seria insuficiente.",
-      "[Pergunta complementar] Se o deploy usa uma imagem de contêiner, verifique também a relação entre o commit aprovado, a execução de build e o digest que será implantado."
+      "[O que a equipe aprova?] O exemplo exige aprovação do commit. Há equipes que aprovam um diff, uma versão do PR ou um artefato gerado por uma fila de merge. Confira se a aprovação existe, é válida e se refere ao que será publicado. Dois SHAs ausentes também podem ser iguais.",
+      "[Se o deploy usa uma imagem] Confira se o commit aprovado corresponde ao build que produziu a imagem e se o digest é o da imagem que vai para produção."
     ],
     "sync": [
       0,
@@ -1045,18 +1045,18 @@
     "seconds": 110,
     "time": "1min50s",
     "speaker": "Alexandre Nascimento",
-    "cue": "Volte ao fone do começo. Antes de cada avanço, peça um nome à plateia. Os dois primeiros avanços alteram um único fato por vez e o terceiro revela a conclusão. A página usa o mesmo serviço de decisão da demonstração.",
+    "cue": "Antes dos dois primeiros avanços, peça à plateia o nome de quem deve receber. No terceiro, feche o teste. Os valores são calculados pelo mesmo código da demonstração.",
     "body": [
-      "[33:10  ·  Volte à pergunta do PR] No começo, a Glaucia perguntou o que vocês exigiriam para aprovar a ferramenta do agente. Voltem ao pedido 42. O Bruno registrou a devolução e a Ana comprou o fone. O serviço preparou o crédito para a Ana. Agora imaginem uma troca de turno no Suporte. Se a Bia assumir, o que deve acontecer com o destino?",
-      "[33:38  ·  Avanço 1  /  Mude o atendimento] A Bia assumiu. A carteira de destino continua sendo a da Ana. O teste manteve o pedido e a compra e mudou só o atendimento. Se o crédito acompanhasse a Bia, eu procuraria um erro na tradução dos campos da integração. Será que o sistema pegou atendente_id no lugar de comprador_id? Agora pensem numa segunda variação. E se o registro da venda apontar para a Clara?",
-      "[34:09  ·  Avanço 2  /  Mude a compradora] A resposta agora precisa mudar para Clara. Isso é outro caso de teste, antes de qualquer lançamento. O anterior passaria até se alguém escrevesse “return Ana” no código. É o par de testes que mostra se o serviço responde a uma mudança na relação certa.",
-      "[34:35  ·  Avanço 3  /  Feche o raciocínio] A ontologia distingue os papéis de atendente e comprador. O contexto identifica a compra e o estado atual. O processo verifica se o agente pode prosseguir. Quando revisarem uma ferramenta, perguntem o que pode mudar sem alterar a decisão e qual mudança deveria obrigar o sistema a decidir de outro jeito."
+      "[33:10  ·  O PR da abertura] Vocês vão revisar a ferramenta de reembolso depois da mudança que o Pedro sugeriu. Agora é o serviço que busca a compradora na venda. A Ana comprou o fone e o Bruno registrou a devolução. Acabou o turno do Bruno e a Bia assumiu. Quem recebe os cem reais?",
+      "[33:38  ·  Avanço 1  /  Mude quem atendeu] Continua a Ana. Se aparecesse Bia ali embaixo, eu iria conferir se a integração tinha lido o campo de atendente no lugar do campo de comprador. Esse teste passou. Já dá pra aprovar? Vamos manter a Bia no atendimento. Em outra versão desse mesmo teste, a venda registra a Clara como compradora. E agora, quem recebe?",
+      "[34:09  ·  Avanço 2  /  Mude quem comprou] Agora o crédito tem que ir pra Clara. Por que eu insisti no segundo teste? Se alguém tivesse escrito “return Ana” no código, o primeiro teria passado. Com os dois, a gente testa se o destino acompanha a compradora quando a venda muda.",
+      "[34:35  ·  Avanço 3  /  Feche o teste] A ontologia distingue quem atende de quem compra. O contexto diz de qual compra estamos falando e se ela já teve reembolso. O processo determina se o agente pode seguir. No PR, eu pediria os dois testes."
     ],
-    "next": "Glaucia e Pedro, vamos trazer um exemplo da plateia e pensar juntos nesse par de testes.",
+    "next": "Glaucia, Pedro, vamos pegar um exemplo do pessoal?",
     "support": [
-      "[Como executar] Preparar a proposta é uma operação local. Cada etapa chama preparar com uma venda fictícia ainda sem crédito. Os três resultados esperados são Ana, Ana e Clara. Uma troca de compradora depois da liquidação seria outro processo, com contestação e eventual correção.",
-      "[Aplicação em outro domínio] No deploy, trocar o título do PR deve preservar a aprovação do mesmo artefato, pela regra desta equipe. Trocar o SHA do candidato exige nova verificação. Peça um par análogo à audiência.",
-      "[Para levar ao time] O material de apoio reúne os quatro passos do review. Reduza o contrato, separe leitura e escrita, mapeie os termos entre áreas e teste permissão, repetição e rastreabilidade. O link está na tela de perguntas."
+      "[Como funciona] Cada etapa chama preparar com uma venda de teste ainda sem crédito. Os resultados esperados são Ana, Ana e Clara. Se o dinheiro já tivesse entrado na carteira, uma troca de compradora exigiria outro processo, com contestação e eventual correção.",
+      "[Se preferirem o caso do deploy] Nesta equipe, mudar o título do PR preserva a aprovação para o mesmo commit. Trocar o SHA exige uma nova conferência. Peça um exemplo parecido à plateia.",
+      "[Para levar ao time] O guia reúne quatro ações para a revisão. Reduza os argumentos da ferramenta, separe a leitura da escrita, confira os termos entre áreas e teste permissão, repetição e rastreabilidade. O link aparece na tela de perguntas."
     ],
     "refs": [
       "caso",
@@ -1077,32 +1077,32 @@
     "start": 2100,
     "seconds": 600,
     "body": [
-      "[35:00  ·  Glaucia abre a conversa] No sistema de vocês, qual ação passaria nos testes de tipo e daria errado em produção? Escolham um exemplo sem nomes ou dados sensíveis. Que mudança deveria manter o resultado, e qual deveria alterar a decisão?",
-      "[Glaucia  /  Por que modelar significado e contexto para um agente?] A mesma pessoa pode atender uma venda e ser compradora de outra. O papel depende da relação com um pedido específico. A mesma entrega pode exigir revisão ou ter a multa dispensada conforme a assinatura. A semântica ajuda a formular a consulta certa. A ontologia de contexto explicita as circunstâncias que mudam o resultado. O serviço verifica esses fatos e delimita as ações disponíveis ao agente.",
-      "[Pedro  /  Como a ontologia chega ao agente?] Comece pela pergunta “qual filial o contrato desta entrega cobre?”. Exponha uma ferramenta que aceite a entrega, faça a consulta com os vínculos definidos pela equipe e retorne só o que a sessão permite. No exemplo, a ferramenta de decisão devolve REVISAR se falta a assinatura. Teste se o agente solicita a confirmação e se o serviço recusa a escrita mesmo quando o modelo insiste.",
-      "[Pedro  /  Preciso mesmo de um agente?] Se a ordem das consultas e decisões é conhecida de antemão, um fluxo de trabalho fixo pode resolver. Se a ferramenta a escolher muda conforme a mensagem e as observações, um agente pode ajudar. Coloque um limite de passos e observe exatamente o que ele pediu, o que o serviço fez e o que ele afirmou no fim.",
-      "[Alexandre  /  Por que não só SQL?] Uma consulta pode resolver os vínculos depois que o time definiu o que liga cada fonte e quais exceções valem. Em alguns serviços, a melhor entrega será uma view com testes e responsável. Formalize o vocabulário quando diferentes consumidores precisarem compartilhar e verificar o mesmo significado.",
-      "[Glaucia  /  Quando RAG basta?] Para “qual é a política?”, recuperar e citar o documento vigente pode bastar. Para “aplique a política a esta entrega”, ainda preciso identificar a parte coberta, verificar o estado do aditivo e autorizar o efeito. Uma busca determinística também pode recuperar evidência incompleta.",
-      "[Alexandre  /  O caso da entrega é um caso de cliente?] É uma situação fictícia baseada em uma pergunta pública de orçamento. A forma de pensar se transfere a outros produtos. Diferencie oferta, contrato e despesa comprovada antes de deixar um agente consolidar os valores.",
-      "[Alexandre  /  A Olív-IA é Token Free. O que isso muda?] Na descrição pública da Qwantyco, significa que o cliente não é tarifado por token nem por requisição. A capacidade e a expansão são definidas em contrato. Para engenharia, continuam valendo perguntas sobre volume esperado, concorrência e tempo de resposta.",
-      "[Qual é a diferença entre uma ontologia e um knowledge graph?] Uma ontologia expressa o significado dos conceitos, as relações e as conclusões que aceitamos a partir delas. Um grafo de conhecimento representa entidades e os vínculos entre elas. Pode incluir a própria ontologia. Se outra filial assumir o contrato, muda o vínculo com C9. A definição de cobertura pode continuar igual. A função de cada afirmação é o que distingue as duas coisas, mesmo quando ambas usam RDF.",
-      "[Existe ontologia de contexto versus ontologia semântica?] Existe ontologia de contexto. O termo indica o que o modelo descreve, como papéis, tempo, localização ou atividade. Semântica é o significado das classes, propriedades e afirmações. Uma ontologia de contexto pode ter semântica formal, como a CONON em OWL. Aqui a distinção prática é entre o modelo que define os papéis, os fatos do pedido 42 e o estado que a aplicação confirma ao executar. Não se exige uma segunda ontologia para consultar a carteira.",
-      "[Um schema de banco de dados também pode expressar semântica?] Sim. Uma relação, uma chave estrangeira e uma restrição podem carregar compromissos do domínio. Se a relação entre pedido e comprador já é autoritativa e só um serviço precisa dela, eu começaria por aí. A vantagem potencial de um vocabulário explícito aparece quando múltiplas fontes precisam compartilhar significado e inferências. A equipe deve comparar esse ganho com o custo da governança.",
-      "[Posso usar JSON Schema, Zod ou Pydantic para a mesma verificação?] Sim, com lógica adicional e acesso à evidência confiável. O schema estrutural do exemplo só verifica a forma. Um validador que receba a venda e compare os IDs pode implementar a regra de domínio. Na revisão, eu perguntaria quem trouxe a venda, quando ela foi lida e se há algum caminho que grava sem executar a verificação.",
-      "[Posso tratar o contexto só com o histórico do chat?] O histórico ajuda a entender a intenção. Sozinho ele pode conter um pedido antigo, uma mensagem de outro atendimento ou uma autorização que já expirou. O escopo atual exige uma ligação verificável com a solicitação, a sessão e o estado vigente. Antes de executar, resolvemos cada um desses fatos a partir da fonte responsável.",
-      "[Se o RAG recuperar o documento certo, para que manter a regra?] O agente pode receber o registro correto e preencher o campo errado. A recuperação melhora a evidência disponível ao modelo. Quem grava na carteira continua responsável por conferir o efeito. Eu mediria se o pedido correto entrou no contexto e, separadamente, se o destino proposto e o crédito efetivo coincidiram com o comprador.",
-      "[Onde entra GraphRAG nessa arquitetura?] A recuperação pode usar relações do grafo para localizar evidências, por exemplo seguir o chamado até o pedido e trazer a compra vinculada. É uma estratégia de recuperação. Depois de montar o contexto ainda cabe decidir se a ação é válida, se o chamador tem acesso e se o saldo continua atual. Neste caso controlado, uma consulta direta já localiza a relação.",
-      "[Por que RDFS não rejeita uma propriedade usada do jeito errado?] O domínio de uma propriedade dá base para inferir uma classificação do sujeito. Se o dado está errado, o resultado dessa inferência também pode surpreender. Para testar se o conjunto de dados atende às exigências da operação, declaramos restrições e executamos uma validação. O RDFS, por si só, não funciona como um filtro que descarta a entrada.",
-      "[SHACL poderia recusar a proposta para Bruno?] Poderia, se o grafo incluísse a proposta e a restrição comparasse destinatário e comprador. O shape SHACL do repositório examina apenas a venda e exige exatamente um comprador identificado. A venda está correta. A comparação entre fontes fica no serviço em JavaScript. O importante é definir o que está sendo validado e testar uma violação real dessa condição.",
-      "[Se a origem disser que o comprador é Bruno por engano, o que acontece?] Uma única relação incorreta pode satisfazer a cardinalidade. Modelo e validação não criam uma segunda fonte de verdade. Precisamos rastrear a origem e a versão da leitura, definir uma forma de contestação e reconciliar divergências. Para uma operação com risco maior, uma política pode exigir aprovação humana ou outra evidência independente.",
-      "[Como lidar com reembolso parcial ou em mais de uma parcela?] A regra de um crédito por pedido deixaria de representar o negócio. Cada operação precisaria de identidade própria, vinculada ao pedido e aos itens devolvidos. Uma repetição da mesma operação usaria a mesma chave de idempotência. Duas devoluções válidas teriam chaves diferentes. O serviço também precisaria controlar o limite acumulado no momento da escrita.",
-      "[O que muda se a carteira for um sistema externo?] Uma transação local não inclui automaticamente o provedor. Eu usaria um identificador persistente da operação, enviaria a mesma chave quando o provedor suportasse idempotência e conciliaria os casos de resposta incerta. Se não houver consulta confiável nem garantia de deduplicação, uma nova tentativa cega pode causar o segundo lançamento que queremos evitar.",
-      "[Como testar sem depender da saída de uma LLM ao vivo?] Separe duas suítes. Na primeira, injete propostas conhecidas e verifique a regra, os dados e a gravação. Na segunda, execute o modelo sobre variações do atendimento, trocando nomes, ordem das menções e informações ausentes. Registre o que ele propôs e como o serviço tratou aquilo. Compare propostas erradas, bloqueios indevidos e efeitos incorretos por versão.",
-      "[Por onde começar na minha empresa?] Escolham uma ferramenta que produz um efeito real. Descubram qual campo representa uma decisão de negócio e qual fonte pode confirmá-lo. Levem para a equipe dois casos parecidos, um que deveria funcionar e outro que deveria falhar. Se as pessoas discordarem sobre o resultado, houve um achado de modelagem antes mesmo de plugar a LLM.",
-      "[44:00  ·  Último minuto] O crédito, a compensação e o deploy tinham a mesma pergunta escondida. De qual pedido, de qual contrato, de qual versão? Escolham uma ferramenta, mudem um desses vínculos e verifiquem o efeito. O guia e os testes estão no link da tela. Em nome de nós três, obrigada ao Tech Leads Club e a vocês pela conversa!"
+      "[35:00  ·  Glaucia abre a conversa] No sistema de vocês, qual ação passaria nos testes de tipo e daria errado em produção? Pode ser uma ferramenta que vocês já usam ou uma que estão pensando em dar a um agente. Sem citar nomes ou dados da empresa, contem o que ela faz e o que pode dar errado.",
+      "[Glaucia  /  Por que o agente precisa de significado e contexto?] Pensem no Bruno. Se eu disser que ele é comprador, ainda falta uma informação. Comprador de qual pedido? E, mesmo depois que eu descubro quem comprou, ainda preciso saber se a carteira já fez o reembolso. A semântica ajuda a identificar a relação certa. A ontologia de contexto descreve as circunstâncias que podem mudar a decisão. É o serviço que confere os fatos daquele caso.",
+      "[Pedro  /  Como a ontologia chega ao agente?] A gente quer saber “qual filial o contrato desta entrega cobre?”. É isso que eu descreveria na ferramenta. O agente informa a entrega. O serviço consulta os vínculos que a equipe definiu e devolve só o que a sessão permite. Se faltar a confirmação da assinatura, a ferramenta de decisão pede revisão. Eu testaria se o agente para ali e se o serviço bloqueia o crédito mesmo que ele insista.",
+      "[Pedro  /  Preciso mesmo de um agente?] Se eu consigo desenhar de antemão a sequência inteira, provavelmente consigo implementá-la num fluxo fixo. O agente pode ajudar quando o que eu preciso consultar muda conforme a conversa e o resultado da ferramenta. Aí eu limito os passos e comparo o que ele pediu, o que o serviço fez e o que ele contou pra pessoa.",
+      "[Alexandre  /  Por que não resolver com SQL?] Em muitos casos eu resolveria com SQL. Uma view com testes e alguém responsável pode atender muito bem. O trabalho que vem antes é combinar quais registros se relacionam e quais exceções valem. Se várias equipes precisam chegar à mesma conclusão, vale avaliar uma definição comum que elas consigam verificar e manter.",
+      "[Glaucia  /  Quando o RAG basta?] Pra responder “qual é a política?”, localizar e citar o documento em vigor pode resolver. Quando o pedido é “aplique a política a esta entrega”, eu preciso saber quem o contrato cobre, se existe uma dispensa válida e se aquela pessoa pode pedir a operação. Mesmo uma busca que sempre devolve o mesmo documento pode deixar tudo isso de fora.",
+      "[Alexandre  /  A entrega é um caso real de cliente?] A pergunta sobre o orçamento vem do site da Qwantyco. Nós inventamos a entrega e os valores pra poder discutir o caso aqui. Se vocês estiverem montando um agente pra consolidar despesas, vale fazer esse teste. Ofereçam uma cotação e vejam se ele pede o comprovante antes de somar o valor.",
+      "[Alexandre  /  O que muda com o Token Free da Olív-IA?] Muda a forma de cobrança. O cliente não paga uma tarifa por token ou por requisição. A capacidade e as condições de expansão ficam no contrato. Pra dimensionar o serviço, eu ainda preciso saber quantas pessoas vão usar ao mesmo tempo, qual é o volume esperado e quanto elas podem esperar pela resposta.",
+      "[Glaucia  /  Qual é a diferença entre ontologia e knowledge graph?] Se amanhã o contrato passar a cobrir outra filial, o que eu tenho que atualizar? O vínculo entre aquele contrato e a filial. A definição de cobertura pode continuar igual. Essa definição faz parte da ontologia. O grafo de conhecimento representa as entidades e as relações entre elas e pode incluir a própria ontologia. Dá pra expressar os dois em RDF.",
+      "[Glaucia  /  Existe ontologia de contexto versus ontologia semântica?] “De contexto” indica o que a gente está modelando. Pode ser o papel de uma pessoa numa atividade, o lugar ou o período de validade. A semântica diz o que essas afirmações significam e o que podemos concluir. Uma ontologia de contexto pode ter semântica formal. A CONON, por exemplo, foi escrita em OWL. No nosso caso, dá pra modelar a cobertura e a vigência juntas.",
+      "[Alexandre  /  O schema do banco também expressa semântica?] Sim. O nome comprador_id, a chave estrangeira e as restrições da tabela já dizem algo sobre o que a equipe entende por compra. Se a venda é a fonte que responde por essa relação, eu começaria aí. Com vários consumidores, compararia o custo de manter a definição em cada serviço com o de manter um modelo comum.",
+      "[Pedro  /  Dá pra validar isso com JSON Schema, Zod ou Pydantic?] Dá pra fazer a validação de estrutura e acrescentar uma verificação que consulte a venda. No nosso exemplo, o primeiro teste só olhava o formato. Pra conferir o comprador, eu preciso saber de onde veio a venda, se ainda está atualizada e se existe algum caminho que grava sem comparar os IDs.",
+      "[Glaucia  /  O histórico do chat já serve como contexto?] Serve pra entender o que a pessoa pediu. Agora, a Ana pode ter falado de dois pedidos na mesma conversa. E uma permissão que ela tinha na hora da primeira mensagem pode ter expirado. Antes de agir, eu confirmo qual é o pedido e consulto o que a sessão permite fazer naquele momento.",
+      "[Pedro  /  Se a busca trouxe o documento certo, pra que validar de novo?] Porque o agente pode ler a venda da Ana e ainda mandar o ID do Bruno. Eu mediria separadamente se a busca trouxe a venda, se a proposta apontou pra compradora e se o crédito de fato chegou à carteira certa. Uma falha em cada ponto pede uma correção diferente.",
+      "[Glaucia  /  Onde entra o GraphRAG?] Imagina começar no chamado, seguir a ligação com o pedido e chegar à venda. O GraphRAG pode usar essas relações pra encontrar a informação que vai pro modelo. Nesse exemplo, uma consulta direta já localiza o comprador. Em qualquer caso, antes de lançar o crédito, o serviço ainda precisa conferir acesso e estado da carteira.",
+      "[Pedro  /  Por que o RDFS não rejeita uma propriedade usada de forma incorreta?] No nosso exemplo, o domínio da propriedade fezPedido é Comprador. Se a integração disser por engano que o Bruno fez o pedido 42, o RDFS pode classificá-lo como comprador. Pra descobrir que o ID está errado, preciso comparar esse registro com a venda e validar a relação.",
+      "[Pedro  /  O SHACL poderia recusar a proposta pro Bruno?] Poderia, se o grafo incluísse a proposta e a restrição comparasse o destinatário com quem fez a compra. No repositório, o shape SHACL olha só a venda e exige exatamente um comprador identificado. A venda da Ana passa. No nosso código, quem compara a proposta com a venda é o serviço em JavaScript.",
+      "[Alexandre  /  E se o próprio cadastro disser que foi o Bruno?] Se o sistema de origem mandar só o Bruno, o teste que exige um comprador pode passar. Eu precisaria recuperar a fonte e a versão do dado e entender como corrigir uma divergência. Dependendo do risco, faz sentido exigir uma evidência independente ou levar o caso pra aprovação de uma pessoa.",
+      "[Pedro  /  Como fica um reembolso parcial ou em parcelas?] A chave por pedido ficou restritiva demais. Eu daria um identificador pra cada operação, ligado ao pedido e aos itens devolvidos. Uma nova tentativa da mesma devolução usa a mesma chave. Outra devolução legítima tem outra chave. Na hora de gravar, o serviço ainda precisa garantir que a soma não ultrapasse o valor reembolsável.",
+      "[Pedro  /  E se a carteira for de outro fornecedor?] O provedor não participa automaticamente da transação do meu banco. Se o provedor aceitar uma chave de idempotência, eu mando a mesma chave nas tentativas da mesma operação. Se a resposta se perder, tento consultar a operação por esse ID. Sem consulta confiável nem garantia contra duplicidade, eu paro pra conciliar antes de tentar outra vez.",
+      "[Pedro  /  Dá pra testar sem chamar a LLM ao vivo?] Foi o que fizemos aqui. A gente entrega propostas conhecidas e testa a decisão. Também vale verificar o que ficou gravado. Em outra bateria de testes, aí sim eu rodo o modelo, troco os nomes, mudo a ordem das mensagens e retiro uma informação. Comparo as propostas erradas, os bloqueios indevidos e os créditos incorretos entre uma versão e outra.",
+      "[Alexandre  /  Por onde eu começo no meu time?] Escolha uma ferramenta que já altera algum registro. Pegue um campo que o agente preenche e pergunte quem pode confirmar aquele valor. Leve pra revisão dois casos quase iguais, um em que a operação deve passar e outro em que deve parar. Se as pessoas discordarem do resultado, vocês já sabem qual definição precisa ser discutida.",
+      "[44:00  ·  Glaucia encerra] Lembram do PR que chegou no começo da conversa? O meu comentário seria bem curto. “Se eu trocar quem atendeu, o dinheiro continua indo pra Ana? E se eu trocar quem comprou?” Dá pra fazer esse exercício com uma ferramenta do time de vocês. O agente pode até mandar uma chamada perfeita. Depois que o código rodou, eu quero saber se os cem reais foram pra pessoa certa. No link da tela vocês encontram o código, o guia e os dois testes pra adaptar ao projeto de vocês."
     ],
-    "cue": "Glaucia modera. Pedro cobre execução e concorrência. Alexandre cobre arquitetura e adoção. Escolha as respostas conforme a sala. Às 42:00 peça a última pergunta. Às 44:00 encerre.",
-    "next": "O guia tem o caso do contrato, as referências e os testes para levar à equipe.",
+    "cue": "Glaucia modera. As respostas abaixo são opções para consulta. Escolham as que combinarem com as perguntas da sala. Às 42:00, peça a última pergunta. Reserve o minuto final para a Glaucia fechar.",
+    "next": "Em nome de nós três, obrigada ao Tech Leads Club e a vocês pela conversa!",
     "refs": [
       "c1",
       "c2",
@@ -1112,8 +1112,8 @@
     ],
     "speaker": "Glaucia, Pedro e Alexandre",
     "support": [
-      "[Se a sala estiver em silêncio] Peça um exemplo de autorização vencida ou aprovação de uma versão anterior. Depois pergunte qual serviço poderia conferir a versão no instante da ação. Reserve o último minuto para agradecer e mostrar o repositório.",
-      "[Se perguntarem pela nomenclatura] “De contexto” nomeia o assunto do modelo. “Semântica formal” significa que há regras precisas para interpretar suas afirmações. Um exemplo publicado é a CONON, de Wang e colaboradores, que representou circunstâncias em OWL. A apresentação usa o caso fictício de contratos para mostrar a aplicação ao agente."
+      "[Se a sala ficar em silêncio] Volte ao commit que a Marina aprovou. Pergunte o que a equipe precisaria conferir se a aprovação fosse de uma versão anterior. Peça a alguém que conte como o sistema faz essa verificação.",
+      "[Se pedirem uma referência] Wang e colaboradores apresentam a CONON, uma ontologia de contexto em OWL. Na palestra, usamos um aditivo fictício para explicar como a vigência e a confirmação da assinatura interferem na decisão do agente."
     ],
     "visual": "Retratos, nomes, funções, pergunta de abertura do debate e links para o guia e as fontes."
   }
