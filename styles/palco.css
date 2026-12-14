@@ -1,0 +1,172 @@
+/* Um quadro de 1280 × 720 dentro da projeção de 1600 × 900. */
+html, body {background:var(--bg);color:var(--text);margin:0;height:100%;overflow:hidden}
+*, *::before, *::after {box-sizing:border-box}
+body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antialiased}
+.reveal {
+  --r-background-color:var(--bg);
+  --r-selection-background-color:var(--accent-fill);
+  font:400 var(--copy)/1.32 var(--body);
+}
+.reveal .slides {text-align:left}
+.reveal .slides > section {
+  height:900px; width:1600px; padding:0; text-align:left;
+  background:var(--bg); color:var(--text); line-height:1.32;
+}
+.reveal .face {
+  position:absolute; inset:var(--safe-y) var(--safe-x);
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.reveal :is(h1,h2,h3,p,pre,figure,table,dl,dd,blockquote) {margin:0}
+.reveal h1, .reveal h2, .reveal h3, .display {
+  font:700 var(--title)/1.09 var(--display);letter-spacing:-.045em;text-wrap:balance;
+}
+.reveal h2 {max-width:1190px}
+.reveal h3 {font-size:54px}
+.reveal :is(b,strong) {font-weight:600}
+.reveal a {color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.22em}
+.reveal a:hover, .reveal button:focus-visible, .reveal a:focus-visible {outline:3px solid var(--accent);outline-offset:6px}
+.reveal em, .lit {font-style:normal;color:var(--accent)}
+.reveal .fail {color:var(--danger)}
+.subtle {color:var(--muted)}
+.reveal pre, .reveal code, .mono, .kicker, .reveal .tag {
+  font:500 var(--small)/1.42 var(--mono);font-variant-ligatures:none;letter-spacing:-.025em;
+}
+.reveal pre {box-shadow:none;white-space:pre;overflow:visible}
+.reveal pre code {font:inherit;overflow:visible}
+.kicker {color:var(--muted)}
+.reveal .tag {
+  color:var(--muted);background:none;position:absolute;right:var(--safe-x);top:var(--safe-y);
+  padding:4px 0 5px 10px;cursor:pointer;border:0;z-index:2;
+}
+.reveal .tag:hover {color:var(--accent)}
+.reveal .tag b {font-weight:500}
+.reveal .slides aside.notes, .reveal .controls {display:none}
+.main {flex:1;display:grid;align-items:center}
+.claim {font:600 44px/1.23 var(--body);letter-spacing:-.025em}
+.caption {color:var(--muted);font-size:32px}
+.reveal .hero-stat {font-family:var(--display);font-weight:700}
+.reveal .slides section .fragment {transition:opacity .28s ease, color .28s ease}
+.reveal .slides section .fragment.stage {visibility:visible;opacity:1}
+.stage:not(.visible) .ink, .read .ink {opacity:.35}
+.ink {transition:opacity .38s,stroke .38s}
+.stage:not(.visible) text, .stage:not(.visible) .defer {color:var(--muted);fill:var(--muted)}
+/* Um único vocabulário para os desenhos. */
+.diagram-stage svg {font:600 36px var(--body);color:var(--text)}
+.diagram-stage svg text {fill:currentColor;text-anchor:middle}
+.diagram-stage svg .start {text-anchor:start}
+.diagram-stage svg .hint {font:500 28px var(--mono);color:var(--muted);letter-spacing:-.025em}
+.diagram-stage svg .blue {color:var(--accent)}
+.diagram-stage svg .red {color:var(--danger)}
+.wire,.curve,.mark,.rail {fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:var(--pen)}
+.rail {stroke:var(--line)}
+.curve {stroke:var(--muted)}
+.mark {stroke:var(--danger)}
+.node {rx:var(--radius);stroke:var(--muted);stroke-width:3;fill:var(--surface)}
+.node.active {stroke:var(--accent)}
+.solid {fill:var(--accent-fill)}
+.label-node {
+  display:flex;align-items:center;justify-content:center;position:absolute;
+  font:700 46px/1.15 var(--display);letter-spacing:-.035em;
+  color:var(--text);border-radius:var(--radius);background:var(--surface);border:3px solid var(--muted);
+}
+.label-node.focus {border-color:var(--accent);color:var(--accent)}
+/* O recorte do Q vira o marcador nas aberturas de fase. */
+.brand {width:236px;display:block}
+.mast, .strap, .byline, .persona, .voices, .voices > div {display:flex;align-items:center;gap:26px}
+.mast time {margin-left:auto}
+#inicio h1 {font-size:172px;line-height:1.01;letter-spacing:-.063em;margin-left:-3px}
+#inicio .subtitle {font-size:39px;line-height:1.25;letter-spacing:-.02em;max-width:855px}
+#inicio .byline {color:var(--muted);font-size:31px;gap:18px}
+.byline i {width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.emblem {width:486px;position:absolute;right:4px;top:102px;pointer-events:none}
+.emblem use {fill:none;stroke:var(--accent);stroke-width:.19}
+.emblem use:first-of-type {stroke-width:.55}
+.phase h2 {font-size:132px;letter-spacing:-.057em}
+.phase .question {font-size:49px;line-height:1.2;letter-spacing:-.028em;max-width:770px;margin-top:28px}
+.portrait {overflow:hidden;display:grid;place-items:center;flex:none;border-radius:50%;width:112px;height:112px;background:var(--accent-fill);color:var(--text);font:700 45px var(--display)}
+.portrait img {width:100%;height:100%;object-fit:cover;transform:scale(1.035)}
+.portrait img.close {transform:translate(-.8%,15.7%) scale(1.40)}
+.persona strong {display:block;font-size:40px;letter-spacing:-.03em}
+.persona span,.voices span {display:block;color:var(--muted);font-size:var(--small)}
+.disc {position:absolute;width:450px;height:450px;right:6px;top:119px}
+.disc svg {width:100%;height:100%}
+.disc .chapter {position:absolute;inset:0;display:grid;place-items:center;font:700 144px var(--display);letter-spacing:-.055em}
+.disc .arc {transition:transform .8s var(--ease);transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference) {
+  .present .emblem use {animation:trace .92s var(--ease) backwards;animation-delay:calc(var(--n) * 18ms)}
+  .present .disc .arc {animation:arc-entry .85s var(--ease) both}
+  @keyframes trace {from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0}}
+  @keyframes arc-entry {from {transform:rotate(-105deg)} to {transform:rotate(0)}}
+}
+.disc circle {stroke-width:24px}
+.disc .hot {stroke:var(--accent)}
+.disc .rest {stroke:var(--line)}
+.reveal .lead {font-size:38px;color:var(--muted)}
+.reveal .walk {display:block;font-size:38px;line-height:1.62}
+.walk span {display:block;width:fit-content;transition:color .28s}
+.walk .muteline {color:var(--muted)}
+.walk .focusline {color:var(--accent)}
+#chamada:has(.visible) .focusline {color:var(--danger)}
+.headphones {text-align:center;justify-self:center;width:348px}
+.headphones p {margin-top:12px}
+.lookup {--cols: 1.28fr 1fr}
+.lookup .kicker {margin-bottom:18px}
+.lookup .claim + .kicker {margin-top:58px}
+.receipt {background:var(--surface);padding:50px 48px 42px}
+.bill {display:flex;justify-content:space-between;margin-bottom:26px;font-family:var(--mono);font-weight:500;font-size:32px}
+.bill + .bill {padding-bottom:35px;border-bottom:3px dashed var(--muted)}
+.receipt h3 {font-size:88px;color:var(--accent)}
+.lab {--cols: 45% 1fr}
+.lab .hero-stat {font-size:296px;line-height:.96;color:var(--accent)}
+.lab .caption {margin-bottom:6px}
+.lab .fragment {margin-top:38px}
+.label-node.verb {border:none;color:var(--accent);font-family:var(--mono);font-weight:500;font-size:38px;background:transparent}
+#grafo .label-node {font-size:36px}
+#grafo .focus {font-size:52px}
+.meaning {align-items:start}
+.meaning h3 {font-size:48px}
+.meaning p {margin:22px 0 32px}
+.meaning .claim {padding-top:35px}
+.meaning + p span {margin-right:18px;vertical-align:middle}
+.label-node.hub {border-radius:50%;font-size:40px;background:var(--surface);border:5px solid var(--accent)}
+:root,body.reveal-viewport {--r-background-color:var(--bg);background:var(--bg)}
+#inicio h1 {margin-left:0}
+@media (prefers-reduced-motion:reduce) {
+  .reveal .slides section .fragment,.reveal .slides section .ink,.walk span {transition:none}
+}
+
+/* Recursos de apresentação. */
+#speaker {
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  gap:5vmin;z-index:150;background:var(--bg);color:var(--text);line-height:1.1;pointer-events:none
+}
+#speaker[hidden], #notice[hidden] {display:none}
+#speaker .portrait {width:min(24vw,36vmin);height:min(24vw,36vmin);font-size:10vmin}
+.person {max-width:59vw}
+.person strong {font:700 min(5.45vw,9vmin)/1.14 var(--display);letter-spacing:-.045em;display:block}
+.person span {display:block;color:var(--muted);font-size:min(2.32vw,4vmin);margin-top:2vmin}
+#notice {position:fixed;bottom:10vh;inset-inline:0;margin:auto;width:fit-content;max-width:80vw;padding:16px 22px;background:var(--text);color:var(--bg);font:21px var(--body);z-index:160}
+#capitulos {border:0;color:var(--text);background:var(--surface);padding:0;margin:auto;max-width:none;max-height:96dvh;width:min(90vw,1020px);font:clamp(16px,2.25vmin,27px) var(--body)}
+#capitulos::backdrop {background:rgb(7 10 21 / .86)}
+#capitulos nav {padding:clamp(18px,3.5vmin,48px)}
+#capitulos header {display:flex;justify-content:space-between;align-items:center;padding-bottom:1.2em}
+#capitulos h2 {font:700 1.6em var(--display);letter-spacing:-.04em;margin:0}
+#capitulos button {color:inherit;font:inherit;cursor:pointer;background:none;padding:.4em;border:0}
+#capitulos nav>button {display:grid;grid-template-columns:4em 1fr max-content;gap:.5em;align-items:center;width:100%;text-align:left;border-top:1px solid var(--line)}
+#capitulos :is(button span,button b) {font:500 .8em var(--mono);color:var(--muted)}
+#capitulos button[aria-current=true] {color:var(--accent)}
+#capitulos button:is(:hover,:focus-visible) {outline:2px solid var(--accent);outline-offset:-2px}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #speaker:not([hidden]) {animation:voice 4.4s var(--ease) both}
+  @keyframes voice {0%,100%{opacity:0}10%,90%{opacity:1}}
+}
+@page {size:1600px 900px;margin:0}
+@media print {
+  html:not(.mapa),html:not(.mapa) body {width:1600px;height:auto;overflow:visible}
+  * {animation:none!important;transition:none!important;print-color-adjust:exact}
+  .reveal,.reveal .slides {display:block!important;inset:auto!important;position:static!important;transform:none!important;height:auto!important;width:1600px!important;overflow:visible!important;zoom:1!important}
+  .reveal .slides>section {position:relative!important;display:block!important;margin:0!important;inset:auto!important;opacity:1!important;visibility:visible!important;break-after:page;break-inside:avoid;transform:none!important;overflow:hidden!important}
+  .reveal .slides>section:last-of-type {break-after:auto}
+  .reveal .fragment {visibility:visible!important;opacity:1!important}
+  .backgrounds,.slide-number,.reveal .pause-overlay,.reveal .speaker-notes,#speaker,#notice,.reveal .aria-status,.reveal .playback,#capitulos {display:none!important}
+}
