@@ -90,7 +90,9 @@ O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPAR
 
 ## Conduzir a apresentação
 
-**S** abre uma janela separada com o tempo, o próximo título, o controle das vinhetas e um leitor de roteiro. Compartilhe somente a janela dos slides. A edição pública traz um guia breve por slide. As falas completas ficam na cópia de palco. Para usar as notas locais na edição pública, clique em **Carregar roteiro JSON** no leitor e selecione o roteiro da edição de 26 slides. Nos diagramas, a fala em destaque acompanha cada avanço. Recarregar a apresentação encerra a sessão. O intervalo no topo mostra quando aquele slide começa e termina no roteiro de uma hora. Se você ultrapassar o horário previsto, o cronômetro muda de cor. Ajuste a fonte com **A−** ou **A+**. Use as setas verticais no leitor para rolar a explicação sem trocar de slide.
+Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e pressione **S**. A janela de leitura já traz o roteiro completo dos 26 slides, com o nome de quem fala, o tempo previsto, as passagens e as respostas para perguntas. As notas fazem parte da página e ficam disponíveis para qualquer pessoa com o link, inclusive ao recarregar ou abrir um slide específico.
+
+**Compartilhe somente a janela dos slides.** Se a segunda janela não abrir, permita pop-ups para o site e pressione **S** novamente. As setas horizontais movem os slides e as etapas dos diagramas. No leitor, as setas verticais rolam a fala e **A−** e **A+** ajustam o tamanho da fonte. O cronômetro muda de cor ao atingir o horário previsto para a troca de slide.
 
 | Tecla | Ação |
 | --- | --- |
@@ -104,7 +106,7 @@ O [script](exemplos/verificar.py) aplica inferência RDFS, testa a consulta SPAR
 
 Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Avançar do slide 23 para o 24 sinaliza o retorno de Glaucia. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase.
 
-Para criar uma cópia HTML autônoma a partir do projeto, use `npm run build:palco`. Para incluir um roteiro previamente salvo pelo leitor, rode `npm run build:palco -- local/roteiro.json`. O resultado fica em `local/Alem-do-Prompt.palco.html`. Mantenha a cópia com falas fora da distribuição pública, pois qualquer pessoa que receber o arquivo pode acessar o conteúdo dele.
+Em **Configurar**, é possível exportar o roteiro em JSON ou experimentar outra versão durante o ensaio. Recarregar a página restaura o roteiro publicado. Para criar uma cópia offline com as mesmas falas, use `npm run build:palco`. Para substituí-las na cópia offline, rode `npm run build:palco -- local/roteiro.json`. O resultado fica em `local/Alem-do-Prompt.palco.html`.
 
 ## Leituras e créditos
 
