@@ -44,10 +44,10 @@
       const tag=document.createElement('button'); tag.className='tag';
       tag.type='button';
       tag.title='M · Índice de capítulos';
-      tag.tabIndex=-1;
+      tag.tabIndex=0;
       tag.setAttribute('aria-label','Slide '+(i+1)+' de '+slides.length+'. Abrir capítulos');
       tag.onclick=toggleIndex;
-      tag.innerHTML='<b>'+pad(i+1)+'</b> / '+slides.length;s.append(tag);
+      tag.textContent=pad(i+1);s.append(tag);
     }
   });
   $$('tbody').forEach(group=>Array.from(group.children).forEach((item,j)=>
@@ -125,9 +125,37 @@
     if(Reveal.getCurrentSlide().id==='resposta')showReturn((returnIndex+1)%Caso.retornos.length);
     else swap((preset+1)%Caso.cenarios.length);
   }
+  // A mesma etapa do Reveal conduz o SVG, o trecho de código e a fala.
+  // Uma camada de texto por programa, inclusive no mapa e na impressão.
+  const programs = new Map();
+  for (const block of $$('.walk[data-line-numbers]')) {
+    const lines=block.textContent.split('\n');
+    const spans=lines.map(line=>{
+      const span=document.createElement('span');
+      span.textContent=line;
+      return span;
+    });
+    block.replaceChildren(...spans);
+    const steps=block.dataset.lineNumbers.split('|').map(step=>step.split(',').map(range=>{
+      const [first,last=first]=range.split('-').map(Number);
+      return index=>index>=first && index<=last;
+    }));
+    const slide=block.closest('section');
+    const focus=(index)=>{
+      spans.forEach((span,n)=>{
+        const active=steps[index]?.some(matches=>matches(n+1));
+        span.className=active?'focusline':'muteline';
+      });
+    };
+    programs.set(slide,focus);
+    focus(0);
+  }
+  function progress(slide) {
+    return new Set($$('.fragment.visible',slide).map(el=>el.dataset.fragmentIndex)).size;
+  }
   function showPolicy(step) {
     const slide=$('#estados');
-    const index=step ?? $$('.fragment.visible',slide).length;
+    const index=step ?? progress(slide);
     const status=Compensacao.testarEntrega(index);
     const next={
       REVISAR:'O agente pede confirmação da assinatura.',
@@ -145,7 +173,7 @@
 
   function showTest(step) {
     const s=$('#revisao');
-    const index=step ?? $$('.fragment.visible',s).length;
+    const index=step ?? progress(s);
     const {destino}=Caso.testarVinculo(index);
     const result=$('#testCredit',s);
     const name=destino ? destino[0].toUpperCase()+destino.slice(1) : 'Revisar';
@@ -229,12 +257,18 @@
     clock();
   }
   function refresh(force=false){
+    const activeSlide=Reveal.getCurrentSlide?.();
+    if (activeSlide) {
+      const stage=progress(activeSlide);
+      activeSlide.dataset.step=stage;
+      programs.get(activeSlide)?.(stage);
+    }
     if($('#revisao').classList.contains('present'))showTest();
     if($('#estados').classList.contains('present'))showPolicy();
     if(!panel || panel.closed || !panel.document.querySelector('#body') || !Reveal.isReady())return;
     const doc=panel.document, i=Reveal.getIndices().h, s=slides[i], n=notes[i];
     const d=q=>$(q,doc);
-    const shown=new Set($$('.fragment.visible',s).map(el=>el.dataset.fragmentIndex)).size;
+    const shown=progress(s);
     d('#position').textContent=pad(i+1)+' / '+slides.length+(s.querySelector('.fragment')?'    •    '+shown+'/'+new Set($$('.fragment',s).map(el=>el.dataset.fragmentIndex)).size+' destaques':'');
     d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Roteiro indisponível';
     d('#map').disabled=s.classList.contains('phase');
@@ -415,9 +449,9 @@
   Reveal.initialize({
     width:1600,height:900,center:false,margin:0,minScale:.05,maxScale:5,
     controls:false,progress:false,hash:true,history:false,slideNumber:false,
-    hashOneBasedIndex:false,respondToHashChanges:true,transition: reduced?'none':'fade',
+    hashOneBasedIndex:false,respondToHashChanges:true,transition:'fade',
     backgroundTransition:'none',transitionSpeed:'fast',view:'slide',scrollActivationWidth:null,
-    autoAnimate:!reduced,disableLayout:false,overview:true,keyboard:true,touch:true,
+    autoAnimate:!reduced,autoAnimateUnmatched:true,disableLayout:false,overview:true,keyboard:true,touch:true,
     help:true,showNotes:false,plugins:hasHTTP ? [RevealNotes] : []
   }).then(()=>{
     Reveal.on('slidechanged',e=>{
