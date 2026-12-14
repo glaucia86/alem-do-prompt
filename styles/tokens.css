@@ -1,26 +1,54 @@
 /* Palco 16:9. Medidas lógicas antes da escala do Reveal. */
 :root {
   color-scheme: dark;
-  --bg: #070a15;
-  --surface: #10162a;
-  --text: #f0f3fa;
-  --muted: #9aa6bf;
-  --accent: #8dbcff;
-  --accent-fill: #1532df;
-  --danger: #ff7e60;
-  --line: #2a3352;
+  /* As pranchas claras e as aberturas invertem as tintas do palco. */
+  --carbon: #151515;
+  --ivory: #faf7ef;
+  --gold: #ffc447;
+  --bg: var(--carbon);
+  --surface: #242423;
+  --text: var(--ivory);
+  --muted: #bebcb5;
+  --accent: var(--gold);
+  --accent-fill: var(--gold);
+  --danger: #ff947e;
+  --line: #494943;
+  --brand-ink: #94bfff;  /* Apenas na ilustração do Q. */
+  --brand-disc: #214ada;
+  --paper-ink: #484841;
+  --stock: #eae7df;
+  --release: cubic-bezier(.18,.8,.21,1);
   --display: "Space Grotesk", sans-serif;
   --body: "IBM Plex Sans", sans-serif;
   --mono: "JetBrains Mono", monospace;
-  --title: 72px;
+  --title: 73px;
   --copy: 36px;
   --small: 28px;
   --safe-x: 160px;
   --safe-y: 90px;
   --gap: 48px;
   --pen: 4px;
-  --radius: 16px;
+  --radius: 12px;
   --ease: cubic-bezier(.65,0,.35,1);
+}
+[data-tone="paper"] {
+  color-scheme:light;
+  --bg:var(--ivory);
+  --surface:var(--stock);
+  --text:var(--carbon);
+  --muted:var(--paper-ink);
+  --accent:var(--carbon);
+  --line:#c4c0b5;
+  --danger:#891c13;
+}
+[data-tone="chapter"] {
+  color-scheme:light;
+  --bg:var(--gold);
+  --text:var(--carbon);
+  --muted:#413113;
+  --accent:var(--carbon);
+  --accent-fill:var(--carbon);
+  --line:#956818;
 }
 .split {
   display: grid;
@@ -40,7 +68,7 @@
 .badge-pass, .badge-block {
   display:inline-block;
   font: 500 var(--small)/1.2 var(--mono);
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 9px 18px;
   color: var(--bg);
   background: var(--accent);
