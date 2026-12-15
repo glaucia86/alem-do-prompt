@@ -101,10 +101,14 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 2. **Compartilhe somente a janela dos slides.** No painel, a marca amarela indica a frase exata em que você deve avançar ou trocar de cenário.
 3. Leia a fala e a transição. A seção **Apoio para o ensaio** reúne referências e explicações extras para consulta. Você pode deixar essa seção fechada durante a palestra.
 
-| Navegar | Demonstrar | Apresentar |
-| --- | --- | --- |
-| <kbd>←</kbd> <kbd>→</kbd> Voltar e avançar | <kbd>D</kbd> Trocar cenário nos slides 13 e 18 | <kbd>S</kbd> Abrir o painel de falas |
-| <kbd>M</kbd> Escolher capítulo | <kbd>R</kbd> Revelar ou reiniciar o slide 17 | <kbd>F</kbd> Entrar em tela cheia |
+| Tecla | Ação |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> | Voltar ou avançar uma etapa ou um slide. |
+| <kbd>S</kbd> | Abrir o painel de falas. |
+| <kbd>M</kbd> | Escolher um capítulo. |
+| <kbd>D</kbd> | Trocar de cenário nos slides 13 e 18. |
+| <kbd>R</kbd> | Mostrar todas as etapas do slide 17 ou reiniciar o diagrama. |
+| <kbd>F</kbd> | Entrar em tela cheia. |
 
 <details>
 <summary><strong>Mais atalhos, troca de palestrante e notas pessoais</strong></summary>
