@@ -8,8 +8,8 @@ const html = readFileSync(join(root, 'index.html'), 'utf8');
 const slides = [...html.matchAll(/<section id="([^"]+)" data-seconds="(\d+)"[^>]*>([\s\S]*?)<\/section>/g)]
   .map(([,id,duration,content]) => ({id, seconds:Number(duration), content}));
 
-test('Cada fase tem uma abertura e o debate começa aos 35 minutos', () => {
-  assert.equal(slides.length, 26);
+test('Cada fase tem uma abertura e o fechamento começa aos 35 minutos', () => {
+  assert.equal(slides.length, 30);
   assert.equal(new Set(slides.map(s => s.id)).size, slides.length);
   let clock = 0;
   const starts = new Map();
@@ -22,8 +22,8 @@ test('Cada fase tem uma abertura e o debate começa aos 35 minutos', () => {
     const {content} = slides.find(s => s.id === id);
     assert.ok(content.includes(name) && content.includes('data-photo='));
   }
-  assert.equal(starts.get('perguntas'), 35*60);
-  assert.equal(clock, 45*60);
+  assert.equal(starts.get('modelo'), 35*60);
+  assert.equal(clock, 40*60);
 });
 
 test('Os diagramas vetoriais têm descrição, sem depender de imagens rasterizadas', () => {
@@ -40,7 +40,8 @@ test('Os diagramas vetoriais têm descrição, sem depender de imagens rasteriza
 test('Os morphs mantêm a referência visual entre telas vizinhas', () => {
   for (const [first, next, key] of [
     ['inicio','conceito','orbit'],['chamada','busca','phone'],
-    ['revisao','perguntas','return'],['ontologia','grafo','contract'],['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
+    ['olivia','diagnostico','olivia-nome'],['diagnostico','contato','olivia-nome'],
+    ['contato','obrigado','qr-contato'],['ontologia','grafo','contract'],['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
     ['abordagem','loop','agent-hub'],['api','contrato','order-key'],
     ['estados','repeticao','wallet']
   ]) {
@@ -72,10 +73,10 @@ test('O HTML dos slides fica sem texto de ensaio ou notas embutidas do Reveal', 
 
 test('O mapa usa a duração dos próprios slides e mantém os três apresentadores',()=>{
   const speakers=['Glaucia Lemos','Pedro Mello','Alexandre Nascimento'];
-  const times=[[0,10],[10,19],[19,25]].map(([start,end])=>
+  const times=[[0,10],[10,19],[19,30]].map(([start,end])=>
     slides.slice(start,end).reduce((t,s)=>t+s.seconds,0));
-  assert.deepEqual(times,[14*60,12*60,9*60]);
-  for (const id of ['referencias','perguntas']) {
+  assert.deepEqual(times,[14*60,12*60,14*60]);
+  for (const id of ['referencias','obrigado']) {
     const {content}=slides.find(slide=>slide.id===id);
     for (const name of speakers) assert.ok(content.includes(name));
     assert.equal([...content.matchAll(/data-photo="/g)].length,3);
@@ -86,10 +87,14 @@ const publicNotes = require('../js/falas.js');
 test('A página carrega o roteiro aprovado antes do leitor de palco', () => {
   const src = html.indexOf('<script src="js/falas.js');
   assert.ok(src >= 0 && src < html.indexOf('<script src="js/palco.js'));
-  assert.ok(publicNotes.at(-1).body.length >= 23);
+  assert.deepEqual(publicNotes.slice(25).map(s=>s.id),['modelo','olivia','diagnostico','contato','obrigado']);
+  assert.equal(publicNotes.at(-1).body.length,1);
+  assert.match(publicNotes.at(-1).next,/obrigado, Tech Leads Club/);
+  assert.equal(publicNotes.at(-1).questions.length,22);
+  assert.doesNotMatch(html,/Exercício final|10 min de exercício/i);
   assert.ok(publicNotes.slice(0,10).every(n=>n.speaker==='Glaucia Lemos'));
   assert.ok(publicNotes.slice(10,19).every(n=>n.speaker==='Pedro Mello'));
-  assert.ok(publicNotes.slice(19,25).every(n=>n.speaker==='Alexandre Nascimento'));
+  assert.ok(publicNotes.slice(19,30).every(n=>n.speaker==='Alexandre Nascimento'));
 });
 function checkTimings(notes) {
   assert.deepEqual(notes.map(n=>n.id), slides.map(s=>s.id));

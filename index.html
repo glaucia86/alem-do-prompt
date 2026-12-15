@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" media="screen" href="vendor/reveal/reveal.css">
 <link rel="stylesheet" href="styles/tokens.css?v=67e027ecc2">
-<link rel="stylesheet" href="styles/palco.css?v=19645d940e">
+<link rel="stylesheet" href="styles/palco.css?v=dae62335e3">
 </head>
 <body>
 <main class="reveal" aria-label="Além do Prompt">
@@ -49,7 +49,7 @@
   <div class="face">
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Conceito</h2>
-    <p class="question">Quem deve receber o reembolso?</p></div>
+    <p class="question">Caso 1 · Quem recebe o reembolso?</p></div>
     <div class="persona"><div class="lens"><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div></div><div><strong>Glaucia Lemos</strong><span>AI Solutions Engineer · Qwantyco</span></div></div>
     <div class="disc" data-id="orbit">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="24.0" class="hot"/></g></g></svg>
@@ -57,7 +57,7 @@
   </div>
 </section>
 
-<section id="chamada" data-seconds="110" class="source" data-title="Você executaria esta chamada?" data-auto-animate data-auto-animate-id="order" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+<section id="chamada" data-seconds="96" class="source" data-title="Você executaria esta chamada?" data-auto-animate data-auto-animate-id="order" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
   <div class="face">
     <div class="order-case">
       <div class="proposal">
@@ -77,43 +77,65 @@
   </div>
 </section>
 
-<section id="busca" data-seconds="90" class="scene" data-title="O que é RAG?" data-auto-animate data-auto-animate-id="order" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+<section id="busca" data-seconds="135" class="scene" data-title="O que é RAG?" data-auto-animate data-auto-animate-id="order" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
   <div class="face">
-    <h2>RAG usa a busca para orientar a resposta</h2>
+    <h2>RAG combina busca e geração</h2>
+    <p class="chat-line fragment" data-fragment-index="0">“Quero <em>devolver</em> o fone do <em>pedido 42</em>.”</p>
     <div class="main"><div class="split lookup">
     <div><p class="kicker">Política</p><p class="claim">“Crédito para quem comprou.”</p>
     <p class="kicker">Suporte</p><p class="claim">“Bruno registrou a devolução.”</p></div>
     <div class="receipt" data-tone="paper">
       <div class="bill"><strong>Vendas</strong><span>Pedido 42</span></div>
       <div class="bill item"><img data-id="phone" src="assets/images/foneprata.png" alt=""><span>1 fone</span><strong>R$ 100</strong></div>
-      <div class="buyer"><p class="caption">Quem comprou?</p><h3 class="fragment" data-fragment-index="0">Ana</h3></div>
+      <div class="buyer"><p class="caption">Quem comprou?</p><h3 class="fragment" data-fragment-index="1">Ana</h3></div>
     </div></div></div>
   </div>
 </section>
 
-<section id="agente" data-seconds="110" class="scene" data-title="Se o SQL rodou, a resposta está certa?">
-  <div class="face">
+<section id="agente" data-seconds="124" class="scene" data-title="Receita de qual cidade?">
+  <div class="face city-choice">
     <h2>Receita de qual cidade?</h2>
-    <div class="split lab"><div><div class="hero-stat">11</div><p class="claim">modelos</p></div>
-    <div><p class="caption">Texto para SQL</p><p class="claim">Cadastro ou entrega?</p>
-    <div class="fragment" data-fragment-index="0"><p class="caption">Sem SQL de exemplo</p><p>Quase todos erraram.</p></div>
-    <div class="fragment" data-fragment-index="1"><p class="caption">Com SQL de exemplo</p><p><em>Quase todos acertaram.</em></p></div></div></div>
+    <div class="city-data">
+      <p class="kicker">Pedido 42 · Um fone · R$ 100</p>
+      <div class="towns">
+        <div class="town"><p class="caption">Cadastro da Ana</p><h3>Rio de Janeiro</h3></div>
+        <div class="town"><p class="caption">Entrega do fone</p><h3>São Paulo</h3></div>
+        <div class="money fragment" data-fragment-index="0"><span>R$ 100</span></div>
+      </div>
+    </div>
+    <div class="groupings">
+      <p class="claim">Onde a venda entra no relatório?</p>
+      <code class="cadastro">GROUP BY <em>cidade_cadastro</em></code>
+      <code class="fragment entrega" data-fragment-index="1">GROUP BY <em>cidade_entrega</em></code>
+    </div>
+  </div>
+  <div class="face experiment fragment" data-fragment-index="2">
+    <h2>Da pergunta ao SQL</h2>
+    <div class="split lab"><div><div class="hero-stat">11</div><p class="claim">modelos de IA</p></div>
+    <div><p class="claim">3 tentativas por modelo</p>
+    <div class="fragment" data-fragment-index="3"><p class="caption">Sem SQL de exemplo</p><p>Quase todos os modelos erraram.</p></div>
+    <div class="fragment" data-fragment-index="4"><p class="caption">Com SQL de exemplo</p><p><em>Quase todos os modelos acertaram.</em></p></div></div></div>
     <div class="kicker"><a href="https://github.com/syedair/youtube-content/tree/main/nvidia-auto-ontology#the-model-comparison" target="_blank" rel="noopener">Experimento de Syed Humair</a></div>
   </div>
 </section>
 
-<section id="cliente" data-seconds="105" class="scene" data-title="Quem é o cliente Ipê?">
-  <div class="face">
+<section id="cliente" data-seconds="91" class="scene" data-title="Caso 2 · O atraso da Filial Sul">
+  <div class="face case-start">
+    <p class="kicker">Caso 2 · Grupo Ipê</p>
+    <h2>Uma entrega<br>atrasou <em>12 dias.</em></h2>
+    <p class="claim">Quem tem direito à multa?</p>
+  </div>
+  <div class="face case-facts fragment" data-fragment-index="0">
     <h2>“Compense o cliente Ipê.”</h2>
     <div class="diagram-stage ">
     <svg viewBox="0 0 1280 454" role="img" aria-label="O grupo, a filial faturada e a autora do chamado são entidades distintas.">
-    <rect x="8" y="165" width="380" height="104" class="node active"/><text x="198" y="213" class="">Entrega E12</text><text x="198" y="249" class="hint">12 dias de atraso</text><path class="curve" d="M392 217H452Q488 217 488 189V65H630 M615 53l15 12-15 12"/><text x="730" y="76" class="hint">CRM</text><text x="895" y="77" class="start">Grupo Ipê</text><text x="895" y="118" class="hint start">Grupo econômico</text><g class="fragment" data-fragment-index="0"><path class="curve" d="M392 217H452Q488 217 488 217V217H630 M615 205l15 12-15 12"/><text x="730" y="228" class="hint">ERP</text><text x="895" y="229" class="start">Filial Sul</text><text x="895" y="270" class="hint start">CNPJ faturado</text></g><g class="fragment" data-fragment-index="1"><path class="curve" d="M392 217H452Q488 217 488 245V369H630 M615 357l15 12-15 12"/><text x="730" y="380" class="hint">Suporte</text><text x="895" y="381" class="start">Luísa</text><text x="895" y="422" class="hint start">Solicitante</text></g>
+    <rect x="8" y="165" width="380" height="104" class="node active"/><text x="198" y="213" class="">Entrega</text><text x="198" y="249" class="hint">12 dias de atraso</text><path class="curve" d="M392 217H452Q488 217 488 189V65H630 M615 53l15 12-15 12"/><text x="730" y="76" class="hint">CRM</text><text x="895" y="77" class="start">Grupo Ipê</text><text x="895" y="118" class="hint start">Grupo econômico</text><g class="fragment" data-fragment-index="1"><path class="curve" d="M392 217H452Q488 217 488 217V217H630 M615 205l15 12-15 12"/><text x="730" y="228" class="hint">ERP</text><text x="895" y="229" class="start">Filial Sul</text><text x="895" y="270" class="hint start">CNPJ faturado</text></g><g class="fragment" data-fragment-index="2"><path class="curve" d="M392 217H452Q488 217 488 245V369H630 M615 357l15 12-15 12"/><text x="730" y="380" class="hint">Suporte</text><text x="895" y="381" class="start">Luísa</text><text x="895" y="422" class="hint start">Solicitante</text></g>
     </svg></div>
-    <p class="fragment" data-fragment-index="2"><em>Contrato C9</em> · Multa após 10 dias, salvo dispensa assinada.</p>
+    <p class="fragment" data-fragment-index="3"><em>Contrato</em> · Multa à filial coberta após 10 dias, salvo dispensa assinada.</p>
   </div>
 </section>
 
-<section id="ontologia" data-seconds="110" data-tone="paper" class="concept" data-title="O que é uma ontologia?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
+<section id="ontologia" data-seconds="96" data-tone="paper" class="concept" data-title="O que é uma ontologia?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2>O que é uma <em>ontologia</em>?</h2>
     <p class="lead">Um modelo que define conceitos, relações e regras de inferência.</p>
@@ -137,60 +159,60 @@
   </div>
 </section>
 
-<section id="grafo" data-seconds="85" data-tone="paper" class="graph" data-title="O que é um grafo de conhecimento?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
+<section id="grafo" data-seconds="83" data-tone="paper" class="graph" data-title="O que é um grafo de conhecimento?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2>O que é um <em>grafo</em> de conhecimento?</h2>
     <p class="lead">Nós representam entidades. Arestas descrevem relações.</p>
     <div class="diagram-stage facts">
-      <svg viewBox="0 0 1280 434" role="img" aria-label="O Grupo Ipê inclui a Filial Sul. Luísa representa a filial. O contrato C9 cobre essa filial.">
+      <svg viewBox="0 0 1280 434" role="img" aria-label="O Grupo Ipê inclui a Filial Sul. Luísa representa a filial. O contrato cobre essa filial.">
         <text class="name" x="194" y="76">Grupo Ipê</text>
         <circle class="fact" cx="286" cy="64" r="56"/>
-        <text x="286" y="77" class="key">G1</text>
+        <g class="symbol" aria-hidden="true"><path d="M254 90H318M261 90V42h30v48M291 60h19v30M270 54h11m-11 11h11m-11 11h11M300 72h2m-2 9h2"/></g>
         <path class="curve" d="M359 64 H622 C765 64 739 138 860 138 M844 125 L860 138 L844 151"/>
         <text class="edge-label" x="506" y="42">inclui</text>
         <g class="fragment" data-fragment-index="0">
           <text class="name" x="194" y="229">Luísa</text>
           <circle class="fact" cx="286" cy="217" r="56"/>
-          <text x="286" y="230" class="key">U7</text>
+          <g class="symbol" aria-hidden="true"><circle cx="286" cy="203" r="14"/><path d="M256 245a30 24 0 0 1 60 0Z"/></g>
           <path class="curve" d="M359 217 H840 M824 204 L840 217 L824 230"/>
           <text class="edge-label" x="555" y="194">representa</text>
         </g>
-        <text class="name" x="194" y="382">Contrato</text>
+
         <g class="fragment" data-fragment-index="1">
           <path class="wire" d="M359 370 H622 C765 370 739 296 860 296 M844 283 L860 296 L844 309"/>
           <text class="edge-label" x="506" y="347">cobre</text>
         </g>
       </svg>
-      <div class="vertex" data-id="contract">C9</div>
-      <div class="vertex focus" data-id="branch"><span>F2</span>Filial Sul</div>
+      <div class="vertex" data-id="contract">Contrato</div>
+      <div class="vertex focus" data-id="branch">Filial Sul</div>
     </div>
     <div class="claim takeaway">
       <p class="ask-model">Qual vínculo identifica a beneficiária?</p>
-      <p class="fragment" data-fragment-index="1"><em>F2</em> é beneficiária do contrato <em>C9</em>.</p>
+      <p class="fragment" data-fragment-index="1">A Filial Sul é beneficiária do contrato.</p>
     </div>
   </div>
 </section>
 
-<section id="semantica" data-seconds="90" data-tone="paper" class="scene" data-title="O que é uma ontologia de contexto?">
+<section id="semantica" data-seconds="83" data-tone="paper" class="scene" data-title="O que é uma ontologia de contexto?">
   <div class="face">
     <h2>O que é uma ontologia de contexto?</h2>
-    <div class="split meaning"><div><h3>Semântica</h3><p>Significado de “cobre”</p><p class="claim"><em>F2 é beneficiária de C9.</em></p></div>
-    <div class="fragment" data-fragment-index="0"><h3>Ontologia de contexto</h3><p>Modela as condições de uma decisão.</p>
+    <div class="split meaning"><div><h3>Semântica</h3><p>Significado de “cobre”</p><p class="claim"><em>O contrato cobre a Filial Sul.</em></p></div>
+    <div class="fragment" data-fragment-index="0"><h3>Ontologia de contexto</h3><p>Aditivo de dispensa</p>
     <div class="fragment" data-fragment-index="1"><div class="diagram-stage ">
-    <svg viewBox="0 0 595 165" role="img" aria-label="Entrega E12 dentro da vigência prevista">
-    <path class="curve" d="M12 94H583"/><path class="wire" d="M80 94H525"/><circle cx="279" cy="94" r="11" fill="var(--accent)"/><text x="280" y="58" class="blue">E12</text><text x="96" y="144" class="hint">Início de A3</text><text x="525" y="144" class="hint">Fim</text>
+    <svg viewBox="0 0 595 165" role="img" aria-label="Entrega no dia 13, dentro do período do aditivo">
+    <path class="curve" d="M12 94H583"/><path class="wire" d="M80 94H525"/><circle cx="279" cy="94" r="11" fill="var(--accent)"/><text x="280" y="58" class="blue">Entrega · dia 13</text><text x="96" y="144" class="hint">Dia 1</text><text x="525" y="144" class="hint">Dia 30</text>
     </svg></div></div></div></div>
     <p class="fragment claim" data-fragment-index="1"><span class="badge-block">Assinatura incerta</span> Pedir revisão.</p>
   </div>
 </section>
 
-<section id="camadas" data-seconds="90" class="arch" data-title="Quem autoriza a compensação?" data-auto-animate data-auto-animate-id="agent" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
+<section id="camadas" data-seconds="82" class="arch" data-title="Quem autoriza a compensação?" data-auto-animate data-auto-animate-id="agent" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2>Quem autoriza a compensação?</h2>
     <p class="caption">Arquitetura neurossimbólica</p>
     <div class="diagram-stage ">
     <svg viewBox="0 0 1280 470" role="img" aria-label="O agente propõe e o serviço confere quatro evidências antes de gravar.">
-    <text x="672" y="64" class="start">RAG</text><text x="920" y="64" class="start hint">Cláusula vigente</text><path class="curve ink" d="M642 54H606Q588 54 588 72V234"/><g class="fragment stage" data-fragment-index="0"><text x="672" y="184" class="start">Semântica</text><text x="920" y="184" class="start hint">12 dias corridos</text><path class="curve ink" d="M642 174H606Q588 174 588 192V234"/></g><g class="fragment stage" data-fragment-index="1"><text x="672" y="304" class="start">Grafo</text><text x="920" y="304" class="start hint">C9 cobre F2</text><path class="curve ink" d="M642 294H606Q588 294 588 276V234"/></g><g class="fragment stage" data-fragment-index="2"><text x="672" y="424" class="start">Processo</text><text x="920" y="424" class="start hint">Acesso e estado</text><path class="curve ink" d="M642 414H606Q588 414 588 396V234"/></g><path class="wire" d="M200 234H280 M265 222l15 12-15 12"/><rect x="292" y="182" width="246" height="104" class="node "/><text x="415" y="245" class="">Serviço</text><path class="curve" d="M588 234H548l13-10m-13 10 13 10"/>
+    <text x="672" y="64" class="start">RAG</text><text x="920" y="64" class="start hint">Cláusula vigente</text><path class="curve ink" d="M642 54H606Q588 54 588 72V234"/><g class="fragment stage" data-fragment-index="0"><text x="672" y="184" class="start">Semântica</text><text x="920" y="184" class="start hint">12 dias corridos</text><path class="curve ink" d="M642 174H606Q588 174 588 192V234"/></g><g class="fragment stage" data-fragment-index="1"><text x="672" y="304" class="start">Grafo</text><text x="920" y="304" class="start hint">Cobre a Filial Sul</text><path class="curve ink" d="M642 294H606Q588 294 588 276V234"/></g><g class="fragment stage" data-fragment-index="2"><text x="672" y="424" class="start">Processo</text><text x="920" y="424" class="start hint">Acesso e estado</text><path class="curve ink" d="M642 414H606Q588 414 588 396V234"/></g><path class="wire" d="M200 234H280 M265 222l15 12-15 12"/><rect x="292" y="182" width="246" height="104" class="node "/><text x="415" y="245" class="">Serviço</text><path class="curve" d="M588 234H548l13-10m-13 10 13 10"/>
     </svg><div class="label-node hub" data-id="agent-hub" style="left:6px;top:146px;width:179px;height:176px">Agente</div></div>
     <p class="claim">O agente propõe. <em>O serviço decide.</em></p>
   </div>
@@ -200,7 +222,7 @@
   <div class="face">
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Abordagem</h2>
-    <p class="question">Onde bloquear o crédito indevido?</p></div>
+    <p class="question">De volta ao reembolso da Ana</p></div>
     <div class="persona"><div class="lens"><div class="portrait" data-photo="1">PM</div></div><div><strong>Pedro Mello</strong><span>Gerente de Desenvolvimento · Qwantyco</span></div></div>
     <div class="disc" data-id="agent-hub">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="-9.333333333333336" class="hot"/></g></g></svg>
@@ -208,7 +230,7 @@
   </div>
 </section>
 
-<section id="loop" data-seconds="105" class="codeflow" data-title="Onde o agente pode alterar o sistema?" data-auto-animate data-auto-animate-id="agent" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
+<section id="loop" data-seconds="100" class="codeflow" data-title="Onde o agente pode alterar o sistema?" data-auto-animate data-auto-animate-id="agent" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2>Onde o <em>saldo</em> muda?</h2>
     <div class="split runtime">
@@ -234,7 +256,7 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="simulacao" data-seconds="150" class="interactive" data-title="Três verificações antes do crédito">
+<section id="simulacao" data-seconds="135" class="interactive" data-title="Três verificações antes do crédito">
   <div class="face">
     <h2>O serviço libera os <em>R$ 100</em>?</h2>
     <div class="options"><button type="button" data-preset="0">Bruno</button><button type="button" data-preset="1">Ana</button><button type="button" data-preset="2">Sem comprador</button><button type="button" data-preset="3">Já creditado</button><i class="indicator" aria-hidden="true"></i><kbd aria-label="Pressione D para alternar">D · Alternar</kbd></div>
@@ -270,9 +292,9 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="estados" data-seconds="115" data-tone="paper" class="machine" data-title="O agente já pode pedir o crédito?" data-auto-animate data-auto-animate-id="credit" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
+<section id="estados" data-seconds="105" data-tone="paper" class="machine" data-title="O agente já pode pedir o crédito?" data-auto-animate data-auto-animate-id="credit" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
-    <h2>Crédito <em>autorizado</em>?</h2>
+    <h2>A Filial Sul pode <em>receber</em>?</h2>
     <p class="mono lit">avaliarCompensacao("E12")</p>
     <div class="diagram-stage ">
     <svg viewBox="0 0 1280 377" role="img" aria-label="O serviço verifica a dispensa. Só a carteira pode confirmar o lançamento.">
@@ -282,9 +304,9 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="repeticao" data-seconds="105" data-tone="paper" class="diagram" data-title="E se o crédito já tiver sido lançado?" data-auto-animate data-auto-animate-id="credit" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
+<section id="repeticao" data-seconds="100" data-tone="paper" class="diagram" data-title="Como evitar dois créditos pelo mesmo pedido?" data-auto-animate data-auto-animate-id="credit" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
-    <h2>Como evitar dois créditos pelo mesmo pedido?</h2>
+    <h2>Dois créditos pra Ana?</h2>
     <div class="diagram-stage ">
     <svg viewBox="0 0 1280 460" role="img" aria-label="Outro canal lança o crédito antes da tentativa do agente. A carteira recusa a duplicação.">
     <text x="273" y="43" class="hint">LLM</text><text x="550" y="43" class="hint">Aplicação</text><text x="831" y="43" class="hint">Serviço</text><path class="rail" d="M273 86v350"/><path class="rail" d="M550 86v350"/><path class="rail" d="M831 86v350"/><path class="rail" d="M1132 86v350"/><text x="75" y="147" class="hint">10h00</text><path class="wire" d="M550 136H273l16-12m-16 12 16 12"/><text x="414" y="112" class="">Pendente</text><g class="fragment" data-fragment-index="0"><text x="75" y="244" class="hint">10h01</text><text x="425" y="244" class="">Outro canal</text><path class="wire" d="M559 233H1132 M1117 221l15 12-15 12"/><text x="843" y="212" class="blue">Crédito de R$ 100</text></g><g class="fragment" data-fragment-index="1"><text x="75" y="341" class="hint">10h02</text><path class="curve" d="M273 330H550 M535 318l15 12-15 12"/><path class="curve" d="M557 330H831 M816 318l15 12-15 12"/><path class="curve" d="M838 330H1132 M1117 318l15 12-15 12"/><text x="414" y="307" class="">Pedido 42</text><text x="691" y="307" class="">Valida</text><text x="980" y="307" class="">Consulta</text></g><g class="fragment" data-fragment-index="2"><path class="mark" d="M1132 423H550l16-12m-16 12 16 12"/><text x="842" y="399" class="red">REPETIDO</text></g>
@@ -303,11 +325,28 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="testes" data-seconds="75" data-tone="paper" class="scene" data-title="O que deve mudar a decisão?" data-auto-animate data-auto-animate-id="review" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+<section id="testes" data-seconds="110" data-tone="paper" class="scene" data-title="Podemos creditar a multa?" data-auto-animate data-auto-animate-id="review" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
   <div class="face">
-    <h2>O que muda a <em>decisão</em>?</h2>
-    <table><thead><tr><th>Entrega E12</th><th>Resultado esperado</th></tr></thead><tbody><tr><td>Outro solicitante</td><td><span class="fragment" data-fragment-index="0">Manter F2</span></td></tr><tr><td>A3 vigente e assinado</td><td><span class="fragment" data-fragment-index="1">Dispensar multa</span></td></tr><tr><td>Aprovador sem alçada</td><td><span class="fragment" data-fragment-index="2">Negar</span></td></tr><tr><td>Crédito registrado</td><td><span class="fragment" data-fragment-index="3">Evitar duplicidade</span></td></tr></tbody></table>
-    <p class="fragment caption" data-fragment-index="3">Auditoria · Fontes, regra, aprovação, decisão e lançamento.</p>
+    <div><h2>Podemos <em>creditar a multa?</em></h2>
+    <p class="case-origin">Filial Sul · 12 dias de atraso</p></div>
+    <div class="bench">
+      <div class="baseline">
+        <p class="kicker">Caso inicial</p>
+        <ol>
+          <li>Luísa abriu o chamado</li>
+          <li>Sem dispensa</li>
+          <li>Aprovação válida</li>
+          <li>Crédito pendente</li>
+        </ol>
+      </div>
+      <div class="changes" aria-live="polite">
+        <div class="outcome-note"><p class="kicker">Decisão inicial</p><div><h3 class="verdict">Crédito autorizado</h3><p>A carteira ainda precisa confirmar.</p></div></div>
+        <div class="outcome-note fragment" data-fragment-index="0"><p class="kicker">Teste 1/4</p><div><p class="delta">Outro solicitante</p><h3 class="verdict">Crédito autorizado</h3><p>O contrato cobre a mesma filial.</p></div></div>
+        <div class="outcome-note fragment" data-fragment-index="1"><p class="kicker">Teste 2/4</p><div><p class="delta">Dispensa assinada</p><h3 class="verdict">Multa dispensada</h3><p>A dispensa vale para esta entrega.</p></div></div>
+        <div class="outcome-note fragment" data-fragment-index="2"><p class="kicker">Teste 3/4</p><div><p class="delta">Aprovador de outra filial</p><h3 class="verdict">Crédito negado</h3><p>Falta permissão na Filial Sul.</p></div></div>
+        <div class="outcome-note fragment" data-fragment-index="3"><p class="kicker">Teste 4/4</p><div><p class="delta">Crédito já registrado</p><h3 class="verdict">Não repetir</h3><p>A carteira já confirmou o crédito.</p></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -333,7 +372,7 @@ return revisar()</code></pre>
     </svg></div></div>
     <div><h3>Um modelo comum</h3><div class="diagram-stage ">
     <svg viewBox="0 0 616 364" role="img" aria-label="Três áreas precisam identificar a mesma filial.">
-    <text x="18" y="81" class="start">CRM</text><path class="curve" d="M209 71H244Q274 71 274 101V184"/><text x="18" y="194" class="start">ERP</text><path class="curve" d="M209 184H244Q274 184 274 184V184"/><text x="18" y="307" class="start">Contratos</text><path class="curve" d="M209 297H244Q274 297 274 267V184"/><path class="wire" d="M274 184H348 M333 172l15 12-15 12"/><rect x="361" y="132" width="244" height="104" class="node active"/><text x="483" y="195" class="">Filial F2</text>
+    <text x="18" y="81" class="start">CRM</text><path class="curve" d="M209 71H244Q274 71 274 101V184"/><text x="18" y="194" class="start">ERP</text><path class="curve" d="M209 184H244Q274 184 274 184V184"/><text x="18" y="307" class="start">Contratos</text><path class="curve" d="M209 297H244Q274 297 274 267V184"/><path class="wire" d="M274 184H348 M333 172l15 12-15 12"/><rect x="361" y="132" width="244" height="104" class="node active"/><text x="483" y="195" class="">Filial Sul</text>
     </svg></div></div></div>
     <p class="claim">A fatura define a beneficiária?</p>
   </div>
@@ -351,12 +390,12 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="qwantyco" data-seconds="95" class="cost-case" data-title="Olív-IA e o custo de um atraso">
+<section id="qwantyco" data-seconds="95" class="cost-case" data-title="O que comprova uma despesa?">
   <div class="face">
-    <div class="strap"><a href="https://qwantyco.com/" target="_blank" rel="noopener"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></a><h2>Olív-IA</h2></div>
-    <p class="terms">Instância dedicada · <em>Token Free</em> · Sem cobrança por token ou requisição</p>
-    <p class="ask">Que despesa o agente pode confirmar?</p>
-    <div class="split cost"><div class="fragment" data-fragment-index="0"><h3>Quanto custou<br>o atraso?</h3><p class="caption">E12 fictícia · 12 dias<br>Multa dispensada</p></div>
+    <div class="strap"><a href="https://qwantyco.com/" target="_blank" rel="noopener"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></a><h2>O custo de uma entrega atrasada</h2></div>
+    <p class="terms"><em>Filial Sul</em> · Orçamento do trimestre</p>
+    <p class="ask">O que comprova uma despesa?</p>
+    <div class="split cost"><div class="fragment" data-fragment-index="0"><h3>Quanto custou<br>o atraso?</h3><p class="caption">12 dias de atraso<br>Multa dispensada</p></div>
     <div class="fragment" data-fragment-index="1"><span class="hero-stat">R$ 800</span><p class="claim">Cotação de frete</p></div></div>
     <p class="fragment claim" data-fragment-index="2">A cotação não comprova a despesa.</p>
   </div>
@@ -374,7 +413,7 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="revisao" data-seconds="110" class="scene" data-title="Quem recebe os R$ 100?" data-auto-animate data-auto-animate-id="end" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+<section id="revisao" data-seconds="110" class="scene" data-title="Quem recebe os R$ 100?">
   <div class="face">
     <h2>Pedido 42. Quem recebe os R$ 100?</h2>
     <div class="split final-test"><div><div><p class="caption">Quem atendeu</p><p class="claim">Bruno<span class="fragment" data-fragment-index="0"><svg width="90" height="42" viewBox="0 0 90 42" aria-label="passa a"><path class="wire" d="M9 21H74 M59 9l15 12-15 12"/></svg>Bia</span></p></div><div><p class="caption">Quem comprou</p><p class="claim">Ana<span class="fragment" data-fragment-index="1"><svg width="90" height="42" viewBox="0 0 90 42" aria-label="passa a"><path class="wire" d="M9 21H74 M59 9l15 12-15 12"/></svg>Clara</span></p></div></div>
@@ -384,21 +423,80 @@ return revisar()</code></pre>
   </div>
 </section>
 
-<section id="perguntas" data-seconds="600" class="finish" data-title="Qual ação passaria nos testes de tipo e daria errado em produção?" data-auto-animate data-auto-animate-id="end" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)" data-entry="todos">
+<section id="modelo" data-seconds="55" data-tone="paper" class="scene" data-title="O modelo conhece a regra da loja?">
   <div class="face">
-    <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"><span class="kicker">Perguntas · 10 min</span></div>
-    <div class="final-question">
-      <h2>Que ação do agente passaria nos testes de tipo e <em>falharia em produção?</em></h2>
-      <div class="last-q" data-id="return" aria-hidden="true">
-        <svg viewBox="-0.5 5.5 73 73">
-          <use href="#q-outline" transform="translate(36 42) rotate(-18.5) scale(1.11) translate(-36 -42)"/>
-        </svg>
-      </div>
+    <h2>O modelo conhece <em>a regra da loja?</em></h2>
+    <div class="model-lines">
+      <div><p class="kicker">Pedido da Ana</p><p>“Quero meu dinheiro de volta.”</p></div>
+      <div class="fragment" data-fragment-index="0"><p class="kicker">Política via RAG</p><p>“Crédito para quem comprou.”</p></div>
+      <div class="fragment" data-fragment-index="1"><p class="kicker">Venda do pedido 42</p><p><em>Ana comprou o fone.</em></p></div>
     </div>
-    <div class="voices" aria-label="Palestrantes da Qwantyco"><div><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div><div><b>Glaucia Lemos</b><span>AI Solutions Engineer</span></div></div><div><div class="portrait" data-photo="1">PM</div><div><b>Pedro Mello</b><span>Gerente de Desenvolvimento</span></div></div><div><div class="portrait" data-photo="2"><img class="close" src="assets/images/alexandre.jpg" alt=""></div><div><b>Alexandre Nascimento</b><span>CTO</span></div></div></div>
-    <div class="links"><a href="https://github.com/glaucia86/alem-do-prompt/blob/main/GUIA.md" target="_blank" rel="noopener">Exercício</a><a href="https://github.com/glaucia86/alem-do-prompt#leituras-e-créditos" target="_blank" rel="noopener">Referências</a><a href="https://github.com/glaucia86/alem-do-prompt" target="_blank" rel="noopener">github.com/glaucia86/alem-do-prompt</a></div>
+    <div class="model-summary claim"><p>O modelo reconhece o pedido de reembolso.</p><p>A política ainda não identifica a compradora.</p><p>O serviço valida o crédito.</p></div>
   </div>
 </section>
+
+<section id="olivia" data-seconds="80" class="scene" data-title="O que é a Olív-IA?" data-auto-animate data-auto-animate-id="end" data-auto-animate-duration="0.76" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+  <div class="face">
+    <div class="strap"><a href="https://qwantyco.com/" target="_blank" rel="noopener"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></a><p class="kicker">IA soberana</p></div>
+    <div class="brand-story">
+      <div><h2><span class="marca-resto">O que é a<br></span><em><span class="marca-olivia" data-id="olivia-nome">Olív-IA</span><span class="marca-resto">?</span></em></h2><p>IA corporativa da Qwantyco, personalizada para os processos da sua empresa.</p></div>
+      <a href="https://qwantyco.com/" target="_blank" rel="noopener" aria-label="Conheça a Olív-IA no site da Qwantyco"><img src="assets/images/soberana.png" alt="Olív-IA, da Qwantyco"></a>
+    </div>
+    <div class="olivia-facts"><p class="claim">Modelo próprio <span>·</span> Fontes autorizadas <span>·</span> Servidor dedicado</p>
+    <p class="claim fragment" data-fragment-index="0"><em>Token Free</em> <span>·</span> Capacidade definida em contrato</p></div>
+  </div>
+  <canvas class="opening-olivia" width="1600" height="900" hidden aria-hidden="true"></canvas>
+</section>
+
+<section id="diagnostico" data-seconds="110" class="scene" data-tone="paper" data-title="Contas a pagar com a Olív-IA" data-auto-animate data-auto-animate-id="end" data-auto-animate-duration="0.76" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+  <div class="face">
+    <h2><span class="marca-resto">Contas a pagar com a</span> <em><span class="marca-olivia" data-id="olivia-nome">Olív-IA</span></em></h2>
+    <div class="method">
+      <ol>
+        <li><span>01</span> Diagnóstico</li>
+        <li><span>02</span> Revisão do processo</li>
+        <li><span>03</span> Personalização</li>
+        <li><span>04</span> Integração e validação</li>
+        <li><span>05</span> Acompanhamento</li>
+      </ol>
+      <div class="application" aria-live="polite">
+        <div class="example"><p class="kicker">Hoje</p><h3>Quanto tempo leva a conferência do frete?</h3></div>
+        <div class="example fragment" data-fragment-index="0"><p class="kicker">Uma conferência</p><h3>Nota fiscal, pedido e recebimento juntos.</h3></div>
+        <div class="example fragment" data-fragment-index="1"><p class="kicker">Regra da empresa</p><h3>A cotação de R$ 800 não autoriza o pagamento.</h3></div>
+        <div class="example fragment" data-fragment-index="2"><p class="kicker">Aprovação humana</p><h3>Chegou a nota. Falta confirmar o recebimento.</h3></div>
+        <div class="example fragment" data-fragment-index="3"><p class="kicker">Antes e depois</p><h3>Tempo de conferência e notas devolvidas para correção.</h3></div>
+      </div>
+    </div>
+    <a class="kicker" href="https://qwantyco.com/ia-corporativa-personalizada/" rel="noopener" target="_blank">IA corporativa personalizada ↗</a>
+  </div>
+</section>
+
+<section id="contato" data-seconds="40" class="scene" data-title="Como falar com a Qwantyco?" data-auto-animate data-auto-animate-id="end" data-auto-animate-duration="0.76" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+  <div class="face">
+    <a class="brand" href="https://qwantyco.com/" target="_blank" rel="noopener"><img src="assets/images/qwantyco.svg" alt="Qwantyco"></a>
+    <div class="talk-cta">
+      <div><h2><span class="marca-resto">Vamos conversar<br>sobre a</span> <em><span class="marca-olivia" data-id="olivia-nome">Olív-IA</span><span class="marca-resto">?</span></em></h2>
+        <p>Conte qual processo sua equipe quer melhorar.</p>
+        <div class="contact-link"><a class="qr" href="https://qwantyco.com/contato/" target="_blank" rel="noopener" data-id="qr-contato"><img src="assets/images/contato.svg" alt="QR code para falar com a Qwantyco"></a><a href="https://qwantyco.com/contato/" target="_blank" rel="noopener">qwantyco.com/contato</a></div>
+      </div>
+      <img class="portrait-product" src="assets/images/olivia.png" alt="Imagem da página IA Corporativa Personalizada da Qwantyco">
+    </div>
+  </div>
+</section>
+
+<section id="obrigado" data-seconds="15" class="finish" data-title="Obrigado, Tech Leads Club!" data-auto-animate data-auto-animate-id="end" data-auto-animate-duration="0.76" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)" data-entry="todos">
+  <div class="face">
+    <div class="strap"><a href="https://qwantyco.com/" target="_blank" rel="noopener"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></a><span class="kicker">Além do Prompt</span></div>
+    <div class="final-question">
+      <div><h2>Obrigado,<br><em>Tech Leads Club!</em></h2>
+      <a class="contact-path" href="https://qwantyco.com/contato/" target="_blank" rel="noopener">qwantyco.com/contato</a></div>
+      <a class="qr" href="https://qwantyco.com/contato/" target="_blank" rel="noopener" data-id="qr-contato"><img src="assets/images/contato.svg" alt="QR code para falar com a Qwantyco"></a>
+    </div>
+    <div class="voices" aria-label="Palestrantes da Qwantyco"><div><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div><div><b>Glaucia Lemos</b><span>AI Solutions Engineer</span></div></div><div><div class="portrait" data-photo="1">PM</div><div><b>Pedro Mello</b><span>Gerente de Desenvolvimento</span></div></div><div><div class="portrait" data-photo="2"><img class="close" src="assets/images/alexandre.jpg" alt=""></div><div><b>Alexandre Nascimento</b><span>CTO</span></div></div></div>
+    <div class="links"><a href="https://qwantyco.com/ia-corporativa-personalizada/" target="_blank" rel="noopener">Conheça a Olív-IA ↗</a><a href="https://github.com/glaucia86/alem-do-prompt" target="_blank" rel="noopener">github.com/glaucia86/alem-do-prompt</a></div>
+  </div>
+</section>
+
 </div>
 </main>
 <dialog id="capitulos" aria-labelledby="sumario">
@@ -410,10 +508,11 @@ return revisar()</code></pre>
 <div id="notice" role="status" hidden></div>
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/notes.js"></script>
-<script src="exemplos/compensacao.js?v=0cf94e6d18"></script>
+<script src="exemplos/compensacao.js?v=1fee9c2f62"></script>
 <script src="js/decisao.js?v=66e5105ff4"></script>
-<script src="js/mapa.js?v=ee9d788ffb"></script>
-<script src="js/falas.js?v=49859b9a24"></script>
-<script src="js/palco.js?v=7852741036"></script>
+<script src="js/mapa.js?v=f04d2e8fa7"></script>
+<script src="js/falas.js?v=e0a310f9fe"></script>
+<script src="js/abertura.js?v=199bdb61ee"></script>
+<script src="js/palco.js?v=d4a0e99394"></script>
 </body>
 </html>

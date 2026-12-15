@@ -283,10 +283,6 @@ body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antia
 #repeticao .strap code {font-size:36px}
 #resposta .prompt {color:var(--muted);font-size:34px}
 #answerText {font:700 55px/1.18 var(--display);letter-spacing:-.032em;min-height:2.4em}
-#testes table {border-spacing:0;width:100%;font-size:38px}
-#testes th {font:500 28px/1.28 var(--mono);color:var(--muted)}
-#testes td, #testes th {padding:18px 0;text-align:left;border-bottom:1px solid var(--line)}
-#testes td:last-child {width:39%;color:var(--accent);font-weight:600}
 
 /* Volta ao teste do começo da palestra. */
 .trade h3 {font-size:48px}
@@ -476,12 +472,6 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 #resposta .prompt {margin-bottom:-25px}
 #answerText {padding-left:30px;border-left:6px solid var(--accent);display:flex;align-items:center}
 #resposta:has([data-flag=NEGAR],[data-flag=REVISAR]) #answerText {border-color:var(--danger)}
-#testes tbody tr:has(.current-fragment) {background:var(--gold)}
-#testes :is(th,td) {padding-inline:24px}
-#testes td:last-child {width:40%}
-#testes th {border-bottom:2px solid var(--text)}
-#testes td {border:0}
-#testes tr:nth-child(even):not(:has(.current-fragment)) {background:var(--stock)}
 #qwantyco .etch {--span:1490px;--density:.16;--cx:98%;--tilt:-55deg;--stroke:var(--brand-ink);mask-image:linear-gradient(to right,transparent 81%,black)}
 #qwantyco .terms {font-size:32px}
 #qwantyco .ask {text-wrap:balance}
@@ -492,12 +482,12 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 .last-q svg {width:100%;display:block;fill:none;stroke:var(--brand-ink);stroke-width:.22px}
 .finish .etch {--span:1020px;--cx:78.6%;--cy:42%;--density:.24;--tilt:34deg;--stroke:var(--brand-ink);mask-image:radial-gradient(ellipse 26% 37% at 79% 42%,black 39%,transparent)}
 .finish .strap .kicker {color:var(--accent)}
-#perguntas .links a {text-decoration:none}
-#perguntas .links a:hover {text-decoration:underline}
-#perguntas .links a:last-child {color:var(--muted)}
+#obrigado .links a {text-decoration:none}
+#obrigado .links a:hover {text-decoration:underline}
+#obrigado .links a:last-child {color:var(--muted)}
 @media screen and (prefers-reduced-motion:no-preference) {
   #loop .walk::before {transition:transform .52s var(--ease)}
-  #testes tr,#estados .wallet,#estados .node {transition:background-color .34s,fill .34s}
+  #estados .wallet,#estados .node {transition:background-color .34s,fill .34s}
   .reveal:not(.overview) .present .headphones .product {animation:hover-product 7s ease-in-out 1s infinite}
   @keyframes hover-product {0%,100% {translate:0 0} 50% {translate:0 -13px}}
   .present .fragment.current-fragment:not(g):not(.stage) {animation:read-in .45s var(--release)}
@@ -527,7 +517,7 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 .reveal .tag:not(:hover) {box-shadow:0 0 0 5px var(--bg)}
 @media screen and (prefers-reduced-motion:no-preference){
   body.reveal-viewport {transition:background-color .45s}
-  .reveal :is(#ontologia,#grafo,#camadas,#busca,#api,#perguntas)[data-auto-animate="running"] [data-auto-animate-target="unmatched"] {
+  .reveal :is(#ontologia,#grafo,#camadas,#busca,#api,#obrigado)[data-auto-animate="running"] [data-auto-animate-target="unmatched"] {
     transition-delay:.56s;transition-duration:.24s;
   }
   .reveal .slides .present .last-q use {animation:trace .84s var(--release) calc(var(--n) * 13ms) backwards}
@@ -566,4 +556,139 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
   .reveal .slides section .takeaway .fragment.visible {transition-delay:.35s;animation-delay:.35s}
   @keyframes infer {from {clip-path:inset(0 0 0 100%)} to {clip-path:inset(0)}}
   @keyframes result-in {from {opacity:0} to {opacity:1}}
+}
+
+/* A mesma venda aparece em apenas uma cidade por vez. */
+#agente .city-data .kicker {font-size:31px}
+#agente .towns {position:relative;display:grid;grid-template-columns:1fr 1fr;padding-top:28px;margin-top:22px;border-top:2px solid var(--line);padding-bottom:140px}
+#agente .town h3 {font-size:68px;margin-top:10px}
+#agente .money {position:absolute;top:178px;left:0;font:700 107px/1.12 var(--display);color:var(--gold);letter-spacing:-.052em;transition:opacity .26s,transform .66s var(--release)}
+#agente:has(.entrega.visible) .money {transform:translateX(640px)}
+#agente .groupings {display:grid;align-items:center;min-height:72px}
+#agente .groupings>* {grid-area:1/1}
+#agente .groupings code {font-size:44px}
+#agente .cadastro,#agente:has(.money.visible) .groupings p,#agente:has(.experiment.visible) .city-choice {display:none}
+#agente:has(.money.visible):not(:has(.entrega.visible)) .cadastro {display:block}
+#agente:has(.money.visible):not(:has(.entrega.visible)) .town:first-child .caption,
+#agente:has(.entrega.visible) .town:nth-child(2) .caption {color:var(--gold)}
+#agente .experiment .lab {--cols:40% 1fr}
+#agente .experiment .lab .claim {font-size:45px}
+#agente .experiment .lab .fragment p:not(.caption){font-size:36px}
+#agente .experiment .lab .fragment {margin-top:40px}
+#agente .etch {transition:opacity .3s}
+#agente:not(:has(.experiment.visible)) .etch{opacity:.26}
+#agente .experiment:not(.visible),#cliente .case-facts:not(.visible){display:none}
+#cliente:has(.case-facts.visible) .case-start {display:none}
+#cliente .case-start {justify-content:center;gap:40px}
+#cliente .case-start .kicker {color:var(--gold);font-size:32px}
+#cliente .case-start h2 {font-size:116px;letter-spacing:-.055em;line-height:1.01}
+#cliente .case-start .claim {font-weight:400;font-size:49px}
+#cliente .case-start:after {content:'';position:absolute;border:4px solid var(--gold);right:20px;top:102px;height:516px;width:234px;border-left:0;border-radius:0 260px 260px 0;opacity:.88}
+#cliente .case-start:before {content:'';position:absolute;background:var(--gold);right:236px;top:89px;height:31px;width:31px;border-radius:50%}
+#cliente .case-facts h2 {font-size:65px}
+#cliente .case-facts p {font-size:34px}
+#grafo .facts .vertex[data-id=contract] {left:8px;top:314px;height:112px;width:334px;border-radius:56px;font:700 44px/1 var(--display)}
+#grafo .facts .vertex.focus {font-size:51px}
+#grafo .facts .symbol {stroke:var(--carbon);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#grafo .takeaway .fragment {font-size:41px}
+#semantica .meaning .claim{font-size:41px}
+#semantica .meaning h3{font-size:48px}
+#semantica .meaning .caption{font-size:33px}
+#qwantyco .terms {font-size:33px}
+@media (prefers-reduced-motion:no-preference){
+ #agente .experiment.current-fragment .hero-stat, #cliente .case-facts.current-fragment h2 {animation:result-in .42s var(--release) both}
+}
+@media (prefers-reduced-motion:reduce){
+ #agente .money,#agente .etch {transition:none}
+}
+#busca .chat-line{font:400 46px/1.23 var(--body);margin-top:22px;letter-spacing:-.02em}
+#busca h2{font-size:71px}
+
+/* O caso inicial continua no quadro enquanto o apresentador varia um único fato. */
+#testes .case-origin{margin-top:22px;color:var(--muted);font-size:39px}
+#testes .bench,#diagnostico .method{display:grid;grid-template-columns:526px 1fr;gap:76px}
+#testes .bench{margin-bottom:38px;min-height:430px}
+#testes ol,#diagnostico ol{list-style:none;padding:0;margin:20px 0 0}
+#testes .kicker,#diagnostico .example .kicker{color:var(--muted);font-size:31px}
+#testes li,#diagnostico li{display:flex;align-items:center;width:100%;height:91px;font-size:39px;border-top:2px solid var(--line);padding-inline:20px;letter-spacing:-.024em}
+#testes li:last-child,#diagnostico li:last-child{border-bottom:2px solid var(--line)}
+#testes[data-step="1"] li:first-child,#testes[data-step="2"] li:nth-child(2),#testes[data-step="3"] li:nth-child(3),#testes[data-step="4"] li:last-child,
+#diagnostico:not([data-step]) li:first-child,#diagnostico[data-step="0"] li:first-child,#diagnostico[data-step="1"] li:nth-child(2),#diagnostico[data-step="2"] li:nth-child(3),#diagnostico[data-step="3"] li:nth-child(4),#diagnostico[data-step="4"] li:last-child{background-color:var(--gold);font-weight:600;border-color:transparent}
+#testes .changes,#diagnostico .application{position:relative;min-width:0}
+#testes .outcome-note,#diagnostico .example{position:absolute;inset:0;display:flex;flex-direction:column}
+#testes .outcome-note>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;min-width:0}
+#testes .changes .outcome-note:has(~.visible),#diagnostico .application .example:has(~.visible),#testes .outcome-note.fragment:not(.visible),#diagnostico .example.fragment:not(.visible){display:none}
+#testes .outcome-note>div>p{font-size:36px;line-height:1.28;letter-spacing:-.018em}
+#testes .outcome-note>div>.delta{font-weight:600;font-size:42px;box-shadow:inset 0 -.22em var(--gold)}
+#testes .verdict{font-size:70px;letter-spacing:-.052em;text-wrap:balance}
+#modelo .model-lines>div{display:grid;grid-template-columns:372px 1fr;align-items:center;border-top:2px solid var(--line);min-height:132px}
+#modelo .model-lines>div:last-child{border-bottom:2px solid var(--line)}
+#modelo .model-lines p:not(.kicker){font:600 53px/1.2 var(--body);letter-spacing:-.036em}
+#modelo .model-lines .kicker{font-size:31px}
+#olivia .strap{gap:42px}
+#olivia .strap .kicker{color:var(--gold);font-size:32px}
+#olivia .brand-story{display:grid;grid-template-columns:470px 1fr;gap:36px;align-items:center}
+#olivia .brand-story h2 {font-size:102px;letter-spacing:-.06em}
+#olivia .brand-story p{font-size:38px;letter-spacing:-.022em;margin-top:32px;text-wrap:pretty}
+#olivia .brand-story img,#contato .brand img{width:100%;display:block}
+#olivia .claim{font-size:40px;line-height:1.42;font-weight:400}
+#olivia .claim span{color:var(--gold);padding-inline:16px}
+#diagnostico .method{grid-template-columns:544px 1fr;gap:84px}
+#diagnostico .method ol{margin:0}
+#diagnostico li{gap:21px;font-size:38px;letter-spacing:-.035em}
+#diagnostico li span{font:500 29px/1 var(--mono);color:var(--carbon)}
+#diagnostico .example{justify-content:center;gap:24px;align-items:flex-start}
+#diagnostico .example h3{font-size:67px;line-height:1.1;text-wrap:pretty;letter-spacing:-.044em}
+#diagnostico .face>a{align-self:flex-start;text-decoration-thickness:1px;color:var(--paper-ink);text-underline-offset:.16em;font-size:28px}
+#contato .face{justify-content:flex-start}
+#contato .talk-cta{margin-top:45px;display:grid;grid-template-columns:815px 420px;gap:45px;align-items:center}
+#contato .talk-cta h2{font-size:85px}
+#contato .talk-cta p{font:400 39px/1.24 var(--body);letter-spacing:-.02em;max-width:690px;margin:29px 0 50px;text-wrap:balance}
+#contato .contact-link{display:flex;gap:38px;align-items:center}
+#contato .contact-link>a:not(.qr),#obrigado .contact-path{font:500 38px/1.2 var(--mono);letter-spacing:-.042em;text-decoration-thickness:2px;color:var(--ivory)}
+#contato .portrait-product{width:100%;display:block;background-color:var(--ivory);border-radius:210px 210px 5px 5px;max-height:623px;object-fit:contain}
+.reveal a.qr{display:block;flex:none;width:222px;height:222px;background:white}
+.reveal a.qr img{width:100%;display:block}
+#obrigado .etch{--cx:88%;--cy:45%;--density:.18;mask-image:radial-gradient(ellipse 30% 45% at 88% 45%,black 30%,transparent)}
+#obrigado .final-question{justify-content:space-between;margin-right:32px}
+#obrigado .final-question .qr{width:294px;height:294px}
+#obrigado h2{font-size:102px;letter-spacing:-.058em;line-height:1.04;margin-bottom:35px}
+#obrigado .links a:last-child{color:var(--muted)}
+@media screen and (min-width:1150px){
+ #capitulos nav{grid-template-rows:auto repeat(11,auto)}
+ #capitulos nav>button{padding-block:.4em}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #testes li,#diagnostico li{transition:background-color .25s}
+}
+
+#olivia .olivia-facts{display:grid;align-items:center;min-height:60px}
+#olivia .olivia-facts>p{grid-area:1/1}
+#olivia .olivia-facts:has(.visible)>p:first-child{display:none}
+#modelo .model-summary p {display:none}
+#modelo:not([data-step]) .model-summary p:first-child,#modelo[data-step="0"] .model-summary p:first-child,#modelo[data-step="1"] .model-summary p:nth-child(2),#modelo[data-step="2"] .model-summary p:last-child{display:block}
+
+/* A arte entra sobre o slide da loja e termina no próprio link da Olív-IA. */
+.reveal .marca-olivia{display:inline-block;white-space:nowrap}
+.reveal :is(#olivia,#contato,#diagnostico) h2 em{white-space:nowrap}
+#olivia .opening-olivia{position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:none}
+#olivia .opening-olivia[hidden]{display:none!important}
+#olivia.intro-playing .brand-story>a{opacity:0}
+#olivia.intro-pending>:is(.face,.tag){opacity:0}
+@media screen and (prefers-reduced-motion:no-preference){
+ .reveal .slides #modelo.hold-origin{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;z-index:4!important;transition:none!important;pointer-events:none}
+ .reveal .slides #olivia.cover-origin{z-index:5!important;background:transparent;opacity:1!important;transition:none!important}
+ .reveal .slides #olivia.cover-origin>:is(.face,.tag){visibility:hidden}
+ .reveal .slides #olivia.intro-playing{transition:none!important}
+ .reveal :is(#olivia,#diagnostico,#contato)[data-auto-animate=running] [data-auto-animate-target=unmatched]{transition:opacity .32s ease .36s}
+ #diagnostico .example.fragment.current-fragment>h3{animation:mostrar-etapa .35s var(--release) both}
+ @keyframes mostrar-etapa{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+}
+@media print{.opening-olivia{display:none!important}}
+#diagnostico h2 em{box-shadow:none}
+#diagnostico .marca-olivia{box-shadow:inset 0 -.2em var(--gold)}
+@media screen and (prefers-reduced-motion:no-preference){
+ .reveal :is(#contato,#diagnostico,#olivia)[data-auto-animate=pending] h2:has(.marca-olivia[data-auto-animate-target]:not([data-auto-animate-target="unmatched"])) .marca-resto{opacity:0}
+ .reveal :is(#contato,#diagnostico,#olivia)[data-auto-animate=running] h2:has(.marca-olivia[data-auto-animate-target]:not([data-auto-animate-target="unmatched"])) .marca-resto{animation:compor-titulo .24s ease .58s backwards}
+ @keyframes compor-titulo{from{opacity:0}to{opacity:1}}
 }

@@ -26,7 +26,7 @@ function avaliarCompensacao(entregaId, fatos, sessao) {
 
 // No palco, a mesma solicitação recebe uma fotografia diferente dos fatos a cada avanço.
 // Nas três primeiras, só a confirmação da dispensa varia. A última simula a repetição.
-function testarEntrega(etapa) {
+function dadosDaEntrega(etapa) {
   const status=['INCERTA','ASSINADA_VIGENTE','AUSENCIA_CONFIRMADA','AUSENCIA_CONFIRMADA'][etapa];
   const sessao={papel:'aprovador',filiais:['F2'],entregas:['E12'],alcada:100000};
   const fatos={
@@ -35,8 +35,24 @@ function testarEntrega(etapa) {
     dispensa:{contrato:'C9',entrega:'E12',versao:4,status},
     operacao:{id:'op-12',entrega:'E12',centavos:10000,versaoAprovada:4,lancamentoId:etapa===3?'L12':null}
   };
+  return {fatos, sessao};
+}
+
+function testarEntrega(etapa) {
+  const {fatos,sessao}=dadosDaEntrega(etapa);
   return avaliarCompensacao('E12',fatos,sessao);
 }
 
-if (typeof module!=='undefined' && module.exports) module.exports={avaliarCompensacao,testarEntrega};
-else window.Compensacao=Object.freeze({testarEntrega});
+// Cada teste parte da mesma entrega com aprovação válida e sem dispensa.
+function compararEntrega(teste) {
+  if(!Number.isInteger(teste) || teste<0 || teste>4) throw new RangeError('Teste de entrega inexistente');
+  const {fatos,sessao}=dadosDaEntrega(2);
+  fatos.usuario=teste===1?'U8':'U7';
+  if(teste===2)fatos.dispensa.status='ASSINADA_VIGENTE';
+  if(teste===3)sessao.filiais=['F3'];
+  if(teste===4)fatos.operacao.lancamentoId='L12';
+  return avaliarCompensacao('E12',fatos,sessao);
+}
+
+if (typeof module!=='undefined' && module.exports) module.exports={avaliarCompensacao,testarEntrega,compararEntrega};
+else window.Compensacao=Object.freeze({testarEntrega,compararEntrega});

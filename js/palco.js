@@ -31,7 +31,7 @@
     notes=[];
   }
   // Capítulos renomeados continuam acessíveis pelos links de edições anteriores.
-  const aliases={caso:'chamada',comparacao:'grafo',tripla:'ontologia',inferencia:'ontologia',
+  const aliases={perguntas:'obrigado',assessment:'diagnostico',caso:'chamada',comparacao:'grafo',tripla:'ontologia',inferencia:'ontologia',
     contexto:'semantica',escopo:'semantica',validacao:'simulacao',processo:'loop',rastro:'testes'};
   const incoming=aliases[location.hash.slice(2)];
   if(typeof incoming==='string')history.replaceState(null,'','#/'+incoming);
@@ -39,12 +39,17 @@
   const isReceiver = /[?&]receiver/.test(location.search);
   let panel=null, started=0, elapsed=0, ticker, banner, flash, preset=0;
   let scale=25, noteKey='', activeBeat=-1, scheduled={};
-  // A mesma geometria da capa reaparece na abertura do debate.
-  $('.last-q svg').replaceChildren(...$$('.emblem>use, .emblem>g').map(shape=>shape.cloneNode(true)));
+  // As quatro variações do slide são independentes. Só a decisão é calculada.
+  const resultadoEntrega={AUTORIZADA:'Crédito autorizado', DISPENSADA:'Multa dispensada', NEGAR:'Crédito negado', REPETIDO:'Não repetir'};
+  $$('#testes .verdict').forEach((el,teste)=>{
+    const status=Compensacao.compararEntrega(teste);
+    el.dataset.state=status;
+    el.textContent=resultadoEntrega[status] || 'Revisar';
+  });
   const etched = new Set(['inicio','conceito','chamada','busca','agente','abordagem',
-    'conclusao','qwantyco','revisao','perguntas']);
+    'conclusao','qwantyco','revisao','obrigado']);
   slides.forEach((s,i)=>{
-    for(const decoration of [etched.has(s.id) && 'etch',s.dataset.entry && 'wash',s.id==='perguntas' && 'ripple']){
+    for(const decoration of [etched.has(s.id) && 'etch',s.dataset.entry && 'wash',s.id==='obrigado' && 'ripple']){
       if(!decoration)continue;
       const layer=document.createElement('div');
       layer.className=decoration;
@@ -184,7 +189,7 @@
     const status=Compensacao.testarEntrega(index);
     const next={
       REVISAR:'Confirmar assinatura.',
-      DISPENSADA:'Dispensa válida para E12.',
+      DISPENSADA:'Dispensa válida para esta entrega.',
       AUTORIZADA:'Falta a confirmação da carteira.',
       REPETIDO:'A carteira já confirmou o crédito.'
     };
@@ -227,20 +232,25 @@
   const chapters=[
     ['inicio','Abertura'],
     ['conceito','01 · Conceito e a chamada de reembolso'],
-    ['agente','O experimento de texto para SQL'],
-    ['cliente','Quem é o cliente do contrato?'],
+    ['agente','Da cidade da Ana ao experimento de SQL'],
+    ['cliente','O atraso da Filial Sul'],
     ['ontologia','Ontologia, grafo e contexto'],
     ['camadas','As quatro responsabilidades'],
     ['abordagem','02 · Abordagem e ciclo do agente'],
     ['simulacao','Simulação e contrato da ferramenta'],
     ['estados','Estado, autorização e idempotência'],
-    ['resposta','Resposta do agente e testes'],
+    ['resposta','Resposta do agente'],
+    ['testes','Quatro testes da multa'],
     ['conclusao','03 · Conclusão e estratégia'],
     ['virtual','Grafos virtuais e MCP'],
-    ['qwantyco','Olív-IA e o custo de um atraso'],
+    ['qwantyco','O custo de um atraso'],
     ['referencias','Aprovação de qual commit?'],
     ['revisao','O teste do pedido 42'],
-    ['perguntas','Perguntas e referências']
+    ['modelo','Modelo, busca e regra de negócio'],
+    ['olivia','O que é a Olív-IA?'],
+    ['diagnostico','Contas a pagar com a Olív-IA'],
+    ['contato','Contato com a Qwantyco'],
+    ['obrigado','Agradecimento']
   ].map(([id,label])=>({i:slides.findIndex(s=>s.id===id),label}));
   chapters.forEach(({i,label},order)=>{
     const b=document.createElement('button');
@@ -282,6 +292,91 @@
     if(panel&&!panel.closed)$('#toggle',panel.document).textContent=started?'Pausar':'Iniciar';
     clock();
   }
+  let fullSlide=false;
+  function fitReader(doc){
+    const root=doc.querySelector('#body');
+    if(!root||!root.querySelector('#story'))return;
+    const tail=root.querySelector('.pass:not([hidden])')||Array.from(root.querySelectorAll('#story>p:not([hidden])')).at(-1);
+    if(!tail)return;
+    const pos=()=>tail.getBoundingClientRect().bottom-root.getBoundingClientRect().bottom+root.scrollTop+8;
+    const normal=doc.documentElement.clientWidth>=750?25:21;
+    let size=normal;
+    root.style.fontSize=size+'px';
+    if(!fullSlide && root.querySelectorAll('#story>p:not([hidden])').length<10){
+      while(pos()>0&&size>20)root.style.fontSize=(--size)+'px';
+    }
+    root.style.fontSize=Math.max(18,size+scale-25)+'px';
+    const marker=doc.querySelector('#readMore');
+    marker.hidden=pos()-root.scrollTop<2;
+    root.onscroll=()=>{marker.hidden=pos()-root.scrollTop<2};
+  }
+  // A marca fica junto às palavras que precedem o efeito, mesmo no modo de leitura integral.
+  function markActions(doc,n){
+    if(!Array.isArray(n?.actions))return;
+    const story=doc.querySelector('#story'), order=n.sync||[0];
+
+    n.actions.forEach((a,k)=>{
+      if(!a||a.end)return;
+      const next=order[k+1];
+      const host=a.slide?doc.querySelector('.pass'):story.children[next-1];
+      if(!host)return;
+      const marker=doc.createElement('span');
+      const label=a.slide?'SLIDE '+pad(a.slide):a.key==='D'?'TROCAR CENÁRIO':'AVANÇAR';
+      marker.className='action-mark'+(a.slide?' change-slide':'');
+      marker.textContent='│ '+(a.key==='D'?'D':'→')+'  '+label;
+      marker.title=a.effect;
+      host.append(' ',marker);
+    });
+  }
+  function syncCue(doc,n,step,changed) {
+    const d=q=>doc.querySelector(q);
+    const order=n?.sync||[0];
+    const act=n?.actions?.[step];
+    const guided=!!act&&order.length>1;
+    const expanded=fullSlide||!guided;
+    const isDemo=act?.key==='D';
+    const story=d('#story');
+    const start=order[step]??0, stop=order[step+1]??Infinity;
+    const line=story.children[start];
+    const atEnd=step===order.length-1;
+    d('#full').hidden=!guided;
+    d('#full').textContent=fullSlide?'Por etapas':'Fala completa';
+    d('#full').setAttribute('aria-pressed',String(fullSlide));
+    const main=d('#body');
+    main.dataset.view=expanded?'all':'stage';
+    const update=changed||start!==activeBeat;
+    if(update){
+      Array.from(story.children).forEach((p,j)=>{
+        p.hidden=!expanded&&(j<start||j>=stop);
+        p.classList.toggle('current',j===start && n?.sync?.length>0);
+        p.classList.toggle('lastLine',!!act && !atEnd && j===stop-1);
+      });
+      d('.cue').hidden=!!step&&!expanded;
+      if(d('.pass'))d('.pass').hidden=!expanded&&!atEnd;
+      const help=d('.support');
+      if(help){help.open=false;help.hidden=!expanded&&!atEnd}
+      if(d('#questions'))d('#questions').open=false;
+      d('#faq').hidden=!d('#questions');
+      d('#faq').textContent='Perguntas extras';
+      main.scrollTop=0;
+      if(expanded&&start>0&&line)main.scrollTop=Math.max(0,line.getBoundingClientRect().top-main.getBoundingClientRect().top-15);
+      activeBeat=start;
+    }
+    const bar=d('#command');
+    bar.hidden=!act;
+    d('#legacy').hidden=!!act;
+    d('#open').hidden=!!act?.end;
+    if(!act){d('#readMore').hidden=true;return}
+    bar.dataset.kind=act.end?'end':act.slide?'slide':isDemo?'demo':'effect';
+    d('#whenLabel').textContent=act.end?'ENCERRAMENTO':'DEPOIS DE DIZER';
+    d('#when').textContent=act.after;
+    d('#press').textContent=act.key;
+    d('#what').textContent=act.effect;
+    d('#how').textContent=act.slide?'AVANCE PARA O SLIDE '+pad(act.slide):'PRESSIONE '+act.key+'  ·  '+
+      (isDemo?'CENÁRIO '+(step+2)+' DE '+order.length:'EFEITO '+(step+1)+' DE '+(order.length-1));
+    d('#open').setAttribute('aria-label',(isDemo?'Pressione D':'Pressione a seta direita')+' para '+act.effect);
+    if(update)fitReader(doc);
+  }
   function refresh(force=false){
     const activeSlide=Reveal.getCurrentSlide?.();
     if (activeSlide) {
@@ -295,41 +390,40 @@
     const doc=panel.document, i=Reveal.getIndices().h, s=slides[i], n=notes[i];
     const d=q=>$(q,doc);
     const shown=progress(s);
-    d('#position').textContent=pad(i+1)+' / '+slides.length+(s.querySelector('.fragment')?'    •    '+shown+'/'+new Set($$('.fragment',s).map(el=>el.dataset.fragmentIndex)).size+' destaques':'');
+    const demo=s.id==='simulacao'||s.id==='resposta';
+    const step=s.id==='simulacao'?preset:s.id==='resposta'?returnIndex:shown;
+    const length=n?.sync?.length??0;
+    d('#position').textContent=pad(i+1)+' / '+slides.length+(length>1?'   ·   '+(demo?'Cenário ':'Parte ')+(step+1)+'/'+length:'');
     d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Painel de apresentação';
     d('#map').disabled=s.classList.contains('phase');
-    d('#title').textContent=s.dataset.title;
+    d('#title').textContent=s.id==='agente'&&step>=3?'Experimento com onze modelos':s.dataset.title;
     const slot=plan[i];
     d('#duration').textContent=asClock(slot.start)+'–'+asClock(slot.end);
     clock();
     d('#next').textContent=slides[i+1]?.dataset.title||'Fim da apresentação';
-    d('#demo').hidden=!['simulacao','resposta'].includes(s.id);
-    d('#demo').textContent=s.id==='resposta'?'D  '+Caso.retornos[returnIndex].nome:'D  '+Caso.cenarios[preset].nome+'  /  '+$('#route').textContent;
+    d('#demo').hidden=!demo||!!n?.actions;
+    d('#demo').textContent='D · Trocar cenário';
     d('#map').value=scheduled[s.id]??'';
     d('#jump').value=String(i);
-    if(force||noteKey!==s.id){
+    const changed=force||noteKey!==s.id;
+    if(changed){
       noteKey=s.id;
       const lead=n?esc(n.cue):'As falas não carregaram. Atualize os slides ou carregue um arquivo em Configurar.';
       const after=notes[i+1];
       const passLabel=!after?'Encerramento':after.speaker && after.speaker!==n?.speaker
         ?'Passagem para '+after.speaker:'Transição';
-      const backup=n?.support?.length?'<div class="support"><h2>Para consulta</h2>'+n.support.map(formatParagraph).join('')+'</div>':'';
+      const backup=n?.support?.length?'<details class="support"><summary>Apoio para o ensaio</summary>'+n.support.map(formatParagraph).join('')+'</details>':'';
+      const extra=Array.isArray(n?.questions)?'<details id="questions"><summary>Perguntas extras para consulta</summary>'+n.questions.map(t=>{
+        const m=/^\[([^\]]+)\]\s*(.*)$/.exec(String(t));
+        return m?'<details><summary>'+esc(m[1])+'</summary><p>'+esc(m[2])+'</p></details>':'';
+      }).join('')+'</details>':'';
       d('#body').innerHTML='<div class="cue">'+lead+'</div><div id="story">'+(n?.body||[s.dataset.title]).map(formatParagraph).join('')+'</div>'+
-        (n?'<div class="pass"><strong class="beat">'+esc(passLabel)+'</strong>'+esc(n.next)+'</div>':'')+backup;
+        (n?'<div class="pass"><strong class="beat">'+esc(passLabel)+'</strong>'+esc(n.next)+'</div>':'')+backup+extra;
+      markActions(doc,n);
       d('#body').scrollTop=0;
       activeBeat=-1;
     }
-    const beat=n?.sync?.[s.id==='simulacao'?preset:s.id==='resposta'?returnIndex:shown];
-    if(Number.isInteger(beat)&&beat!==activeBeat){
-      const story=d('#story'),line=story.children[beat];
-      if(line){
-        story.querySelector('.current')?.classList.remove('current');
-        line.classList.add('current');
-        const root=d('#body');
-        root.scrollTop=beat===0?0:root.scrollTop+line.getBoundingClientRect().top-root.getBoundingClientRect().top-25;
-        activeBeat=beat;
-      }
-    }
+    syncCue(doc,n,step,changed);
   }
   function moveNotes(dir){
     if(!panel||panel.closed)return;
@@ -380,6 +474,7 @@
       try{notes=checkNotes(falasDoPalco)}
       catch(error){console.error(error)}
     }
+    fullSlide=false;
     const doc=panel.document;
     doc.open();
     doc.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Roteiro de palco • Além do Prompt</title>
@@ -406,11 +501,57 @@
     .photo{display:flex;justify-content:space-between;align-items:center;padding:8px 0;gap:10px}.photo input{max-width:50%}
     .upload input{max-width:190px}small{color:#a4b3d2}#msg{color:#99c9ff;margin:8px 0}
     @media(max-height:580px){header,footer{padding:6px 12px}#mode{display:none}button,select{font-size:14px;padding:5px}#title{margin:4px 0 0;font-size:23px}}
+    [hidden]{display:none!important}
+    header{padding:11px clamp(14px,3vw,32px) 13px}#position,#duration{font-size:16px}
+    #body .beat{margin-top:.9em}#story p:first-child .beat,#story p.current .beat{margin-top:0}
+    main{padding:18px clamp(18px,4vw,50px) 26px;line-height:1.39}
+    #story p{margin-bottom:.86em}.cue{font-size:.76em;line-height:1.32;color:#aec5ed;font-weight:500}
+    .support,#questions{padding:12px 0;font-size:.8em}#questions details{margin:12px 0}
+    details p{margin:12px 0 20px}
+    #story .current{padding:0;background:none;border:0}
+    #body[data-view=all] .current{padding:10px 16px;border-left:4px solid #76aeff;background:#121f3b}
+    #story p.lastLine{margin-bottom:0}
+    footer{padding:0;border-top:none}
+    #command{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,44%);align-items:stretch;border-top:1px solid #475570;background:#17253f;color:#fff}
+    #say,#open{padding:13px clamp(15px,2.3vw,32px);font-size:clamp(17px,2vw,23px);line-height:1.25;letter-spacing:-.02em}
+    #say{display:grid;align-content:center}
+    #whenLabel,#how{display:block;font-size:13px;letter-spacing:.08em;font-weight:700;margin-bottom:4px}
+    #whenLabel{color:#acccff}
+    #open{display:flex;color:#fff;border:0;border-radius:0;text-align:left;align-items:center;gap:16px;background:#2246d1;font-weight:600;min-height:94px}
+    #command[data-kind=effect] #open,#command[data-kind=demo] #open{background:#ffcc4c;color:#1c1607}
+    #command[data-kind=effect] #whenLabel,#command[data-kind=demo] #whenLabel{color:#ffda77}
+    #press{align-items:center;justify-content:center;display:flex;flex-shrink:0;min-width:60px;height:55px;background:#0b1633;color:#fff;border:2px solid #f0f5ff;border-radius:8px;font:bold 36px/1 system-ui,sans-serif}
+    #command[data-kind=end]{grid-template-columns:1fr}
+    #open[hidden]{display:none}#open:hover{filter:brightness(1.075)}#open:focus-visible{outline-offset:-4px}
+    #team{padding:8px clamp(12px,2vw,30px)}#team button{padding:6px 10px;font-size:15px}
+    @media(max-width:800px){header .bar{gap:5px}#duration{display:none}#press{font-size:29px;min-width:41px;height:43px}#open{gap:9px}#whenLabel,#how{font-size:11px}}
+    @media(max-height:680px){header{padding:6px 14px}#title{margin-top:4px;font-size:27px}#say,#open{padding:9px 16px;font-size:17px;min-height:69px}#press{min-width:49px;height:46px}#team{padding-block:4px}}
+    @media(max-width:610px){#command{grid-template-columns:1fr}#say,#open{padding:8px 14px;font-size:17px;min-height:0}#how,#whenLabel{font-size:11px}#press{font-size:29px;min-width:42px;height:40px}#mode{display:none}#title{font-size:22px}#position{font-size:14px}#chrono{font-size:18px}#team{gap:4px;padding:5px 9px}#team button,header button{font-size:13px;padding:5px 7px}#body{font-size:20px}#team .spacer{display:none}}
+
+    .labels{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    #readMore{display:inline-block;padding:2px 8px 3px;border:1px solid #adcbff;color:white;font-size:14px;line-height:1.1;background:#19396b;border-radius:4px;white-space:nowrap}
+    #readMore[hidden]{display:none}
+    .action-mark{display:inline-block;vertical-align:.07em;margin-left:.18em;padding:.15em .48em .19em .18em;white-space:nowrap;background:#ffce50;color:#141823;border-radius:.26em;font:750 .78em/1.25 system-ui,sans-serif;letter-spacing:.012em}
+    .action-mark.change-slide{background:#b4d1ff;color:#081b42}
+    #body[data-view=stage] #story p.lastLine {margin-bottom:.55em}
+    #story p .beat{font-size:.76em}
+    #story .hand-off {margin-block:1em;color:#c0d6ff;padding-left:.75em;border-left:3px solid #8eb3ff}
+
+    #story .beat{margin:.8em 0 .2em}
+    #story p{margin:0 0 .72em}
+    @media(max-width:800px){#readMore{font-size:12px;padding:2px 4px}}
+    @media(max-width:610px){#how{font-size:11px}#readMore{font-size:12px}}
     </style>
     <body><header><div class="bar"><span id="mode"></span><span id="position"></span><span id="duration"></span><div class="spacer"></div><span id="chrono">00:00</span>
     <button id="toggle">Iniciar</button><button id="reset">Zerar</button><button id="less">A−</button><button id="more">A+</button></div><h1 id="title"></h1></header>
     <main id="body"></main>
-    <footer><div class="bar">A seguir <strong id="next"></strong><button id="demo" hidden></button><button id="back">Anterior</button><button id="open">Avançar</button></div><div class="bar" id="team"></div></footer>
+    <footer>
+      <div id="command" aria-live="polite" aria-atomic="true" hidden>
+        <div id="say"><div class="labels"><strong id="whenLabel"></strong><strong id="readMore" hidden>↓ Continue lendo</strong></div><span id="when"></span></div>
+        <button id="open" type="button"><kbd id="press"></kbd><span><strong id="how"></strong><span id="what"></span></span></button>
+      </div>
+      <div class="bar" id="team"><button id="back">Anterior</button><button id="full" hidden>Fala completa</button><button id="faq" hidden>Perguntas extras</button><button id="demo" hidden></button>
+      <span id="legacy" hidden>A seguir <strong id="next"></strong> <button id="forward">Avançar</button></span><span class="spacer"></span></div></footer>
     <dialog id="setup"><div class="bar"><strong>Preparação local</strong><span class="spacer"></span><button id="close">Fechar</button></div>
     <h3>Troca de voz</h3>
     <p>Na janela da apresentação ou aqui, use 1, 2 ou 3 para exibir uma vinheta. A tecla 0 oculta a vinheta. A troca manual continua disponível em qualquer tela.</p>
@@ -418,15 +559,26 @@
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
     <h3>Roteiro</h3><p>Para substituir as falas nesta sessão, carregue suas notas em JSON. Ao atualizar os slides, o navegador volta à versão original.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
-    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. D alterna os cenários nas duas demonstrações. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
+    <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. Nas demonstrações, D troca o cenário. Clique no botão colorido ou use a tecla indicada depois de dizer a frase. A seta para a direita sai da demonstração. Fala completa exibe as outras etapas do slide. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
     const d=q=>$(q,doc), bind=(q,fn)=>d(q).onclick=()=>{fn();d(q).blur()};
-    const setSize=delta=>{scale=Math.max(18,Math.min(46,scale+delta));d('#body').style.fontSize=scale+'px'};
+    const setSize=delta=>{scale=Math.max(18,Math.min(46,scale+delta));fitReader(doc)};
+    panel.addEventListener('resize',()=>fitReader(doc));
     setSize(0);
     bind('#less',()=>setSize(-2));bind('#more',()=>setSize(2));
     bind('#toggle',()=>updateTimer('switch'));bind('#reset',()=>updateTimer('reset'));
-    bind('#back',()=>Reveal.prev());bind('#open',()=>Reveal.next());
+    bind('#back',()=>Reveal.prev());
+    bind('#forward',()=>Reveal.next());
+    bind('#open',()=>d('#command').dataset.kind==='demo'?cycleDemo():Reveal.next());
+    bind('#full',()=>{fullSlide=!fullSlide;activeBeat=-1;refresh()});
+    let savedScroll=0;
+    bind('#faq',()=>{
+      const faq=d('#questions'), root=d('#body');
+      if(!faq)return;
+      if(faq.open){faq.open=false;root.scrollTop=savedScroll;d('#faq').textContent='Perguntas extras'}
+      else{savedScroll=root.scrollTop;faq.open=true;root.scrollTop+=faq.getBoundingClientRect().top-root.getBoundingClientRect().top-15;d('#faq').textContent='Voltar à conversa'}
+    });
     bind('#demo',cycleDemo);
     slides.forEach((s,i)=>d('#jump').add(new panel.Option(pad(i+1)+'  '+s.dataset.title,i)));
     d('#jump').onchange=e=>{Reveal.slide(+e.target.value);refresh(true)};
@@ -483,7 +635,41 @@
   // Uma passagem de voz acompanha a própria navegação, sem temporizador de slide.
   // Os morphs de objetos continuam a cargo do Reveal.
   const movements = new Set();
+  // O tempo da abertura nunca governa a navegação. Um novo avanço a interrompe.
+  let stopIntro=null, generation=0;
+  function finishIntro(){
+    generation++;
+    stopIntro?.();
+    stopIntro=null;
+    $('#olivia').classList.remove('intro-pending');
+  }
+  function openOlivia(scene,previous){
+    if(scene.id!=='olivia' || (previous && previous.id!=='modelo') || !window.OliviaScene?.play
+      || reduced || isReceiver || Reveal.isOverview() || progress(scene)>0)return;
+    const img=$('.brand-story img',scene);
+    if(!img)return;
+    const key=++generation;
+    const begin=()=>{
+      if(key!==generation)return;
+      scene.classList.remove('intro-pending');
+      if(reduced || Reveal.isOverview() || Reveal.getCurrentSlide()!==scene || progress(scene)>0)return;
+      stopIntro=window.OliviaScene.play(scene,previous)||null;
+      if(stopIntro){
+        const appear=[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}];
+        play($('.brand-story>div',scene),appear,300,1570);
+        play($('.olivia-facts',scene),appear,270,1600);
+      }
+    };
+    if(img.complete && img.naturalWidth && document.fonts.status==='loaded')begin();
+    else{
+      scene.classList.add('intro-pending');
+      Promise.all([img.decode(),document.fonts.ready]).then(begin).catch(()=>{
+        if(generation===key)finishIntro();
+      });
+    }
+  }
   function settle(){
+    finishIntro();
     for (const animation of movements) animation.cancel();
     movements.clear();
   }
@@ -497,11 +683,12 @@
     settle();
     const bg=getComputedStyle(current).getPropertyValue('--bg').trim();
     document.body.style.setProperty('--matte',bg);
+    openOlivia(current,previous);
     if(!previous || reduced || isReceiver || Reveal.isOverview())return;
     const forward=slides.indexOf(current)===slides.indexOf(previous)+1;
     if(forward && current.dataset.entry){
-      const final=current.id==='perguntas';
-      const origin={conceito:'74% 48%',abordagem:'16% 51%',conclusao:'88% 14%',perguntas:'44% 50%'}[current.id];
+      const final=current.id==='obrigado';
+      const origin={conceito:'74% 48%',abordagem:'16% 51%',conclusao:'88% 14%',obrigado:'80% 43%'}[current.id];
       const wash=$('.wash',current);
       // O campo nasce no centro do objeto compartilhado com o slide anterior.
       const from=getComputedStyle(previous).getPropertyValue('--bg').trim();
@@ -516,12 +703,13 @@
       if(final)$$('.voices>div',current).forEach((el,i)=>
         play(el,[{opacity:0,translate:'-42px 0'},{opacity:1,translate:'0 0'}],510,670+i*105));
       play($('.chapter',current),[{opacity:0,scale:'.68'},{opacity:1,scale:'1'}],490,320);
-      play($('.last-q svg',current),[{rotate:'-50deg',scale:'.56'},{rotate:'0deg',scale:'1'}],950);
+
     }else if(current.id==='chamada' && forward){
       play($('.product img',current),[{opacity:0,translate:'105px 15px',rotate:'15deg',scale:'.88'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],810,45);
     }
   }
   function traceFragment(event){
+    if(Reveal.getCurrentSlide().id==='olivia')settle();
     if(reduced || isReceiver || Reveal.isOverview())return;
     for(const item of event.fragments || [event.fragment]){
       for(const [i,line] of $$('path:is(.wire,.curve,.mark)',item).entries()){
@@ -540,6 +728,11 @@
         measure:node=>node.getBoundingClientRect(),
         styles:['background-color','border-color','border-radius','color']
       };
+      if(id==='olivia-nome'){
+        options.styles=[];
+        options.duration=.74;
+        options.easing='cubic-bezier(.54,0,.19,1)';
+      }
       if (['agent-hub','review-dial','return','orbit'].includes(id)) options.styles=[];
       // O ID se move antes da assinatura crescer para não cruzar o nome da função.
       if (['order-key','operation','end'].includes(id)) {
@@ -578,7 +771,7 @@
     refresh();
     document.fonts.ready.then(()=>positionLine());
     Reveal.on('resize',()=>positionLine());
-    Reveal.on('fragmentshown',()=>refresh());Reveal.on('fragmenthidden',()=>refresh());
+    Reveal.on('fragmentshown',()=>refresh());Reveal.on('fragmenthidden',()=>{if(Reveal.getCurrentSlide().id==='olivia')settle();refresh()});
     window.addEventListener('beforeprint',()=>{settle();switchVoice(-1);swap(0,false);showReturn(0);showTest(3);showPolicy(3)});
     window.addEventListener('afterprint',()=>{showTest();showPolicy()});
   });

@@ -44,3 +44,10 @@ test('No palco, a proposta para E12 é a mesma nos quatro estados da demonstraç
   const {testarEntrega} = require('../exemplos/compensacao.js');
   assert.deepEqual([0,1,2,3].map(testarEntrega),['REVISAR','DISPENSADA','AUTORIZADA','REPETIDO']);
 });
+
+test('Os quatro testes do slide 19 variam um fato por vez, mesmo ao voltar',()=>{
+  const {compararEntrega} = require('../exemplos/compensacao.js');
+  const expected=['AUTORIZADA','AUTORIZADA','DISPENSADA','NEGAR','REPETIDO'];
+  for(const i of [0,1,2,3,4,3,2,1,0,4,1,2,0])assert.equal(compararEntrega(i),expected[i]);
+  assert.throws(()=>compararEntrega(5),RangeError);
+});

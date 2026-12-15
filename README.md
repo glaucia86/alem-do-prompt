@@ -2,9 +2,9 @@
 
 **Como Ontologias, Contexto e Processos Transformam LLMs em IA Corporativa**
 
-Tech Leads Club, 17 de dezembro de 2026. Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco. São 35 minutos de palestra e 10 minutos de perguntas.
+Tech Leads Club, 17 de dezembro de 2026. Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco. São 40 minutos de fala e 5 minutos de margem.
 
-**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 26 slides](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Testes e referências](GUIA.md)**
+**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 30 slides](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Testes e referências](GUIA.md)**
 
 **O que um agente de IA precisa saber antes de agir?** A chamada de reembolso passa na validação de tipos e aponta para quem atendeu o pedido. A venda identifica outra pessoa como compradora. O caso seguinte exige conciliar CRM, Faturamento, Suporte e Contratos para saber a quem cabe uma compensação e se ela ainda é devida.
 
@@ -31,10 +31,10 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 | [00:00–06:00](https://glaucia86.github.io/alem-do-prompt/#/inicio) | 1–5 | Glaucia Lemos | O JSON válido, o papel errado, RAG e o teste de texto para SQL |
 | [06:00–14:00](https://glaucia86.github.io/alem-do-prompt/#/cliente) | 6–10 | Glaucia Lemos | Cliente em quatro sistemas, ontologia, grafo, contexto e arquitetura |
 | [14:00–26:00](https://glaucia86.github.io/alem-do-prompt/#/abordagem) | 11–19 | Pedro Mello | Loop, interceptação, contrato, estados, idempotência, retorno e testes |
-| [26:00–35:00](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 20–25 | Alexandre Nascimento | Quando formalizar, grafo virtual, MCP, Olív-IA, deploy e teste final |
-| [35:00–45:00](https://glaucia86.github.io/alem-do-prompt/#/perguntas) | 26 | Os três | Perguntas e discussão de um exemplo da plateia |
+| [26:00–35:00](https://glaucia86.github.io/alem-do-prompt/#/conclusao) | 20–25 | Alexandre Nascimento | Quando formalizar, grafo virtual, MCP, custo de um atraso, deploy e reembolso |
+| [35:00–40:00](https://glaucia86.github.io/alem-do-prompt/#/modelo) | 26–30 | Alexandre Nascimento | RAG, Olív-IA, contas a pagar, contato e agradecimento |
 
-As passagens de voz acompanham a seta para a direita. No fim da arquitetura, o círculo do agente abre a parte de Pedro. Na saída da tabela de testes, o indicador de página abre a conclusão de Alexandre. Depois do último teste do pedido 42, o Q volta com os três palestrantes. Use **M** para voltar a qualquer trecho. O movimento pode ser reduzido nas preferências de acessibilidade do sistema.
+As passagens de voz acompanham a seta para a direita. No fim da arquitetura, o círculo do agente abre a parte de Pedro. Depois dos quatro testes da multa, o indicador de página abre a parte do Alexandre. No fechamento, a Olív-IA aparece no exemplo de contas a pagar. O QR code de contato permanece na tela durante o agradecimento. Use **M** para voltar a qualquer trecho. O movimento pode ser reduzido nas preferências de acessibilidade do sistema.
 
 O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) reúne as prévias, os horários e os links para cada slide.
 
@@ -46,6 +46,7 @@ Os diagramas vetoriais em SVG acompanham os avanços da apresentação. Nas sequ
 - A partir da [arquitetura](https://glaucia86.github.io/alem-do-prompt/#/camadas), acompanhe a passagem para o Pedro e o [ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop). A cada avanço, compare a linha de código destacada com a etapa do ciclo.
 - No [slide 14](https://glaucia86.github.io/alem-do-prompt/#/api), localize `pedido: 42`. Avance uma vez para o [slide 15](https://glaucia86.github.io/alem-do-prompt/#/contrato). O agente mantém o ID do pedido e o serviço consulta a venda para obter o destinatário e o valor.
 - Da [máquina de estados](https://glaucia86.github.io/alem-do-prompt/#/estados) até a [segunda tentativa de crédito](https://glaucia86.github.io/alem-do-prompt/#/repeticao), observe quando a carteira confirma o lançamento. No slide 17, pressione **R** para ver todas as etapas e novamente para reiniciar.
+- Do [slide 26](https://glaucia86.github.io/alem-do-prompt/#/modelo) para o [27](https://glaucia86.github.io/alem-do-prompt/#/olivia), a imagem da Olív-IA entra automaticamente. A seta seguinte mostra *Token Free*. A [abertura](js/abertura.js) usa Three.js e respeita a preferência de movimento reduzido.
 
 ## Reproduzir a decisão
 
@@ -94,7 +95,7 @@ O apêndice técnico separa a [ontologia](exemplos/ontologia.ttl) e os [fatos](e
 
 ## Conduzir a apresentação
 
-Pressione **S** durante a apresentação para abrir uma segunda janela com as falas dos 26 slides, orientações de palco, tempos, transições e respostas para o debate. O destaque acompanha os avanços e a tecla **D** nas demonstrações. Qualquer visitante pode acessar o roteiro aprovado. A projeção e o mapa público continuam sem as falas.
+Pressione **S** durante a apresentação para abrir uma segunda janela com as falas dos 30 slides, orientações de palco, tempos, transições e respostas extras para consulta. O destaque acompanha os avanços e a tecla **D** nas demonstrações. Qualquer visitante pode acessar o [roteiro aprovado](js/falas.js). O painel marca a frase em que você deve avançar. A seção **Apoio para o ensaio** traz explicações extras para consulta. A projeção e o mapa público continuam sem as falas.
 
 **Compartilhe somente a janela dos slides.** Se a segunda janela não abrir, permita pop-ups para o site e pressione **S** novamente. As setas horizontais movem os slides e as etapas dos diagramas. No leitor, as setas verticais rolam a fala e **A−** e **A+** ajustam o tamanho da fonte. O cronômetro muda de cor ao atingir o horário previsto para a troca de slide.
 
@@ -106,10 +107,10 @@ Pressione **S** durante a apresentação para abrir uma segunda janela com as fa
 | 0 | Ocultar a vinheta |
 | R | Mostrar ou reiniciar o diagrama no slide 17 |
 | D | Alternar cenários nos slides 13 e 18 |
-| ← e → | Percorrer os diagramas e os testes dos slides 16 e 25 |
+| ← e → | Percorrer os diagramas e os testes dos slides 16, 19 e 25 |
 | Shift + S | Abrir a janela nativa do Reveal.js quando servido por HTTP |
 
-Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Os slides 24 e 26 mostram os três participantes juntos. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase e os dois retratos coletivos.
+Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Os slides 24 e 30 mostram os três participantes juntos. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase e os dois retratos coletivos.
 
 Para gerar a edição pública offline, execute `npm run build:palco`. O resultado fica em `local/Alem-do-Prompt.publico.html`. Para ensaiar com notas próprias, use **Configurar** no painel ou execute `npm run build:palco -- /caminho/externo/notas.json`. O arquivo `local/Alem-do-Prompt.palco.html` contém as notas e deve ficar fora da publicação.
 
@@ -125,7 +126,7 @@ O caso adapta uma discussão de Frank Coyle sobre um agente que confunde o compr
 - [Wang et al., Ontology Based Context Modeling and Reasoning Using OWL](https://doi.org/10.1109/PERCOMW.2004.1276898) e [W3C, OWL 2](https://www.w3.org/TR/owl-overview/).
 - W3C sobre [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/), [RDF Schema](https://www.w3.org/TR/rdf-schema/), [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/) e [SHACL](https://www.w3.org/TR/shacl/).
 - [SQLite UPSERT](https://www.sqlite.org/lang_upsert.html) e [AWS Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) sobre operações idempotentes.
-- [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. O fone vermelho e prata é uma ilustração gerada para o exemplo fictício do pedido 42. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/).
+- [Qwantyco](https://www.qwantyco.com/) fornece a apresentação pública da Olív-IA e a marca. A página [IA corporativa personalizada](https://qwantyco.com/ia-corporativa-personalizada/) descreve o exemplo de contas a pagar e o processo de implantação. As imagens dos slides 27 e 29 vêm do site oficial. O QR code abre o [formulário de contato](https://qwantyco.com/contato/). O fone vermelho e prata é uma ilustração gerada para o exemplo fictício do pedido 42. Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/).
 - [Reveal.js](https://github.com/hakimel/reveal.js/releases/tag/6.0.2) sob [licença MIT](vendor/reveal/LICENSE). Fontes [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt), [IBM Plex Sans](assets/fonts/IBMPlexSans-OFL.txt) e [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) sob a SIL Open Font License. As marcas e os retratos pertencem a seus respectivos titulares.
 
 ## Conferência visual
