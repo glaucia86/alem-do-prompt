@@ -40,7 +40,7 @@ test('Os diagramas vetoriais têm descrição, sem depender de imagens rasteriza
 test('Os morphs mantêm a referência visual entre telas vizinhas', () => {
   for (const [first, next, key] of [
     ['inicio','conceito','orbit'],['chamada','busca','phone'],
-    ['revisao','perguntas','return'],['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
+    ['revisao','perguntas','return'],['ontologia','grafo','contract'],['ontologia','grafo','branch'],['camadas','abordagem','agent-hub'],
     ['abordagem','loop','agent-hub'],['api','contrato','order-key'],
     ['estados','repeticao','wallet']
   ]) {
@@ -111,4 +111,23 @@ test('Os nomes e os tempos do mapa acompanham a divisão de palco',()=>{
       }
     }
   }
+});
+
+test('As três aberturas mantêm a identidade azul e o retrato de cada pessoa', () => {
+  const openings = [...html.matchAll(/<section id="([^"]+)"[^>]*data-tone="chapter"[^>]*>/g)];
+  assert.deepEqual(openings.map(m => m[1]), ['conceito','abordagem','conclusao']);
+  for(const [,id] of openings) {
+    const {content} = slides.find(s => s.id === id);
+    assert.match(content, /class="lens"/);
+    assert.match(content, /class="portrait"/);
+  }
+});
+
+test('O fone mantém o mesmo PNG com canal alfa nas três aparições', () => {
+  const path = 'assets/images/foneprata.png';
+  const png = readFileSync(join(root, path));
+  assert.equal(png.toString('ascii', 1, 4), 'PNG');
+  assert.equal(png[25], 6, 'RGBA');
+  assert.deepEqual(slides.filter(s => s.content.includes(path)).map(s => s.id),
+    ['chamada', 'busca', 'revisao']);
 });

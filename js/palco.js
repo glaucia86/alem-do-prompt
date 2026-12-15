@@ -503,8 +503,8 @@
       play($('.etch',current),[{opacity:0,transform:'scale(.64) rotate(-18deg)'},{opacity:1,transform:'none'}],1080,125);
       play($('h2',current),[{clipPath:'inset(0 0 100% 0)',translate:'0 50px'},{clipPath:'inset(0 0 -12% 0)',translate:'0 0'}],590,current.id==='abordagem'?525:405);
       play($('.question',current),[{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],520,610);
-      const speakers=$$(final?'.voices>div':'.persona>*',current);
-      speakers.forEach((el,i)=>play(el,[{opacity:0,translate:'-42px 0'},{opacity:1,translate:'0 0'}],510,670+i*105));
+      if(final)$$('.voices>div',current).forEach((el,i)=>
+        play(el,[{opacity:0,translate:'-42px 0'},{opacity:1,translate:'0 0'}],510,670+i*105));
       play($('.chapter',current),[{opacity:0,scale:'.68'},{opacity:1,scale:'1'}],490,320);
       play($('.last-q svg',current),[{rotate:'-50deg',scale:'.56'},{rotate:'0deg',scale:'1'}],950);
     }else if(current.id==='chamada' && forward){
