@@ -49,7 +49,7 @@
   <div class="face">
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Conceito</h2>
-    <p class="question">O que o agente precisa saber antes de agir?</p></div>
+    <p class="question">Quem deve receber o reembolso?</p></div>
     <div class="persona"><div class="lens"><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div></div><div><strong>Glaucia Lemos</strong><span>AI Solutions Engineer · Qwantyco</span></div></div>
     <div class="disc" data-id="orbit">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="24.0" class="hot"/></g></g></svg>
@@ -77,9 +77,9 @@
   </div>
 </section>
 
-<section id="busca" data-seconds="90" class="scene" data-title="O que faltou ao agente?" data-auto-animate data-auto-animate-id="order" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
+<section id="busca" data-seconds="90" class="scene" data-title="O que é RAG?" data-auto-animate data-auto-animate-id="order" data-auto-animate-duration="0.86" data-auto-animate-easing="cubic-bezier(.6,0,.2,1)">
   <div class="face">
-    <h2>O que faltou ao RAG?</h2>
+    <h2>RAG usa a busca para orientar a resposta</h2>
     <div class="main"><div class="split lookup">
     <div><p class="kicker">Política</p><p class="claim">“Crédito para quem comprou.”</p>
     <p class="kicker">Suporte</p><p class="claim">“Bruno registrou a devolução.”</p></div>
@@ -116,7 +116,7 @@
 <section id="ontologia" data-seconds="110" data-tone="paper" class="concept" data-title="O que é uma ontologia?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2>O que é uma <em>ontologia</em>?</h2>
-    <p class="lead">Um modelo que define conceitos, relações e o que podemos inferir.</p>
+    <p class="lead">Um modelo que define conceitos, relações e regras de inferência.</p>
     <div class="diagram-stage model">
       <svg viewBox="0 0 1280 383" role="img" aria-label="Neste modelo, se um contrato cobre uma filial, inferimos que ela é beneficiária daquele contrato.">
         <path class="wire" d="M337 157 C495 65 785 65 943 157 M916 159 L943 157 L932 133"/>
@@ -132,15 +132,15 @@
     </div>
     <div class="claim takeaway">
       <p class="ask-model">E se o contrato só mencionar a filial?</p>
-      <p class="fragment" data-fragment-index="0">O agente precisa confirmar a <em>cobertura</em>.</p>
+      <p class="fragment" data-fragment-index="0">Só a menção não comprova a <em>cobertura</em>.</p>
     </div>
   </div>
 </section>
 
 <section id="grafo" data-seconds="85" data-tone="paper" class="graph" data-title="O que é um grafo de conhecimento?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
-    <h2><em>Grafo</em> de conhecimento</h2>
-    <p class="lead">Cada nó identifica uma entidade. Cada seta registra uma relação.</p>
+    <h2>O que é um <em>grafo</em> de conhecimento?</h2>
+    <p class="lead">Nós representam entidades. Arestas descrevem relações.</p>
     <div class="diagram-stage facts">
       <svg viewBox="0 0 1280 434" role="img" aria-label="O Grupo Ipê inclui a Filial Sul. Luísa representa a filial. O contrato C9 cobre essa filial.">
         <text class="name" x="194" y="76">Grupo Ipê</text>
@@ -171,11 +171,11 @@
   </div>
 </section>
 
-<section id="semantica" data-seconds="90" data-tone="paper" class="scene" data-title="Por que o agente precisa de contexto?">
+<section id="semantica" data-seconds="90" data-tone="paper" class="scene" data-title="O que é uma ontologia de contexto?">
   <div class="face">
-    <h2>O agente pode pedir o crédito?</h2>
-    <div class="split meaning"><div><h3>Semântica</h3><p>O que significa “cobre”?</p><p class="claim"><em>F2 é beneficiária de C9.</em></p></div>
-    <div class="fragment" data-fragment-index="0"><h3>Ontologia de contexto</h3><p>Modela as condições da decisão.</p>
+    <h2>O que é uma ontologia de contexto?</h2>
+    <div class="split meaning"><div><h3>Semântica</h3><p>Significado de “cobre”</p><p class="claim"><em>F2 é beneficiária de C9.</em></p></div>
+    <div class="fragment" data-fragment-index="0"><h3>Ontologia de contexto</h3><p>Modela as condições de uma decisão.</p>
     <div class="fragment" data-fragment-index="1"><div class="diagram-stage ">
     <svg viewBox="0 0 595 165" role="img" aria-label="Entrega E12 dentro da vigência prevista">
     <path class="curve" d="M12 94H583"/><path class="wire" d="M80 94H525"/><circle cx="279" cy="94" r="11" fill="var(--accent)"/><text x="280" y="58" class="blue">E12</text><text x="96" y="144" class="hint">Início de A3</text><text x="525" y="144" class="hint">Fim</text>
@@ -192,7 +192,7 @@
     <svg viewBox="0 0 1280 470" role="img" aria-label="O agente propõe e o serviço confere quatro evidências antes de gravar.">
     <text x="672" y="64" class="start">RAG</text><text x="920" y="64" class="start hint">Cláusula vigente</text><path class="curve ink" d="M642 54H606Q588 54 588 72V234"/><g class="fragment stage" data-fragment-index="0"><text x="672" y="184" class="start">Semântica</text><text x="920" y="184" class="start hint">12 dias corridos</text><path class="curve ink" d="M642 174H606Q588 174 588 192V234"/></g><g class="fragment stage" data-fragment-index="1"><text x="672" y="304" class="start">Grafo</text><text x="920" y="304" class="start hint">C9 cobre F2</text><path class="curve ink" d="M642 294H606Q588 294 588 276V234"/></g><g class="fragment stage" data-fragment-index="2"><text x="672" y="424" class="start">Processo</text><text x="920" y="424" class="start hint">Acesso e estado</text><path class="curve ink" d="M642 414H606Q588 414 588 396V234"/></g><path class="wire" d="M200 234H280 M265 222l15 12-15 12"/><rect x="292" y="182" width="246" height="104" class="node "/><text x="415" y="245" class="">Serviço</text><path class="curve" d="M588 234H548l13-10m-13 10 13 10"/>
     </svg><div class="label-node hub" data-id="agent-hub" style="left:6px;top:146px;width:179px;height:176px">Agente</div></div>
-    <p class="claim">O agente propõe. <em>O serviço valida.</em></p>
+    <p class="claim">O agente propõe. <em>O serviço decide.</em></p>
   </div>
 </section>
 
@@ -200,7 +200,7 @@
   <div class="face">
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Abordagem</h2>
-    <p class="question">Onde interromper a ação de um agente de IA?</p></div>
+    <p class="question">Onde bloquear o crédito indevido?</p></div>
     <div class="persona"><div class="lens"><div class="portrait" data-photo="1">PM</div></div><div><strong>Pedro Mello</strong><span>Gerente de Desenvolvimento · Qwantyco</span></div></div>
     <div class="disc" data-id="agent-hub">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="-9.333333333333336" class="hot"/></g></g></svg>
@@ -266,7 +266,7 @@ return revisar()</code></pre>
     <div class="signature">
     <code><span data-id="operation">solicitarReembolso({</span> <span data-id="order-key">pedido: 42</span> <span data-id="end">})</span></code>
     </div>
-    <p class="claim">O serviço valida o acesso e consulta a venda.</p>
+    <p class="claim">Da venda vêm o comprador e o valor.</p>
   </div>
 </section>
 
@@ -284,7 +284,7 @@ return revisar()</code></pre>
 
 <section id="repeticao" data-seconds="105" data-tone="paper" class="diagram" data-title="E se o crédito já tiver sido lançado?" data-auto-animate data-auto-animate-id="credit" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
-    <h2>O pedido 42 já foi creditado?</h2>
+    <h2>Como evitar dois créditos pelo mesmo pedido?</h2>
     <div class="diagram-stage ">
     <svg viewBox="0 0 1280 460" role="img" aria-label="Outro canal lança o crédito antes da tentativa do agente. A carteira recusa a duplicação.">
     <text x="273" y="43" class="hint">LLM</text><text x="550" y="43" class="hint">Aplicação</text><text x="831" y="43" class="hint">Serviço</text><path class="rail" d="M273 86v350"/><path class="rail" d="M550 86v350"/><path class="rail" d="M831 86v350"/><path class="rail" d="M1132 86v350"/><text x="75" y="147" class="hint">10h00</text><path class="wire" d="M550 136H273l16-12m-16 12 16 12"/><text x="414" y="112" class="">Pendente</text><g class="fragment" data-fragment-index="0"><text x="75" y="244" class="hint">10h01</text><text x="425" y="244" class="">Outro canal</text><path class="wire" d="M559 233H1132 M1117 221l15 12-15 12"/><text x="843" y="212" class="blue">Crédito de R$ 100</text></g><g class="fragment" data-fragment-index="1"><text x="75" y="341" class="hint">10h02</text><path class="curve" d="M273 330H550 M535 318l15 12-15 12"/><path class="curve" d="M557 330H831 M816 318l15 12-15 12"/><path class="curve" d="M838 330H1132 M1117 318l15 12-15 12"/><text x="414" y="307" class="">Pedido 42</text><text x="691" y="307" class="">Valida</text><text x="980" y="307" class="">Consulta</text></g><g class="fragment" data-fragment-index="2"><path class="mark" d="M1132 423H550l16-12m-16 12 16 12"/><text x="842" y="399" class="red">REPETIDO</text></g>
@@ -315,7 +315,7 @@ return revisar()</code></pre>
   <div class="face">
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Conclusão</h2>
-    <p class="question">Quando vale formalizar o que o agente precisa saber?</p></div>
+    <p class="question">Quando as equipes precisam de um modelo comum?</p></div>
     <div class="persona"><div class="lens"><div class="portrait" data-photo="2"><img class="close" src="assets/images/alexandre.jpg" alt=""></div></div><div><strong>Alexandre Nascimento</strong><span>CTO · Qwantyco</span></div></div>
     <div class="disc" data-id="review-dial">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="-42.66666666666667" class="hot"/></g></g></svg>
@@ -335,7 +335,7 @@ return revisar()</code></pre>
     <svg viewBox="0 0 616 364" role="img" aria-label="Três áreas precisam identificar a mesma filial.">
     <text x="18" y="81" class="start">CRM</text><path class="curve" d="M209 71H244Q274 71 274 101V184"/><text x="18" y="194" class="start">ERP</text><path class="curve" d="M209 184H244Q274 184 274 184V184"/><text x="18" y="307" class="start">Contratos</text><path class="curve" d="M209 297H244Q274 297 274 267V184"/><path class="wire" d="M274 184H348 M333 172l15 12-15 12"/><rect x="361" y="132" width="244" height="104" class="node active"/><text x="483" y="195" class="">Filial F2</text>
     </svg></div></div></div>
-    <p class="claim">Onde as áreas divergem?</p>
+    <p class="claim">A fatura define a beneficiária?</p>
   </div>
 </section>
 
@@ -347,7 +347,7 @@ return revisar()</code></pre>
     <svg viewBox="0 0 1280 440" role="img" aria-label="A ferramenta associa fatos materializados a consultas feitas na origem.">
     <rect x="5" y="167" width="188" height="104" class="node "/><text x="99" y="230" class="">Agente</text><path class="wire" d="M205 219H397 M382 207l15 12-15 12"/><text x="302" y="195" class="hint">MCP</text><rect x="409" y="151" width="312" height="136" class="node active"/><text x="565" y="215" class="">Serviço</text><text x="565" y="251" class="hint">Grafo virtual</text><g class="fragment stage" data-fragment-index="0"><path class="wire" d="M730 219H780Q814 219 814 185V107Q814 77 844 77H873M814 185V330Q814 360 844 360H873"/><path class="wire" d="M858 65l15 12-15 12 M858 348l15 12-15 12"/><rect x="891" y="13" width="381" height="128" class="node "/><text x="1081" y="73" class="">Cópia versionada</text><text x="1081" y="109" class="hint">Grupo e filial</text><rect x="891" y="296" width="381" height="128" class="node "/><text x="1081" y="356" class="">Na origem</text><text x="1081" y="392" class="hint">Assinatura e crédito</text></g>
     </svg></div>
-    <p class="fragment claim" data-fragment-index="1">No PR, teste o vínculo contrato–filial.</p>
+    <p class="fragment claim" data-fragment-index="1">A cobertura vem do contrato.</p>
   </div>
 </section>
 
@@ -358,7 +358,7 @@ return revisar()</code></pre>
     <p class="ask">Que despesa o agente pode confirmar?</p>
     <div class="split cost"><div class="fragment" data-fragment-index="0"><h3>Quanto custou<br>o atraso?</h3><p class="caption">E12 fictícia · 12 dias<br>Multa dispensada</p></div>
     <div class="fragment" data-fragment-index="1"><span class="hero-stat">R$ 800</span><p class="claim">Cotação de frete</p></div></div>
-    <p class="fragment claim" data-fragment-index="2">Falta confirmar a despesa.</p>
+    <p class="fragment claim" data-fragment-index="2">A cotação não comprova a despesa.</p>
   </div>
 </section>
 
@@ -412,7 +412,7 @@ return revisar()</code></pre>
 <script src="vendor/reveal/notes.js"></script>
 <script src="exemplos/compensacao.js?v=0cf94e6d18"></script>
 <script src="js/decisao.js?v=66e5105ff4"></script>
-<script src="js/mapa.js?v=0015d08b99"></script>
-<script src="js/palco.js?v=b3198b46c0"></script>
+<script src="js/mapa.js?v=ee9d788ffb"></script>
+<script src="js/palco.js?v=44f0f1e0ad"></script>
 </body>
 </html>

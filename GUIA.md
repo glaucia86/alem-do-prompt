@@ -1,6 +1,6 @@
 # O primeiro teste para uma ferramenta de IA
 
-[Ver os slides](https://glaucia86.github.io/alem-do-prompt/) · [Consultar o mapa e as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1) · [Executar o teste do pedido 42](https://glaucia86.github.io/alem-do-prompt/#/revisao)
+[Ver os slides](https://glaucia86.github.io/alem-do-prompt/) · [Consultar o mapa dos slides](https://glaucia86.github.io/alem-do-prompt/?mapa=1) · [Executar o teste do pedido 42](https://glaucia86.github.io/alem-do-prompt/#/revisao)
 
 Escolha uma ferramenta que altere um registro. Antes de escrever o teste, complete esta frase com o time.
 

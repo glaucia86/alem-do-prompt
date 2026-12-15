@@ -7,3 +7,7 @@ local/
 roteiro*.json
 *.palco.html
 .env*
+
+# Ensaios locais
+[Rr][Oo][Tt][Ee][Ii][Rr][Oo]*
+*.ensaio.html

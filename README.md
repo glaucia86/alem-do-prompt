@@ -4,7 +4,7 @@
 
 Tech Leads Club, 17 de dezembro de 2026. Glaucia Lemos, Pedro Mello e Alexandre Nascimento, da Qwantyco. São 35 minutos de palestra e 10 minutos de perguntas.
 
-**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 26 slides com as falas](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Testes e referências](GUIA.md)**
+**[Abrir os slides](https://glaucia86.github.io/alem-do-prompt/)** · **[Mapa dos 26 slides](https://glaucia86.github.io/alem-do-prompt/?mapa=1)** · **[Testes e referências](GUIA.md)**
 
 **O que um agente de IA precisa saber antes de agir?** A chamada de reembolso passa na validação de tipos e aponta para quem atendeu o pedido. A venda identifica outra pessoa como compradora. O caso seguinte exige conciliar CRM, Faturamento, Suporte e Contratos para saber a quem cabe uma compensação e se ela ainda é devida.
 
@@ -36,7 +36,7 @@ Abra [a apresentação local](http://127.0.0.1:4173/). Use as setas para avança
 
 As passagens de voz acompanham a seta para a direita. No fim da arquitetura, o círculo do agente abre a parte de Pedro. Na saída da tabela de testes, o indicador de página abre a conclusão de Alexandre. Depois do último teste do pedido 42, o Q volta com os três palestrantes. Use **M** para voltar a qualquer trecho. O movimento pode ser reduzido nas preferências de acessibilidade do sistema.
 
-O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) permite percorrer as prévias, ler a fala de cada slide, conferir os tempos, consultar as transições e abrir o apoio técnico. O botão **Imprimir** prepara uma cópia de leitura das falas. Para incluir uma seção de apoio na impressão, expanda-a antes de imprimir.
+O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) reúne as prévias, os horários e os links para cada slide.
 
 ### Diagramas e transições
 
@@ -94,7 +94,7 @@ O apêndice técnico separa a [ontologia](exemplos/ontologia.ttl) e os [fatos](e
 
 ## Conduzir a apresentação
 
-Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e pressione **S**. A janela de leitura já traz o roteiro completo dos 26 slides, com o nome de quem fala, o tempo previsto, as passagens e as respostas para perguntas. As notas fazem parte da página e ficam disponíveis para qualquer pessoa com o link, inclusive ao recarregar ou abrir um slide específico.
+Pressione **S** para abrir o painel com título, tempo e controles de navegação. A edição pública inclui apenas os slides e as demonstrações.
 
 **Compartilhe somente a janela dos slides.** Se a segunda janela não abrir, permita pop-ups para o site e pressione **S** novamente. As setas horizontais movem os slides e as etapas dos diagramas. No leitor, as setas verticais rolam a fala e **A−** e **A+** ajustam o tamanho da fonte. O cronômetro muda de cor ao atingir o horário previsto para a troca de slide.
 
@@ -111,7 +111,7 @@ Abra [a apresentação pública](https://glaucia86.github.io/alem-do-prompt/) e 
 
 Em **Configurar**, também é possível associar uma entrada ao slide selecionado e escolher um retrato local. As escolhas ficam na sessão atual. As três aberturas de fase já identificam quem assume a fala. Os slides 24 e 26 mostram os três participantes juntos. Quando falta uma foto, o círculo mostra as iniciais. Selecionar um retrato no leitor também atualiza a abertura da fase e os dois retratos coletivos.
 
-Em **Configurar**, é possível exportar o roteiro em JSON ou experimentar outra versão durante o ensaio. Recarregar a página restaura o roteiro publicado. Para criar uma cópia offline com as mesmas falas, use `npm run build:palco`. Para substituí-las na cópia offline, rode `npm run build:palco -- local/roteiro.json`. O resultado fica em `local/Alem-do-Prompt.palco.html`.
+Para gerar a edição pública offline, execute `npm run build:palco`. O resultado fica em `local/Alem-do-Prompt.publico.html`. Para ensaiar com notas próprias, use **Configurar** no painel ou execute `npm run build:palco -- /caminho/externo/notas.json`. O arquivo `local/Alem-do-Prompt.palco.html` contém as notas e deve ficar fora da publicação.
 
 ## Leituras e créditos
 
