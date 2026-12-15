@@ -12,6 +12,7 @@
     {name:'Pedro Mello',role:'Gerente de Desenvolvimento',initials:'PM',photo:''},
     {name:'Alexandre Nascimento',role:'CTO',initials:'AN',photo:'assets/images/alexandre.jpg',close:true}
   ];
+  // A página pública não contém as notas. Só a cópia de ensaio pode incorporá-las.
   function checkNotes(json){
     if(Array.isArray(json)&&json.length!==slides.length)throw new RangeError('Este arquivo tem '+json.length+' notas. Use o roteiro de '+slides.length+' slides desta edição.');
     if(!Array.isArray(json)||json.some((n,i)=>n.id!==slides[i].id||!Array.isArray(n.body)||!n.body.length||
@@ -20,10 +21,10 @@
     return json;
   }
   const asClock = seconds => pad(Math.floor(seconds/60))+':'+pad(seconds%60);
-  let notes=[];
-  if($('#roteiro'))try{
-    const all=JSON.parse($('#roteiro').textContent);
-    notes=checkNotes(all);
+  let notes;
+  try{
+    const local=$('#roteiro');
+    notes=local ? checkNotes(JSON.parse(local.textContent)) : [];
   }catch(error){
     // Um erro no roteiro não deve interromper a projeção.
     console.error(error);
@@ -68,8 +69,9 @@
     slides.forEach((s,i)=>{
       $('.notes',s)?.remove();
       const n=notes[i];
+      if(!n)return;
       const aside=document.createElement('aside'); aside.className='notes';
-      const lines=n?[n.cue,...n.body,n.next,...(n.support||[])]:[s.dataset.title];
+      const lines=[n.cue,...n.body,n.next,...(n.support||[])];
       aside.innerHTML='<b>'+esc(n?.time||'')+' &nbsp; '+esc(s.dataset.title)+'</b>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('');
       s.append(aside);
     });
@@ -294,7 +296,7 @@
     const d=q=>$(q,doc);
     const shown=progress(s);
     d('#position').textContent=pad(i+1)+' / '+slides.length+(s.querySelector('.fragment')?'    •    '+shown+'/'+new Set($$('.fragment',s).map(el=>el.dataset.fragmentIndex)).size+' destaques':'');
-    d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Roteiro indisponível';
+    d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Painel de apresentação';
     d('#map').disabled=s.classList.contains('phase');
     d('#title').textContent=s.dataset.title;
     const slot=plan[i];
@@ -307,7 +309,7 @@
     d('#jump').value=String(i);
     if(force||noteKey!==s.id){
       noteKey=s.id;
-      const lead=n?esc(n.cue):'Não foi possível ler as notas desta edição. Atualize a página ou abra Configurar para selecionar uma cópia local.';
+      const lead=n?esc(n.cue):'Use as setas para avançar e voltar. O cronômetro marca o tempo de apresentação.';
       const backup=n?.support?.length?'<div class="support"><h2>Para consulta</h2>'+n.support.map(formatParagraph).join('')+'</div>':'';
       d('#body').innerHTML='<div class="cue">'+lead+'</div><div id="story">'+(n?.body||[s.dataset.title]).map(formatParagraph).join('')+'</div>'+
         (n?'<div class="pass">'+esc(n.next)+'</div>':'')+backup;
@@ -407,7 +409,7 @@
     <div class="bar"><select id="jump" aria-label="Ir ao slide"></select><select id="map" aria-label="Vinheta ao entrar no slide"><option value="">Sem vinheta automática</option></select></div>
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
-    <h3>Roteiro</h3><p>A apresentação já inclui as falas completas. Se você carregar outra versão, ela ficará apenas nesta sessão.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
+    <h3>Roteiro</h3><p>Você pode carregar suas próprias notas em JSON. O navegador lê o arquivo apenas nesta sessão.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
     <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. D alterna os cenários nas duas demonstrações. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();
@@ -452,7 +454,7 @@
       try{
         notes=checkNotes(JSON.parse(await e.target.files[0].text()));
         loadNotes();refresh(true);
-        d('#msg').textContent='Roteiro local carregado. Recarregue a apresentação para voltar ao roteiro original.';
+        d('#msg').textContent='Notas carregadas para esta sessão.';
         d('#save').disabled=false;
       }catch(err){
         d('#msg').textContent=err instanceof RangeError?err.message:'Use o roteiro JSON com uma fala por slide na ordem desta edição.';
@@ -464,9 +466,9 @@
     refresh(true);
   }
   swap(0,false);showReturn(0);
-  if(!isReceiver && new URLSearchParams(location.search).get('mapa')==='1' && notes.length && typeof mostrarMapa==='function'){
+  if(!isReceiver && new URLSearchParams(location.search).get('mapa')==='1' && typeof mostrarMapa==='function'){
     showTest(3);showPolicy(3);
-    mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph});
+    mostrarMapa({slides,notes,plan,asClock,pad,esc,formatParagraph});
     return;
   }
   if(!isReceiver)window.addEventListener('keydown',key,true);

@@ -1,5 +1,10 @@
 /* Renderiza a versão de leitura com a mesma fonte de dados e o mesmo HTML do palco. */
-function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
+function mostrarMapa({slides,notes,plan,asClock,pad,esc,formatParagraph}) {
+  const ensaio=notes.length>0;
+  if(!ensaio)notes=slides.map((s,i)=>({
+    id:s.id,title:s.dataset.title,start:plan[i].start,seconds:Number(s.dataset.seconds),
+    time:Number(s.dataset.seconds)+' s'
+  }));
   document.title='Mapa da palestra · Além do Prompt';
   document.documentElement.className='mapa';
   // Desativar o CSS de projeção do Reveal preserva a tipografia do tema nas prévias.
@@ -69,6 +74,17 @@ function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
     }`;
   document.head.append(css);
   const schedule=[[0,5,'Glaucia Lemos','O erro semântico'],[5,10,'Glaucia Lemos','Da loja ao contrato'],[10,19,'Pedro Mello','Engenharia do agente'],[19,25,'Alexandre Nascimento','Arquitetura e adoção'],[25,26,'Os três','Perguntas']];
+  if(!ensaio){
+    for(const [first,last,speaker] of schedule){
+      for(let i=first;i<last;i++)notes[i].speaker=speaker;
+    }
+    css.textContent+=`
+      .mapa article{display:block;max-width:960px;margin:auto}
+      .mapa .left{position:static}
+      .mapa .open-slide{display:inline-block;margin-top:16px}
+      @media print{.mapa .preview{display:block}.mapa article{break-inside:avoid}}
+    `;
+  }
   const entries=schedule.map(([first,last,speaker,topic])=>
     '<a href="#slide-'+notes[first].id+'"><span class="meta">'+asClock(notes[first].start)+'–'+asClock(notes[last-1].start+notes[last-1].seconds)+'</span><b>'+topic+'</b>'+speaker+'</a>').join('');
   const url=new URL(location.href);
@@ -86,10 +102,10 @@ function mostrarMapa({slides,notes,asClock,pad,esc,formatParagraph}) {
     article.innerHTML='<div class="left"><div class="meta">'+pad(i+1)+' / '+slides.length+' &nbsp; · &nbsp; '+asClock(n.start)+'–'+asClock(n.start+n.seconds)+' &nbsp; · &nbsp; '+esc(n.time)+'</div>'+
       '<h2>'+esc(n.title)+'</h2><span class="personName">'+esc(n.speaker)+'</span>'+
       '<div class="preview reveal" inert aria-hidden="true"><div class="slides"></div></div>'+
-      '<p class="visual">'+esc(n.visual)+'</p><a class="open-slide" href="'+link+'" target="_blank" rel="noopener">Abrir slide '+pad(i+1)+'</a></div>'+
-      '<div class="words"><h3 class="heading">Condução</h3><p class="cue">'+esc(n.cue)+'</p><h3 class="heading">'+(n.id==='perguntas'?'Perguntas e respostas sugeridas':'Fala sugerida')+'</h3>'+
+      (ensaio?'<p class="visual">'+esc(n.visual)+'</p>':'')+'<a class="open-slide" href="'+link+'" target="_blank" rel="noopener">Abrir slide '+pad(i+1)+'</a></div>'+
+      (ensaio?'<div class="words"><h3 class="heading">Condução</h3><p class="cue">'+esc(n.cue)+'</p><h3 class="heading">'+(n.id==='perguntas'?'Perguntas e respostas sugeridas':'Fala sugerida')+'</h3>'+
       n.body.map(formatParagraph).join('')+'<h3 class="heading">'+(n.id==='perguntas'?'Fechamento':'Transição')+'</h3><p class="pass">'+esc(n.next)+'</p>'+
-      '<details><summary>Apoio técnico e alternativas</summary>'+n.support.map(formatParagraph).join('')+'</details></div>';
+      '<details><summary>Apoio técnico e alternativas</summary>'+n.support.map(formatParagraph).join('')+'</details></div>':'');
     s.querySelectorAll('.notes,.tag').forEach(el=>el.remove());
     s.querySelectorAll('.fragment').forEach(el=>el.classList.add('visible'));
     s.querySelectorAll('.walk span').forEach(line=>line.className='');

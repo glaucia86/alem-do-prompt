@@ -62,54 +62,52 @@ test('Os morphs mantêm a referência visual entre telas vizinhas', () => {
   }
 });
 
-const embedded = html.match(/<script id="roteiro" type="application\/json">([\s\S]*?)<\/script>/);
-test('O link público contém todas as falas, na ordem e nos tempos dos slides', () => {
-  assert.ok(embedded);
-  assert.ok(embedded.index < html.indexOf('<script src="js/palco.js'));
-  const notes = JSON.parse(embedded[1]);
-  assert.deepEqual(notes.map(n=>n.id), slides.map(s=>s.id));
-  let start = 0;
-  for(const [i,n] of notes.entries()){
-    assert.equal(n.start,start,n.id);
-    assert.equal(n.seconds,slides[i].seconds,n.id);
-    assert.ok(n.body.length && n.support.length,n.id);
-    for(const part of [n.visual,n.cue,n.speaker,n.next,n.time,...n.body,...n.support]){
-      assert.ok(typeof part === 'string' && part.trim().length,n.id);
-    }
-    start+=n.seconds;
+test('A edição pública sai sem roteiro, dados de ensaio ou notas do Reveal', () => {
+  assert.doesNotMatch(html, /<script[^>]+(?:id=["']roteiro["']|type=["']application\/json["'])|<aside[^>]*notes|data-notes\s*=|"(?:cue|support|sync|body)"\s*:/i);
+  const {existsSync} = require('node:fs');
+  for(const file of ['ROTEIRO-ENSAIO.md','roteiro.json','roteiro-local.json']){
+    assert.equal(existsSync(join(root,file)),false,file);
   }
 });
 
-test('Cada etapa interativa aponta para um parágrafo do roteiro público', () => {
-  const notes=JSON.parse(embedded[1]);
-  for(const [i,s] of slides.entries()){
-    const fragments=new Set([...s.content.matchAll(/data-fragment-index="(\d+)"/g)].map(m=>m[1]));
-    const scenarios=[...s.content.matchAll(/data-(?:preset|result)="/g)].length;
-    if(!fragments.size && !scenarios) continue;
-    const {sync,body}=notes[i];
-    assert.equal(sync.length, scenarios || fragments.size+1,s.id);
-    assert.ok(sync.every(k=>Number.isInteger(k) && k>=0 && k<body.length),s.id);
-  }
-});
-
-test('Os nomes e os tempos do mapa acompanham a divisão de palco',()=>{
-  const notes=JSON.parse(embedded[1]);
+test('O mapa usa a duração dos próprios slides e mantém os três apresentadores',()=>{
   const speakers=['Glaucia Lemos','Pedro Mello','Alexandre Nascimento'];
-  const times=speakers.map(name=>notes.filter(n=>n.speaker===name).reduce((t,n)=>t+n.seconds,0));
+  const times=[[0,10],[10,19],[19,25]].map(([start,end])=>
+    slides.slice(start,end).reduce((t,s)=>t+s.seconds,0));
   assert.deepEqual(times,[14*60,12*60,9*60]);
   for (const id of ['referencias','perguntas']) {
     const {content}=slides.find(slide=>slide.id===id);
     for (const name of speakers) assert.ok(content.includes(name));
     assert.equal([...content.matchAll(/data-photo="/g)].length,3);
   }
-  for(const n of notes) {
+});
+
+const privateFile = process.env.NOTAS_LOCAIS;
+if (privateFile) test('Os tempos e os destaques das notas locais acompanham os slides', () => {
+  const notes=JSON.parse(readFileSync(privateFile,'utf8'));
+  assert.deepEqual(notes.map(n=>n.id), slides.map(s=>s.id));
+  let start=0;
+  for(const [i,s] of slides.entries()){
+    const n=notes[i];
+    assert.equal(n.seconds,s.seconds,s.id);
+    assert.equal(n.start,start,s.id);
+    assert.ok(n.body.length && n.support.length,s.id);
+    for(const part of [n.visual,n.cue,n.speaker,n.next,n.time,...n.body,...n.support]){
+      assert.ok(typeof part==='string' && part.trim().length,s.id);
+    }
     for(const p of n.body){
       const m=/^\[(\d\d):(\d\d)/.exec(p);
       if(m){
         const t=Number(m[1])*60+Number(m[2]);
-        assert.ok(t>=n.start && t<n.start+n.seconds,n.id);
+        assert.ok(t>=start && t<start+s.seconds,s.id);
       }
     }
+    start+=s.seconds;
+    const fragments=new Set([...s.content.matchAll(/data-fragment-index="(\d+)"/g)].map(m=>m[1]));
+    const scenarios=[...s.content.matchAll(/data-(?:preset|result)="/g)].length;
+    if(!fragments.size && !scenarios)continue;
+    assert.equal(n.sync.length,scenarios||fragments.size+1,s.id);
+    assert.ok(n.sync.every(k=>Number.isInteger(k)&&k>=0&&k<n.body.length),s.id);
   }
 });
 
