@@ -121,7 +121,44 @@ body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antia
       animation-timing-function:cubic-bezier(.34,0,.67,.48);
     }
   }
-  .present .disc .arc {animation:arc-entry .94s var(--release) both}
+  /* O anel acompanha a entrada. O nome e o cargo descansam enquanto a trama gira. */
+  .reveal:not(.overview) .present .disc .arc {animation:arc-entry .94s var(--release) both}
+  .reveal:not(.overview) .phase.present .etch::before {
+    animation:engraving 92s linear 1.06s infinite;
+    will-change:rotate;
+  }
+  @keyframes engraving {
+    from {rotate:var(--tilt,0deg)}
+    to {rotate:calc(var(--tilt,0deg) + 1turn)}
+  }
+  .reveal:not(.overview) .phase.present .persona {--entrance:.54s}
+  #speaker:not([hidden]) {--entrance:.07s}
+  .reveal:not(.overview) .phase.present .lens::before {animation:frame-portrait 1.3s var(--release) .46s both}
+  :is(.reveal:not(.overview) .phase.present .persona, #speaker:not([hidden])) .portrait {
+    animation:portrait-in .65s var(--release) var(--entrance) backwards
+  }
+  :is(.reveal:not(.overview) .phase.present .persona, #speaker:not([hidden])) strong {
+    animation:reveal-name .62s var(--release) calc(var(--entrance) + .23s) backwards
+  }
+  :is(.reveal:not(.overview) .phase.present .persona, #speaker:not([hidden])) span {
+    animation:reveal-role .55s var(--release) calc(var(--entrance) + .43s) backwards
+  }
+  @keyframes frame-portrait {
+    from {opacity:0;rotate:calc(var(--bearing,0deg) - 205deg);scale:.64}
+    to {opacity:1;rotate:var(--bearing,0deg);scale:1}
+  }
+  @keyframes portrait-in {
+    from {clip-path:circle(0 at center);scale:.76}
+    to {clip-path:circle(51% at center);scale:1}
+  }
+  @keyframes reveal-name {
+    from {translate:0 26px;clip-path:inset(0 0 100% 0)}
+    to {translate:0 0;clip-path:inset(-10% -2% -15% 0)}
+  }
+  @keyframes reveal-role {
+    from {opacity:0;translate:26px 0}
+    to {opacity:1;translate:0 0}
+  }
   @keyframes trace {from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0}}
   @keyframes arc-entry {from {transform:rotate(-105deg)} to {transform:rotate(0)}}
 }
@@ -137,8 +174,6 @@ body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antia
 .lab .caption {margin-bottom:6px;font-family:var(--mono);font-size:28px;letter-spacing:-.035em}
 .lab .fragment {margin-top:38px}
 .label-node.verb {border:none;color:var(--accent);font-family:var(--mono);font-weight:500;font-size:38px;background:transparent}
-#grafo .label-node {font-size:36px}
-#grafo .focus {font-size:52px}
 .meaning {align-items:start}
 .meaning h3 {font-size:52px}
 .meaning p {margin:22px 0 32px}
@@ -297,8 +332,6 @@ body, button {font:400 var(--copy)/1.32 var(--body);-webkit-font-smoothing:antia
 }
 #camadas .stage.visible .hint, #camadas .diagram-stage > svg > .hint:nth-child(2) {color:var(--accent)}
 #camadas .stage.visible .ink {stroke:var(--accent)}
-#grafo .stage:not(.visible) .wire {stroke-dasharray:10 14}
-#grafo .stage.visible .wire {stroke:var(--accent)}
 #referencias circle.solid {stroke:none}
 
 /* A borda da janela segue a tinta do slide em telas fora de 16:9. */
@@ -329,16 +362,28 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 .cover h1 em {color:var(--brand-ink)}
 .cover .byline i {background:var(--gold)}
 .cover .mast time {padding-right:3px}
-.phase .etch {--cy:49.5%;--cx:74.8%;--span:1310px;--density:.56;mask-image:linear-gradient(90deg,transparent 55%,black 65%)}
+.phase .etch {--cy:49.5%;--cx:74.8%;--span:1310px;--density:.68;--stroke:var(--brand-ink);mask-image:linear-gradient(90deg,transparent 55%,black 65%)}
+/* A perspectiva foi projetada com Three.js. No palco, só o SVG gira. */
+.phase .etch::before {mask-image:url(../assets/images/orbita.svg)}
 #abordagem .etch {--tilt:121deg}
 #conclusao .etch {--tilt:243deg}
-.phase .brand {filter:brightness(0)}
 .phase .question {text-wrap:balance}
-.phase .persona .portrait {width:132px;height:132px}
+.phase .persona {gap:23px}
+.phase .persona .portrait {width:134px;height:134px}
+.phase .lens {position:relative;overflow:clip;display:grid;place-items:center;width:156px;height:156px;flex:none}
+.phase .lens::before {
+  content:"";position:absolute;inset:0;border-radius:50%;rotate:var(--bearing,0deg);
+  background:conic-gradient(var(--text) 0deg 109deg,transparent 109deg 118deg,
+    var(--brand-ink) 118deg 348deg,transparent 348deg);
+  mask:radial-gradient(closest-side, transparent 94%, black 95% 99%,transparent)
+}
+#abordagem {--bearing:120deg}
+#conclusao {--bearing:240deg}
+.voices .portrait {background:var(--brand-blue);color:var(--brand-white)}
 .phase .disc .chapter {font-variant-numeric:tabular-nums}
-.phase .persona span {color:var(--text)}
-.phase .persona strong {font-size:43px}
-.phase .disc .rest {stroke:var(--text);stroke-width:3.5px;stroke-dasharray:.12 1.25}
+.phase .persona span {color:var(--muted)}
+.phase .persona strong {font-size:46px;line-height:1.18;margin-bottom:5px;letter-spacing:-.04em}
+.phase .disc .rest {stroke:var(--brand-mist);stroke-width:3.5px;stroke-dasharray:.12 1.25}
 .phase .disc .hot {stroke:var(--accent);stroke-linecap:round}
 #agente .etch {--cx:24%;--cy:49%;--span:1130px;--tilt:33deg;--stroke:var(--gold);--density:.19;mask-image:linear-gradient(to right,black 12%,transparent 49%),linear-gradient(180deg,transparent 19%,black 31%,black 61%,transparent 82%);mask-composite:intersect}
 .lab>div:first-child {justify-self:start;text-align:center;min-width:442px}
@@ -363,10 +408,7 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
   margin:0 15px 8px 4px;border:solid var(--accent);border-width:0 0 5px 5px;
 }
 .headphones {position:relative;display:flex;flex-direction:column;gap:28px;align-items:center;top:17px}
-.product {position:relative;isolation:isolate;width:524px;aspect-ratio:1}
-.product::before,.recall::before {
-  content:"";position:absolute;inset:11%;background:var(--brand-disc);border-radius:50%;z-index:-1
-}
+.product {width:524px;aspect-ratio:1}
 .product img,.recall img {display:block;width:100%;height:auto;filter:drop-shadow(4px 18px 14px #0005)}
 .headphones figcaption {width:407px;display:flex;align-items:center;justify-content:space-between;color:var(--text)}
 .headphones figcaption strong {font:700 43px var(--display);letter-spacing:-.04em}
@@ -390,17 +432,14 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 .receipt h3 {font-size:70px;line-height:1.2;background:var(--gold);padding:0 14px}
 .receipt .caption {font-size:32px;color:var(--muted)}
 #revisao .etch {--cx:44%;--cy:50%;--span:986px;--density:.2;--tilt:14deg;mask-image:radial-gradient(ellipse 21% 38% at 44% 50%,black 43%,transparent)}
-.recall {position:relative;isolation:isolate}
 
 /* Diagramas sobre marfim. O ouro marca a entidade em foco. */
 [data-tone=paper] .node.active,[data-tone=paper] .label-node.hub {fill:var(--gold);stroke:none;background:var(--gold);border:none}
 [data-tone=paper] .node.active + text {fill:var(--text)}
 [data-tone=paper] em,.diagram .strap em {box-shadow:inset 0 -.2em var(--gold)}
 [data-tone=paper] .label-node.verb {box-shadow:none}
-#grafo .label-node.verb,#ontologia .label-node.verb {font-weight:500}
-#grafo .wire,.machine .wire {stroke-width:5}
-#grafo .focus,.wallet,.label-node[data-id=branch] {border-radius:10px}
-#grafo .stage:not(.visible) .wire {opacity:.35}
+.machine .wire {stroke-width:5}
+.wallet {border-radius:10px}
 #semantica .meaning {--cols:1fr 1.06fr;gap:70px}
 .meaning .claim {font-size:43px}
 #camadas .stage.current-fragment .start:not(.hint) {color:var(--accent)}
@@ -471,7 +510,7 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 }
 #virtual .node.active + text + text.hint {color:var(--carbon)}
 .wash,.ripple {position:absolute;inset:0;background:var(--bg);pointer-events:none}
-.ripple {background:var(--gold)}
+.ripple {background:var(--brand-blue)}
 .reveal .slides [data-entry] .ripple {opacity:1!important;transition:none!important}
 .etch {transform-origin:var(--cx,76%) var(--cy,50%)}
 .reveal .slides .present .wash,.reveal .slides .present .etch {visibility:visible}
@@ -488,8 +527,43 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 .reveal .tag:not(:hover) {box-shadow:0 0 0 5px var(--bg)}
 @media screen and (prefers-reduced-motion:no-preference){
   body.reveal-viewport {transition:background-color .45s}
-  .reveal :is(#camadas,#busca,#api,#perguntas)[data-auto-animate="running"] [data-auto-animate-target="unmatched"] {
+  .reveal :is(#ontologia,#grafo,#camadas,#busca,#api,#perguntas)[data-auto-animate="running"] [data-auto-animate-target="unmatched"] {
     transition-delay:.56s;transition-duration:.24s;
   }
   .reveal .slides .present .last-q use {animation:trace .84s var(--release) calc(var(--n) * 13ms) backwards}
+}
+
+/* Do modelo aos fatos. C9 e F2 herdam a posição de seus tipos no morph. */
+.diagram-stage .vertex {
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  position:absolute;border-radius:50%;background:var(--carbon);color:var(--ivory);
+  width:276px;height:276px;top:54px;left:46px;
+  font:700 50px/1.15 var(--display);letter-spacing:-.045em;
+}
+.vertex.focus {left:958px;background:var(--gold);color:var(--carbon)}
+.diagram-stage svg .edge-label {font:500 38px var(--mono);letter-spacing:-.035em}
+.model .inference,.model .infer-tip {
+  stroke:var(--carbon);stroke-width:var(--pen);stroke-linecap:round;fill:none;stroke-linejoin:round
+}
+.model .inference {stroke-dasharray:12 13}
+.facts .fact {fill:var(--surface)}
+.facts .name {text-anchor:end;font:600 36px var(--body);letter-spacing:-.025em}
+.facts .key,.facts .vertex[data-id=contract] {font:500 38px var(--mono);letter-spacing:-.04em}
+.facts .vertex[data-id=contract] {left:230px;top:314px;width:112px;height:112px}
+.facts .vertex.focus {top:67px;left:862px;width:300px;height:300px;gap:3px}
+.facts .vertex.focus span {font:500 38px var(--mono);letter-spacing:-.04em}
+.facts .curve {stroke-width:3px}
+.facts .wire {stroke-width:6px}
+.facts svg .edge-label {font-size:33px}
+.reveal .takeaway {display:grid;align-items:center}
+.reveal .takeaway p {grid-area:1 / 1}
+.takeaway:has(.visible) .ask-model {visibility:hidden}
+@media print { .ask-model {display:none} }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .model .current-fragment .inference {animation:infer .58s var(--ease) backwards}
+  .model .current-fragment :is(.infer-tip,text) {animation:result-in .35s .32s both}
+  .facts .current-fragment .edge-label {animation:result-in .28s .15s both}
+  .reveal .slides section .takeaway .fragment.visible {transition-delay:.35s;animation-delay:.35s}
+  @keyframes infer {from {clip-path:inset(0 0 0 100%)} to {clip-path:inset(0)}}
+  @keyframes result-in {from {opacity:0} to {opacity:1}}
 }

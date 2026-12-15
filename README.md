@@ -40,9 +40,9 @@ O [mapa da palestra](https://glaucia86.github.io/alem-do-prompt/?mapa=1) permite
 
 ### Diagramas e transições
 
-Os diagramas vetoriais em SVG acompanham os avanços da apresentação. Nas sequências com *morph*, o Reveal.js usa `data-auto-animate` e `data-id` para manter a mesma referência visual entre duas telas.
+Os diagramas vetoriais em SVG acompanham os avanços da apresentação. Nas sequências com *morph*, o Reveal.js usa `data-auto-animate` e `data-id` para manter a mesma referência visual entre duas telas. Nas três aberturas, a trama ao redor do número foi projetada com Three.js e salva em SVG. O navegador anima o vetor com CSS.
 
-- Nos [slides 7 e 8](https://glaucia86.github.io/alem-do-prompt/#/ontologia), avance pela definição e siga a relação “cobre” até a filial F2 no grafo.
+- Nos [slides 7 e 8](https://glaucia86.github.io/alem-do-prompt/#/ontologia), siga a seta tracejada da filial até o contrato. No grafo, avance duas vezes. Luísa representa a Filial Sul, mas é a relação “C9 cobre F2” que identifica a beneficiária.
 - A partir da [arquitetura](https://glaucia86.github.io/alem-do-prompt/#/camadas), acompanhe a passagem para o Pedro e o [ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop). A cada avanço, compare a linha de código destacada com a etapa do ciclo.
 - No [slide 14](https://glaucia86.github.io/alem-do-prompt/#/api), localize `pedido: 42`. Avance uma vez para o [slide 15](https://glaucia86.github.io/alem-do-prompt/#/contrato). O agente mantém o ID do pedido e o serviço consulta a venda para obter o destinatário e o valor.
 - Da [máquina de estados](https://glaucia86.github.io/alem-do-prompt/#/estados) até a [segunda tentativa de crédito](https://glaucia86.github.io/alem-do-prompt/#/repeticao), observe quando a carteira confirma o lançamento. No slide 17, pressione **R** para ver todas as etapas e novamente para reiniciar.
