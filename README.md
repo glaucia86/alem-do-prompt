@@ -94,7 +94,7 @@ O apêndice técnico separa a [ontologia](exemplos/ontologia.ttl) e os [fatos](e
 
 ## Conduzir a apresentação
 
-Pressione **S** para abrir o painel com título, tempo e controles de navegação. A edição pública inclui apenas os slides e as demonstrações.
+Pressione **S** durante a apresentação para abrir uma segunda janela com as falas dos 26 slides, orientações de palco, tempos, transições e respostas para o debate. O destaque acompanha os avanços e a tecla **D** nas demonstrações. Qualquer visitante pode acessar o roteiro aprovado. A projeção e o mapa público continuam sem as falas.
 
 **Compartilhe somente a janela dos slides.** Se a segunda janela não abrir, permita pop-ups para o site e pressione **S** novamente. As setas horizontais movem os slides e as etapas dos diagramas. No leitor, as setas verticais rolam a fala e **A−** e **A+** ajustam o tamanho da fonte. O cronômetro muda de cor ao atingir o horário previsto para a troca de slide.
 

@@ -12,7 +12,7 @@
     {name:'Pedro Mello',role:'Gerente de Desenvolvimento',initials:'PM',photo:''},
     {name:'Alexandre Nascimento',role:'CTO',initials:'AN',photo:'assets/images/alexandre.jpg',close:true}
   ];
-  // A página pública não contém as notas. Só a cópia de ensaio pode incorporá-las.
+  // As notas da cópia de ensaio e as importadas têm prioridade no leitor.
   function checkNotes(json){
     if(Array.isArray(json)&&json.length!==slides.length)throw new RangeError('Este arquivo tem '+json.length+' notas. Use o roteiro de '+slides.length+' slides desta edição.');
     if(!Array.isArray(json)||json.some((n,i)=>n.id!==slides[i].id||!Array.isArray(n.body)||!n.body.length||
@@ -309,10 +309,13 @@
     d('#jump').value=String(i);
     if(force||noteKey!==s.id){
       noteKey=s.id;
-      const lead=n?esc(n.cue):'Use as setas para avançar e voltar. O cronômetro marca o tempo de apresentação.';
+      const lead=n?esc(n.cue):'As falas não carregaram. Atualize os slides ou carregue um arquivo em Configurar.';
+      const after=notes[i+1];
+      const passLabel=!after?'Encerramento':after.speaker && after.speaker!==n?.speaker
+        ?'Passagem para '+after.speaker:'Transição';
       const backup=n?.support?.length?'<div class="support"><h2>Para consulta</h2>'+n.support.map(formatParagraph).join('')+'</div>':'';
       d('#body').innerHTML='<div class="cue">'+lead+'</div><div id="story">'+(n?.body||[s.dataset.title]).map(formatParagraph).join('')+'</div>'+
-        (n?'<div class="pass">'+esc(n.next)+'</div>':'')+backup;
+        (n?'<div class="pass"><strong class="beat">'+esc(passLabel)+'</strong>'+esc(n.next)+'</div>':'')+backup;
       d('#body').scrollTop=0;
       activeBeat=-1;
     }
@@ -372,6 +375,11 @@
     if(panel&&!panel.closed){panel.focus();refresh(true);return}
     panel=window.open('','_blank','width=1120,height=880,scrollbars=yes,resizable=yes');
     if(!panel){message('Permita janelas pop-up e pressione S outra vez.');return}
+    // Ative o texto público só no leitor. O mapa e a tela projetada ficam sem as falas.
+    if(!notes.length && typeof falasDoPalco!=='undefined'){
+      try{notes=checkNotes(falasDoPalco)}
+      catch(error){console.error(error)}
+    }
     const doc=panel.document;
     doc.open();
     doc.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Roteiro de palco • Além do Prompt</title>
@@ -409,7 +417,7 @@
     <div class="bar"><select id="jump" aria-label="Ir ao slide"></select><select id="map" aria-label="Vinheta ao entrar no slide"><option value="">Sem vinheta automática</option></select></div>
     <h3>Retratos</h3><div id="photos"></div>
     <small>As fotos e a ordem das entradas ficam só nesta sessão. Carregue imagens quadradas para obter o melhor enquadramento.</small>
-    <h3>Roteiro</h3><p>Você pode carregar suas próprias notas em JSON. O navegador lê o arquivo apenas nesta sessão.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
+    <h3>Roteiro</h3><p>Para substituir as falas nesta sessão, carregue suas notas em JSON. Ao atualizar os slides, o navegador volta à versão original.</p><div class="bar"><button id="save">Salvar roteiro em JSON</button><label class="upload">Carregar <input type="file" id="read" accept=".json"></label></div>
     <div id="msg"></div><p>← e → mudam o slide. ↑ e ↓ rolam a fala. M abre o índice na tela dos slides. R mostra ou reinicia o diagrama. D alterna os cenários nas duas demonstrações. O intervalo no topo indica o tempo previsto na sessão. O cronômetro fica âmbar ao atingir o fim do intervalo. Compartilhe somente a janela dos slides.</p>
     </dialog></body></html>`);
     doc.close();

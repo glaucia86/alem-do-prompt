@@ -62,7 +62,7 @@ test('Os morphs mantêm a referência visual entre telas vizinhas', () => {
   }
 });
 
-test('A edição pública sai sem roteiro, dados de ensaio ou notas do Reveal', () => {
+test('O HTML dos slides fica sem texto de ensaio ou notas embutidas do Reveal', () => {
   assert.doesNotMatch(html, /<script[^>]+(?:id=["']roteiro["']|type=["']application\/json["'])|<aside[^>]*notes|data-notes\s*=|"(?:cue|support|sync|body)"\s*:/i);
   const {existsSync} = require('node:fs');
   for(const file of ['ROTEIRO-ENSAIO.md','roteiro.json','roteiro-local.json']){
@@ -82,9 +82,16 @@ test('O mapa usa a duração dos próprios slides e mantém os três apresentado
   }
 });
 
-const privateFile = process.env.NOTAS_LOCAIS;
-if (privateFile) test('Os tempos e os destaques das notas locais acompanham os slides', () => {
-  const notes=JSON.parse(readFileSync(privateFile,'utf8'));
+const publicNotes = require('../js/falas.js');
+test('A página carrega o roteiro aprovado antes do leitor de palco', () => {
+  const src = html.indexOf('<script src="js/falas.js');
+  assert.ok(src >= 0 && src < html.indexOf('<script src="js/palco.js'));
+  assert.ok(publicNotes.at(-1).body.length >= 23);
+  assert.ok(publicNotes.slice(0,10).every(n=>n.speaker==='Glaucia Lemos'));
+  assert.ok(publicNotes.slice(10,19).every(n=>n.speaker==='Pedro Mello'));
+  assert.ok(publicNotes.slice(19,25).every(n=>n.speaker==='Alexandre Nascimento'));
+});
+function checkTimings(notes) {
   assert.deepEqual(notes.map(n=>n.id), slides.map(s=>s.id));
   let start=0;
   for(const [i,s] of slides.entries()){
@@ -109,7 +116,10 @@ if (privateFile) test('Os tempos e os destaques das notas locais acompanham os s
     assert.equal(n.sync.length,scenarios||fragments.size+1,s.id);
     assert.ok(n.sync.every(k=>Number.isInteger(k)&&k>=0&&k<n.body.length),s.id);
   }
-});
+}
+test('As falas públicas acompanham todos os slides, tempos e avanços',()=>checkTimings(publicNotes));
+if (process.env.NOTAS_LOCAIS) test('As notas locais acompanham os slides', () =>
+  checkTimings(JSON.parse(readFileSync(process.env.NOTAS_LOCAIS,'utf8'))));
 
 test('As três aberturas mantêm a identidade azul e o retrato de cada pessoa', () => {
   const openings = [...html.matchAll(/<section id="([^"]+)"[^>]*data-tone="chapter"[^>]*>/g)];
