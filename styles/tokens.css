@@ -13,8 +13,10 @@
   --accent-fill: var(--gold);
   --danger: #ff947e;
   --line: #494943;
-  --brand-ink: #94bfff;  /* Apenas na ilustração do Q. */
-  --brand-disc: #214ada;
+  --brand-ink: #94bfff;
+  --brand-blue: #1532df;
+  --brand-white: #ffffff;
+  --brand-mist: #e8f4ff;
   --paper-ink: #484841;
   --stock: #eae7df;
   --release: cubic-bezier(.18,.8,.21,1);
@@ -42,13 +44,13 @@
   --danger:#891c13;
 }
 [data-tone="chapter"] {
-  color-scheme:light;
-  --bg:var(--gold);
-  --text:var(--carbon);
-  --muted:#413113;
-  --accent:var(--carbon);
-  --accent-fill:var(--carbon);
-  --line:#956818;
+  color-scheme:dark;
+  --bg:var(--brand-blue);
+  --text:var(--brand-white);
+  --muted:var(--brand-mist);
+  --accent:var(--brand-white);
+  --accent-fill:var(--brand-white);
+  --line:var(--brand-ink);
 }
 .split {
   display: grid;

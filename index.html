@@ -7,8 +7,8 @@
 <title>Além do Prompt, Tech Leads Club</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" media="screen" href="vendor/reveal/reveal.css">
-<link rel="stylesheet" href="styles/tokens.css?v=b9c8151827">
-<link rel="stylesheet" href="styles/palco.css?v=c24ee56bb7">
+<link rel="stylesheet" href="styles/tokens.css?v=67e027ecc2">
+<link rel="stylesheet" href="styles/palco.css?v=19645d940e">
 </head>
 <body>
 <main class="reveal" aria-label="Além do Prompt">
@@ -50,7 +50,7 @@
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Conceito</h2>
     <p class="question">O que o agente precisa saber antes de agir?</p></div>
-    <div class="persona"><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div><div><strong>Glaucia Lemos</strong><span>AI Solutions Engineer · Qwantyco</span></div></div>
+    <div class="persona"><div class="lens"><div class="portrait" data-photo="0"><img src="assets/images/glaucia.jpg" alt=""></div></div><div><strong>Glaucia Lemos</strong><span>AI Solutions Engineer · Qwantyco</span></div></div>
     <div class="disc" data-id="orbit">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="24.0" class="hot"/></g></g></svg>
     <span class="chapter">01</span></div>
@@ -70,7 +70,7 @@
         <div class="strap"><span class="badge-pass">Tipos válidos</span><span class="fragment claim" data-fragment-index="0">Bruno atendeu. <em>Ana comprou.</em></span></div>
       </div>
       <figure class="headphones">
-        <div class="product"><img data-id="phone" src="assets/images/foneprata.webp" alt="Fone vermelho e prata devolvido"></div>
+        <div class="product"><img data-id="phone" src="assets/images/foneprata.png" alt="Fone vermelho e prata devolvido"></div>
         <figcaption class="mono"><span>Pedido 42</span><strong>R$ 100</strong></figcaption>
       </figure>
     </div>
@@ -85,7 +85,7 @@
     <p class="kicker">Suporte</p><p class="claim">“Bruno registrou a devolução.”</p></div>
     <div class="receipt" data-tone="paper">
       <div class="bill"><strong>Vendas</strong><span>Pedido 42</span></div>
-      <div class="bill item"><img data-id="phone" src="assets/images/foneprata.webp" alt=""><span>1 fone</span><strong>R$ 100</strong></div>
+      <div class="bill item"><img data-id="phone" src="assets/images/foneprata.png" alt=""><span>1 fone</span><strong>R$ 100</strong></div>
       <div class="buyer"><p class="caption">Quem comprou?</p><h3 class="fragment" data-fragment-index="0">Ana</h3></div>
     </div></div></div>
   </div>
@@ -116,24 +116,58 @@
 <section id="ontologia" data-seconds="110" data-tone="paper" class="concept" data-title="O que é uma ontologia?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2>O que é uma <em>ontologia</em>?</h2>
-    <p class="lead">Um modelo que define conceitos, relações e inferências.</p>
-    <div class="diagram-stage ">
-    <svg viewBox="0 0 1280 314" role="img" aria-label="A relação cobre liga um contrato a uma filial.">
-    <path class="wire" d="M374 190H904 M889 178l15 12-15 12"/><text x="184" y="70" class="hint">Sujeito</text><text x="640" y="70" class="hint">Predicado</text><text x="1096" y="70" class="hint">Objeto</text>
-    </svg><div class="label-node " data-id="contract" style="left:5px;top:122px;width:355px;height:136px">Contrato</div><div class="label-node focus" data-id="branch" style="left:920px;top:122px;width:355px;height:136px">Filial</div><div class="label-node verb" data-id="covers" style="left:520px;top:107px;width:240px;height:68px">cobre</div></div>
-    <p class="claim"><span class="fragment" data-fragment-index="0">Aqui, a filial coberta é <em>beneficiária</em>.</span></p>
+    <p class="lead">Um modelo que define conceitos, relações e o que podemos inferir.</p>
+    <div class="diagram-stage model">
+      <svg viewBox="0 0 1280 383" role="img" aria-label="Neste modelo, se um contrato cobre uma filial, inferimos que ela é beneficiária daquele contrato.">
+        <path class="wire" d="M337 157 C495 65 785 65 943 157 M916 159 L943 157 L932 133"/>
+        <text x="640" y="63" class="edge-label">cobre</text>
+        <g class="fragment" data-fragment-index="0">
+          <path class="inference" d="M943 226 C785 318 495 318 337 226"/>
+          <path class="infer-tip" d="M364 224 L337 226 L348 250"/>
+          <text x="640" y="355" class="edge-label">é beneficiária de</text>
+        </g>
+      </svg>
+      <div class="vertex" data-id="contract">Contrato</div>
+      <div class="vertex focus" data-id="branch">Filial</div>
+    </div>
+    <div class="claim takeaway">
+      <p class="ask-model">E se o contrato só mencionar a filial?</p>
+      <p class="fragment" data-fragment-index="0">O agente precisa confirmar a <em>cobertura</em>.</p>
+    </div>
   </div>
 </section>
 
 <section id="grafo" data-seconds="85" data-tone="paper" class="graph" data-title="O que é um grafo de conhecimento?" data-auto-animate data-auto-animate-id="knowledge" data-auto-animate-duration="0.78" data-auto-animate-easing="cubic-bezier(0.65, 0, 0.35, 1)">
   <div class="face">
     <h2><em>Grafo</em> de conhecimento</h2>
-    <p class="lead">O grafo registra relações entre entidades.</p>
-    <div class="diagram-stage ">
-    <svg viewBox="0 0 1280 437" role="img" aria-label="Grupo Ipê inclui a Filial Sul. Luísa a representa. O contrato C9 cobre a filial.">
-    <rect x="6" y="6" width="326" height="104" class="node "/><text x="169" y="54" class="">Grupo Ipê</text><text x="169" y="90" class="hint">G1</text><path class="curve" d="M347 58H586Q625 58 625 97V134Q625 165 665 165H776 M761 153l15 12-15 12"/><text x="472" y="38" class="hint">inclui</text><g class="fragment" data-fragment-index="0"><rect x="6" y="161" width="326" height="104" class="node "/><text x="169" y="209" class="">Luísa</text><text x="169" y="245" class="hint">U7</text><path class="curve" d="M347 213H776 M761 201l15 12-15 12"/><text x="487" y="192" class="hint">representa</text></g><g class="fragment stage" data-fragment-index="1"><path class="wire" d="M347 368H586Q625 368 625 330V296Q625 261 665 261H776 M761 249l15 12-15 12"/></g>
-    </svg><div class="label-node " data-id="contract" style="left:6px;top:316px;width:326px;height:104px">Contrato C9</div><div class="label-node focus" data-id="branch" style="left:790px;top:140px;width:480px;height:146px">Filial Sul · F2</div><div class="label-node verb" data-id="covers" style="left:380px;top:291px;width:216px;height:72px">cobre</div></div>
-    <p class="claim">Qual dessas relações identifica a beneficiária?</p>
+    <p class="lead">Cada nó identifica uma entidade. Cada seta registra uma relação.</p>
+    <div class="diagram-stage facts">
+      <svg viewBox="0 0 1280 434" role="img" aria-label="O Grupo Ipê inclui a Filial Sul. Luísa representa a filial. O contrato C9 cobre essa filial.">
+        <text class="name" x="194" y="76">Grupo Ipê</text>
+        <circle class="fact" cx="286" cy="64" r="56"/>
+        <text x="286" y="77" class="key">G1</text>
+        <path class="curve" d="M359 64 H622 C765 64 739 138 860 138 M844 125 L860 138 L844 151"/>
+        <text class="edge-label" x="506" y="42">inclui</text>
+        <g class="fragment" data-fragment-index="0">
+          <text class="name" x="194" y="229">Luísa</text>
+          <circle class="fact" cx="286" cy="217" r="56"/>
+          <text x="286" y="230" class="key">U7</text>
+          <path class="curve" d="M359 217 H840 M824 204 L840 217 L824 230"/>
+          <text class="edge-label" x="555" y="194">representa</text>
+        </g>
+        <text class="name" x="194" y="382">Contrato</text>
+        <g class="fragment" data-fragment-index="1">
+          <path class="wire" d="M359 370 H622 C765 370 739 296 860 296 M844 283 L860 296 L844 309"/>
+          <text class="edge-label" x="506" y="347">cobre</text>
+        </g>
+      </svg>
+      <div class="vertex" data-id="contract">C9</div>
+      <div class="vertex focus" data-id="branch"><span>F2</span>Filial Sul</div>
+    </div>
+    <div class="claim takeaway">
+      <p class="ask-model">Qual vínculo identifica a beneficiária?</p>
+      <p class="fragment" data-fragment-index="1"><em>F2</em> é beneficiária do contrato <em>C9</em>.</p>
+    </div>
   </div>
 </section>
 
@@ -167,7 +201,7 @@
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Abordagem</h2>
     <p class="question">Onde interromper a ação de um agente de IA?</p></div>
-    <div class="persona"><div class="portrait" data-photo="1">PM</div><div><strong>Pedro Mello</strong><span>Gerente de Desenvolvimento · Qwantyco</span></div></div>
+    <div class="persona"><div class="lens"><div class="portrait" data-photo="1">PM</div></div><div><strong>Pedro Mello</strong><span>Gerente de Desenvolvimento · Qwantyco</span></div></div>
     <div class="disc" data-id="agent-hub">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="-9.333333333333336" class="hot"/></g></g></svg>
     <span class="chapter">02</span></div>
@@ -282,7 +316,7 @@ return revisar()</code></pre>
     <div class="strap"><img class="brand" src="assets/images/qwantyco.svg" alt="Qwantyco"></div>
     <div><h2>Conclusão</h2>
     <p class="question">Quando vale formalizar o que o agente precisa saber?</p></div>
-    <div class="persona"><div class="portrait" data-photo="2"><img class="close" src="assets/images/alexandre.jpg" alt=""></div><div><strong>Alexandre Nascimento</strong><span>CTO · Qwantyco</span></div></div>
+    <div class="persona"><div class="lens"><div class="portrait" data-photo="2"><img class="close" src="assets/images/alexandre.jpg" alt=""></div></div><div><strong>Alexandre Nascimento</strong><span>CTO · Qwantyco</span></div></div>
     <div class="disc" data-id="review-dial">
     <svg viewBox="0 0 450 450" aria-hidden="true"><g fill="none"><g class="arc"><circle cx="225" cy="225" r="197" pathLength="100" class="rest"/><circle cx="225" cy="225" r="197" stroke-dasharray="30.8 69.2" pathLength="100" stroke-dashoffset="-42.66666666666667" class="hot"/></g></g></svg>
     <span class="chapter">03</span></div>
@@ -344,7 +378,7 @@ return revisar()</code></pre>
   <div class="face">
     <h2>Pedido 42. Quem recebe os R$ 100?</h2>
     <div class="split final-test"><div><div><p class="caption">Quem atendeu</p><p class="claim">Bruno<span class="fragment" data-fragment-index="0"><svg width="90" height="42" viewBox="0 0 90 42" aria-label="passa a"><path class="wire" d="M9 21H74 M59 9l15 12-15 12"/></svg>Bia</span></p></div><div><p class="caption">Quem comprou</p><p class="claim">Ana<span class="fragment" data-fragment-index="1"><svg width="90" height="42" viewBox="0 0 90 42" aria-label="passa a"><path class="wire" d="M9 21H74 M59 9l15 12-15 12"/></svg>Clara</span></p></div></div>
-    <div class="recall" data-id="return"><img src="assets/images/foneprata.webp" alt="O fone do pedido 42"></div>
+    <div class="recall" data-id="return"><img src="assets/images/foneprata.png" alt="O fone do pedido 42"></div>
     <div><p class="kicker">Destino do crédito</p><output aria-live="polite" id="testCredit" class="hero-stat">Ana</output></div></div>
     <p class="fragment claim" data-fragment-index="2">O crédito acompanha <em>quem comprou.</em></p>
   </div>
@@ -372,7 +406,7 @@ return revisar()</code></pre>
     <header><h2 id="sumario">Além do Prompt</h2><button type="button" id="close-index">Fechar ×</button></header>
   </nav>
 </dialog>
-<div id="speaker" hidden role="status"></div>
+<div id="speaker" data-tone="chapter" hidden role="status"></div>
 <div id="notice" role="status" hidden></div>
 <script id="roteiro" type="application/json">
 [
@@ -544,11 +578,11 @@ return revisar()</code></pre>
     "body": [
       "[07:45  ·  A definição] Uma ontologia é um modelo que deixa explícitos os conceitos de um domínio, as relações entre eles e o que a gente pode concluir a partir dessas relações. No nosso caso, eu preciso definir com o time o que significa um contrato cobrir uma filial.",
       "[08:08  ·  O que queremos saber] O glossário diz o que é uma filial. A taxonomia classifica a filial como um tipo de unidade da empresa. Já pra responder “qual filial o contrato cobre?”, eu preciso de uma relação. Essa pergunta testa o nosso modelo. É o que chamamos de pergunta de competência.",
-      "[08:31  ·  Leia a seta] Leiam a frase comigo. Um contrato cobre uma filial. Nessa representação, o contrato é o sujeito, “cobre” é o predicado e a filial é o objeto. Essa estrutura é uma tripla. Agora vou trocar uma palavra. Um contrato menciona uma filial. Isso já dá direito a receber a compensação?",
-      "[08:55  ·  Avanço 1  /  O que significa cobrir] A filial pode aparecer no contrato só porque é pra lá que vai a correspondência. Neste exemplo, a gente definiu que a filial coberta é beneficiária daquele contrato. Essa afirmação que o modelo assume como verdadeira é o que a gente chama de axioma.",
+      "[08:31  ·  Leia a seta] Leiam a seta de cima comigo. Um contrato cobre uma filial. Os círculos mostram os dois tipos de coisa que a gente quer relacionar. Ainda não escolhi um contrato específico. Agora, se eu trocar “cobre” por “menciona”, o agente pode concluir que essa filial é beneficiária?",
+      "[08:55  ·  Avanço 1  /  O que significa cobrir] A filial pode aparecer ali só porque é pra lá que vai a correspondência. Agora leiam a seta tracejada de volta. Neste modelo, se um contrato cobre uma filial, ela é beneficiária daquele contrato. A gente declarou essa regra, esse axioma. Aplicar a regra a um caso é fazer uma inferência.",
       "[09:16  ·  Na ferramenta do agente] É por isso que o verbo importa tanto na hora de desenhar a ferramenta do agente. Uma busca pelo nome da filial pode achar o endereço. Pra identificar a beneficiária, eu preciso consultar a cobertura."
     ],
-    "cue": "Acompanhe a seta com o cursor. Troque “cobre” por “menciona” em voz alta e espere uma resposta. Avance uma vez para revelar o que se pode concluir.",
+    "cue": "Leia a seta de cima. Pergunte se uma menção à filial já basta e espere uma resposta. Avance uma vez. Leia a seta tracejada da direita para a esquerda, começando na filial.",
     "next": "Onde a gente encontra esse vínculo?",
     "refs": [
       "gruber",
@@ -565,7 +599,7 @@ return revisar()</code></pre>
       0,
       3
     ],
-    "visual": "Uma tripla liga contrato e filial. O verbo “cobre” permite inferir um papel no modelo deste exemplo."
+    "visual": "Dois tipos e uma relação. A seta contínua vai do contrato à filial. A tracejada volta da filial ao contrato e mostra o papel que a cobertura permite inferir neste modelo."
   },
   {
     "id": "grafo",
@@ -574,12 +608,12 @@ return revisar()</code></pre>
     "start": 575,
     "seconds": 85,
     "body": [
-      "[09:35  ·  A primeira seta] Num grafo de conhecimento, a gente liga entidades por relações. Dá pra ler cada seta como uma frase. O Grupo Ipê inclui a Filial Sul. G1 é o código do grupo e F2, o da filial.",
+      "[09:35  ·  A primeira seta] Viram o que mudou? A filial agora tem nome e código. É a Filial Sul, F2. O contrato é o C9. Aqui a gente está lendo os fatos do caso num grafo de conhecimento. A primeira seta diz que o Grupo Ipê, G1, inclui a Filial Sul. Isso identifica a beneficiária?",
       "[09:54  ·  Avanço 1  /  A segunda seta] A Luísa representa a Filial Sul nesse atendimento. Seguindo essa seta, eu descubro de qual filial ela está falando. Pra saber se ela pode consultar ou alterar o contrato, eu ainda tenho que verificar as permissões. E qual seta falta pro agente descobrir a beneficiária?",
-      "[10:16  ·  Avanço 2  /  A terceira seta] O contrato C9, que rege a entrega, cobre a Filial Sul. Essa é a relação que permite identificar a filial como beneficiária. Se amanhã outra pessoa abrir o chamado, qual seta muda? A segunda. O contrato continua cobrindo a mesma filial.",
-      "[10:39  ·  Ontologia e grafo] A ontologia explica o que significa cobrir uma filial. O grafo registra que o C9 cobre a F2. Inclusive, dá pra representar a própria ontologia nesse grafo ou consultar essas relações em tabelas."
+      "[10:16  ·  Avanço 2  /  A terceira seta] Agora sim. C9 cobre F2. Em RDF, essa frase é uma tripla. C9 é o sujeito, “cobre” é o predicado e F2 é o objeto. Pela regra que acabamos de definir, a F2 é beneficiária do C9. Se outra pessoa abrir o chamado, qual seta muda? Só a segunda.",
+      "[10:39  ·  Ontologia e grafo] O desenho dos dois slides tem nós e setas. A diferença está na pergunta. Na ontologia, o que significa “cobre”? Aqui no grafo, quem cobre quem? Dá pra representar a própria ontologia em um grafo. E o agente pode consultar esses vínculos até em tabelas."
     ],
-    "cue": "Mostre que as três setas chegam à Filial Sul. Faça uma pausa antes da última e pergunte qual das três relações permite identificar a beneficiária. São dois avanços.",
+    "cue": "Aponte a mudança de Filial para F2 e de Contrato para C9. No primeiro avanço, mostre quem a Luísa representa. Pause antes do segundo. Peça à plateia o vínculo que ainda falta e então revele a cobertura.",
     "next": "Já dá pra pedir o crédito?",
     "refs": [
       "kg",
@@ -587,6 +621,7 @@ return revisar()</code></pre>
     ],
     "speaker": "Glaucia Lemos",
     "support": [
+      "[Por que a seta volta?] A frase começa na filial quando dizemos “F2 é beneficiária de C9”. A regra do exemplo só permite inferir esse papel a partir da cobertura. Ela não diz que toda beneficiária tem de ser uma filial coberta, nem autoriza o crédito.",
       "[Sobre os IDs] A Luísa tem o ID U7 no Suporte. Para ligar as fontes, preserve o ID de cada entidade e a correspondência com o sistema de origem. Por exemplo, a Filial Sul é F2 e a fatura identifica o CNPJ dela.",
       "[E o grafo de contexto?] Dá pra chamar de grafo de contexto o recorte das relações que ajudam a situar uma decisão. Um grafo de conhecimento pode conter muitos outros fatos que não entram nessa execução."
     ],
@@ -595,7 +630,7 @@ return revisar()</code></pre>
       1,
       2
     ],
-    "visual": "Três setas convergem para uma única filial. O contrato C9 identifica a beneficiária pela relação “cobre”."
+    "visual": "Os tipos do modelo ganham identificadores. G1 inclui F2, U7 representa F2 e C9 cobre F2. Só o último fato sustenta a conclusão sobre o contrato."
   },
   {
     "id": "semantica",
@@ -1163,6 +1198,6 @@ return revisar()</code></pre>
 <script src="exemplos/compensacao.js?v=0cf94e6d18"></script>
 <script src="js/decisao.js?v=66e5105ff4"></script>
 <script src="js/mapa.js?v=0015d08b99"></script>
-<script src="js/palco.js?v=bcc478c572"></script>
+<script src="js/palco.js?v=b3198b46c0"></script>
 </body>
 </html>
