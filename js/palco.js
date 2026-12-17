@@ -9,8 +9,8 @@
   let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const team=[
     {name:'Glaucia Lemos',role:'Software Engineer e AI Solutions Engineer',initials:'GL',photo:'assets/images/glaucia.jpg'},
-    {name:'Pedro Mello',role:'Gerente de Desenvolvimento',initials:'PM',photo:''},
-    {name:'Alexandre Nascimento',role:'CTO',initials:'AN',photo:'assets/images/alexandre.jpg',close:true}
+    {name:'Pedro Mello',role:'Gerente de Desenvolvimento',initials:'PM',photo:'assets/images/pedro.webp',crop:'headshot'},
+    {name:'Alexandre Nascimento',role:'CTO',initials:'AN',photo:'assets/images/alexandre.jpg',crop:'close'}
   ];
   // As notas da cópia de ensaio e as importadas têm prioridade no leitor.
   function checkNotes(json){
@@ -219,7 +219,7 @@
     const p=team[id], box=$('#speaker');
     box.hidden=true;
     if(!p)return;
-    const photo=p.photo?'<img alt="" src="'+esc(p.photo)+'" class="'+(p.close?'close':'')+'">':esc(p.initials);
+    const photo=p.photo?'<img alt="" src="'+esc(p.photo)+'" class="'+esc(p.crop||'')+'">':esc(p.initials);
     box.innerHTML='<div class="portrait">'+photo+'</div><div class="person"><strong>'+esc(p.name)+'</strong><span>'+esc(p.role)+' na Qwantyco</span></div>';
     void box.offsetWidth;box.hidden=false;
     banner=setTimeout(()=>box.hidden=true,4400);
@@ -648,7 +648,7 @@
       file.onchange=()=>{
         const photo=file.files[0];if(!photo||!['image/png','image/jpeg','image/webp'].includes(photo.type))return;
         const reader=new FileReader();
-        reader.onload=()=>{p.photo=reader.result;p.close=false;
+        reader.onload=()=>{p.photo=reader.result;p.crop='';
           $$('[data-photo="'+i+'"]').forEach(portrait=>{
             const img=document.createElement('img');
             img.alt='';img.src=p.photo;portrait.replaceChildren(img);

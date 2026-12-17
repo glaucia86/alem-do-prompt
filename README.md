@@ -228,7 +228,7 @@ O caso do reembolso adapta uma discussão de Frank Coyle, da UC Berkeley, sobre 
 <summary><strong>Imagens, identidade visual e licenças</strong></summary>
 
 - A [Qwantyco](https://qwantyco.com/) fornece a marca e as imagens da Olív-IA nos slides 28 e 30. O exemplo de contas a pagar adapta a página [IA corporativa personalizada](https://qwantyco.com/ia-corporativa-personalizada/). O frete da Filial Sul é fictício.
-- Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/). O fone é uma ilustração gerada para o pedido 42. As marcas e os retratos pertencem a seus titulares.
+- Os retratos de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/) vêm dos respectivos perfis no LinkedIn. A foto de Pedro Mello foi enviada para a palestra. O fone é uma ilustração gerada para o pedido 42. As marcas e os retratos pertencem a seus titulares.
 - [Reveal.js 6.0.2](https://github.com/hakimel/reveal.js/releases/tag/6.0.2) · [Licença MIT](vendor/reveal/LICENSE). As transições usam `data-auto-animate` e `data-id`. Nas aberturas dos palestrantes, o CSS anima os contornos em SVG projetados com Three.js. A [entrada da Olív-IA](js/abertura.js) usa Three.js.
 - [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt), [IBM Plex Sans](assets/fonts/IBMPlexSans-OFL.txt) e [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) · SIL Open Font License.
 
