@@ -288,7 +288,7 @@ const falasDoPalco = [
       "[07:25 · A demanda] Imagina que nós fornecemos mercadoria pro Grupo Ipê e uma das nossas entregas atrasou doze dias. O pessoal do atendimento quer automatizar o pagamento da multa e manda pra equipe de engenharia a seguinte tarefa.",
       "[07:42 · A conta comercial] “Compense o cliente Ipê.” Qual cliente? Quando eu abro o CRM, aparece o Grupo Ipê inteiro. Faz sentido pra quem negocia com todas as filiais, mas, pra lançar o crédito, eu preciso saber em qual CNPJ ele vai entrar.",
       "[08:01 · A fatura] Então eu abro a nota no ERP e encontro o CNPJ da Filial Sul. Nessa hora dá vontade de pegar esse campo e passar direto pra função de pagamento. Só que eu acabei de assumir uma coisa.",
-      "[08:19 · O chamado] Eu assumi que quem recebeu a fatura tem direito à multa. No chamado, a Luísa pede a compensação em nome da filial. Isso me diz quem fez o pedido. Pra confirmar o direito da filial, eu preciso ler o contrato.",
+      "[08:19 · O chamado] A fatura saiu no CNPJ da Filial Sul e a Luísa abriu o chamado em nome dela. Mas será que isso basta pra dizer que a filial tem direito a receber a multa pelo atraso? Vamos ver o que diz o contrato.",
       "[08:38 · A cláusula] Doze dias passam do limite de dez. Mas o contrato cobre a Filial Sul? E ela assinou algum termo abrindo mão da multa?"
     ],
     "cue": "Conte o caso do ponto de vista de quem vai implementar a compensação. Deixe o contrato aparecer por último.",
@@ -326,7 +326,7 @@ const falasDoPalco = [
         "effect": "Mostrar quem abriu o atendimento"
       },
       {
-        "after": "Pra confirmar o direito da filial, eu preciso ler o contrato.",
+        "after": "Vamos ver o que diz o contrato.",
         "key": "→",
         "effect": "Mostrar a regra do contrato e a possibilidade de abrir mão da multa"
       },
