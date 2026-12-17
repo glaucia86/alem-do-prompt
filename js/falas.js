@@ -227,12 +227,12 @@ const falasDoPalco = [
     "seconds": 56,
     "time": "56s",
     "speaker": "Glaucia Lemos",
-    "cue": "Deixe a plateia responder antes de mostrar os R$ 120. As pausas são sugestões. Avance com a seta no seu ritmo.",
+    "cue": "Aponte pro cabo quando os 120 aparecerem. Ele é o motivo de ter duas linhas nessa compra.",
     "body": [
-      "[06:29 · A compra fictícia] Pra explicar o experimento do slide anterior, eu inventei uma compra. Um fone de cem reais e um cabo de vinte. Quanto a gente vendeu só em fones?",
-      "[06:45 · A soma sem filtro] Cento e vinte? O SQL rodou, mas somou o cabo também. Como eu mostro pro modelo o que filtrar?",
-      "[06:56 · O exemplo do cabo] Eu mostro como somar só os cabos. Olhem o WHERE. Pra responder sobre os fones, o que precisa mudar?",
-      "[07:07 · Só fones] Troco cabo por fone. Cem reais. O exemplo mostrou como filtrar sem dar a resposta. Quando o modelo segue esse exemplo no contexto, sem novo treinamento, é in-context learning."
+      "[06:29 · A compra] Pra ilustrar o experimento, eu inventei uma compra. Quero saber quanto vendi só em fones. Coloquei o cabo aí de propósito.",
+      "[06:42 · O cabo] Olha lá, cento e vinte reais. Somou tudo. Se eu tivesse cadastrado só o fone, esse erro passava no meu teste.",
+      "[06:54 · A consulta de exemplo] Aí eu passo pro modelo o SQL que a equipe usa pra calcular a venda de cabos. Repara no WHERE.",
+      "[07:06 · O filtro] Ele troca cabo por fone e chega nos cem reais. Isso é in-context learning. O modelo usou o exemplo da conversa sem precisar de novo treinamento."
     ],
     "sync": [
       0,
@@ -240,7 +240,7 @@ const falasDoPalco = [
       2,
       3
     ],
-    "next": "E como a gente define uma vez só, pra vários agentes, quem é o cliente?",
+    "next": "Agora olha a dificuldade quando a palavra é “cliente”.",
     "refs": [],
     "support": [
       "[Exemplo didático] Esta compra é fictícia e independente do pedido 42. A tabela itens tem duas linhas. Cada valor representa o total da linha. O SQL do cabo ilustra uma referência possível. O guia do autor não publica a consulta exata.",
@@ -250,25 +250,25 @@ const falasDoPalco = [
     "visual": "A compra fictícia ilustra o papel da consulta de exemplo. A soma passa de R$ 120 para R$ 20 e depois para R$ 100.",
     "actions": [
       {
-        "after": "Quanto a gente vendeu só em fones?",
+        "after": "Coloquei o cabo aí de propósito.",
         "key": "→",
         "effect": "Mostrar a soma dos dois itens",
         "pause": 3
       },
       {
-        "after": "Como eu mostro pro modelo o que filtrar?",
+        "after": "esse erro passava no meu teste.",
         "key": "→",
         "effect": "Filtrar o cabo e mostrar R$ 20",
         "pause": 2
       },
       {
-        "after": "Pra responder sobre os fones, o que precisa mudar?",
+        "after": "Repara no WHERE.",
         "key": "→",
         "effect": "Selecionar o fone e mostrar R$ 100",
         "pause": 3
       },
       {
-        "after": "quem é o cliente?",
+        "after": "Agora olha a dificuldade quando a palavra é “cliente”.",
         "key": "→",
         "effect": "Caso 2 · O atraso da Filial Sul",
         "pause": 1,
@@ -283,14 +283,14 @@ const falasDoPalco = [
     "start": 445,
     "seconds": 91,
     "body": [
-      "[07:25 · O atraso] Pessoal, vamos sair da loja. Imaginem que somos o fornecedor do Grupo Ipê. Nesse caso fictício, uma entrega nossa chegou doze dias atrasada. Quem tem direito à multa? O agente recebeu uma instrução de quatro palavras.",
-      "[07:44 · O grupo] “Compense o cliente Ipê.” Qual cliente? Quando abrimos o CRM, encontramos o Grupo Ipê inteiro, com várias filiais. Só que a palavra “cliente” pode mudar de sentido de uma área pra outra. Vamos abrir a fatura dessa entrega.",
-      "[08:05 · A filial] Aqui no ERP, a gente vê que a cobrança saiu no CNPJ da Filial Sul. Já sabemos quem recebeu a fatura. E quem pediu a compensação?",
-      "[08:18 · O suporte] A Luísa. Ela abriu o chamado em nome da Filial Sul. Olha quantas nuances numa palavra só. Temos um grupo, uma filial e uma pessoa. E quem tem direito à multa? Vamos consultar o contrato.",
-      "[08:34 · A regra] A entrega atrasou doze dias. Passou dos dez previstos no contrato. Agora, o contrato cobre a Filial Sul? E ela assinou algum termo abrindo mão da multa?"
+      "[07:25 · A demanda] Imagina que a gente fornece mercadoria pro Grupo Ipê. Uma entrega nossa atrasou doze dias. O atendimento quer automatizar o pagamento da multa. E a descrição da tarefa que chega pra gente é essa aqui.",
+      "[07:42 · A conta comercial] “Compense o cliente Ipê.” Qual cliente? Eu abro o CRM e encontro o Grupo Ipê. Faz sentido pro pessoal de Vendas, que negocia com o grupo inteiro. Só que eu preciso lançar um crédito em algum CNPJ.",
+      "[08:01 · A fatura] Aí eu vou no ERP e pego a nota dessa entrega. Filial Sul. Eu já consigo imaginar o código. Pega o CNPJ da nota e lança o crédito. Só que tem uma suposição minha aí.",
+      "[08:19 · O chamado] Eu assumi que quem recebeu a fatura tem direito à multa. O chamado da Luísa confirma que ela fez o pedido em nome da filial. Pra saber se eu posso usar aquele CNPJ, eu preciso ler o contrato.",
+      "[08:38 · A cláusula] Passou de dez dias. Mas o contrato cobre a Filial Sul? Ela assinou algum termo abrindo mão da multa?"
     ],
-    "cue": "Depois de perguntar “Qual cliente?”, faça uma pausa curta. Apresente uma pista por vez.",
-    "next": "Uma ontologia de contexto ajuda o agente a identificar quais condições se aplicam a essa entrega. Mas o que é uma ontologia?",
+    "cue": "Conte o caso do ponto de vista de quem vai implementar a compensação. Deixe o contrato aparecer por último.",
+    "next": "Pra explicar o que é uma ontologia de contexto, eu vou começar pela cobertura.",
     "refs": [
       "ddd"
     ],
@@ -309,22 +309,22 @@ const falasDoPalco = [
     "visual": "Uma abertura separa a loja do caso fictício do Grupo Ipê. O cadastro, a fatura e o atendimento dizem coisas diferentes. O contrato define a cobertura.",
     "actions": [
       {
-        "after": "O agente recebeu uma instrução de quatro palavras.",
+        "after": "é essa aqui.",
         "key": "→",
         "effect": "Mostrar a instrução e o cadastro comercial"
       },
       {
-        "after": "Vamos abrir a fatura dessa entrega.",
+        "after": "Só que eu preciso lançar um crédito em algum CNPJ.",
         "key": "→",
         "effect": "Mostrar a filial faturada"
       },
       {
-        "after": "E quem pediu a compensação?",
+        "after": "Só que tem uma suposição minha aí.",
         "key": "→",
         "effect": "Mostrar quem abriu o atendimento"
       },
       {
-        "after": "Vamos consultar o contrato.",
+        "after": "eu preciso ler o contrato.",
         "key": "→",
         "effect": "Mostrar a regra do contrato e a possibilidade de abrir mão da multa"
       },
@@ -332,7 +332,7 @@ const falasDoPalco = [
         "key": "→",
         "slide": 8,
         "effect": "O que é uma ontologia?",
-        "after": "Mas o que é uma ontologia?"
+        "after": "eu vou começar pela cobertura."
       }
     ]
   },
@@ -343,13 +343,13 @@ const falasDoPalco = [
     "start": 536,
     "seconds": 96,
     "body": [
-      "[08:56 · Ontologia] É aqui que entra a ontologia. Mas, Glaucia, o que é uma ontologia? É um modelo que define os conceitos de uma área, as relações entre eles e as regras que permitem tirar conclusões.",
-      "[09:13 · A definição de Gruber] Tom Gruber usa a expressão “especificação explícita de uma conceitualização”. Traduzindo, eu e a equipe de Contratos precisamos combinar o significado de “cobertura” e escrever essa definição de um jeito que o sistema consiga usar. Nenhum framework de orquestração decide isso por nós.",
-      "[09:35 · A frase da tela] Olhem a seta de cima. “O contrato cobre a filial.” Contrato e filial são duas classes, dois tipos de coisa. O verbo “cobre” dá nome à propriedade que liga os dois. Se eu encontrar “Filial Sul” só no endereço de correspondência, eu sei onde entregar uma carta. Pra comprovar a cobertura, preciso da cláusula.",
-      "[10:02 · Inferência] Agora vamos ler a seta de baixo, da direita pra esquerda. Se o contrato cobre a filial, a filial é beneficiária daquele contrato. Essa regra é um axioma, uma afirmação que nós adotamos no modelo. Aplicar a regra a um fato e tirar uma conclusão é fazer uma inferência."
+      "[08:56 · A busca no contrato] Se eu der um Control F nesse contrato e procurar por “Filial Sul”, eu vou achar. Inclusive, pode ser que eu ache logo na primeira página. Está escrito lá “Toda correspondência deve ser enviada pra Filial Sul”.",
+      "[09:16 · A cláusula] Imagina eu liberar um pagamento porque achei o endereço da filial. Parece absurdo quando a gente fala assim, né? Mas, se o meu teste do RAG só verifica se o trecho que voltou tem o nome da filial, esse trecho passa.",
+      "[09:38 · A seta de cima] É aqui que a ontologia ajuda. Olha a seta de cima. Contrato e filial são as classes, os tipos de entidade que eu estou modelando. Agora lê a relação entre elas. O contrato cobre a filial. Pra afirmar isso eu preciso da cláusula de cobertura.",
+      "[10:05 · A seta de volta] Agora olha a seta voltando. A filial é beneficiária daquele contrato. De onde saiu essa informação, se a palavra “beneficiária” nem apareceu no texto? A gente definiu, nesse modelo, que toda filial coberta é beneficiária. Aplicar essa regra ao que eu li na cláusula é fazer uma inferência."
     ],
-    "cue": "Leia a seta de cima como uma frase. A de baixo mostra o que podemos concluir.",
-    "next": "Vamos colocar os nomes do caso do Grupo Ipê nesse desenho.",
+    "cue": "Compare o endereço com a cláusula. Leia a seta de volta só depois de avançar.",
+    "next": "Deixa eu colocar a Filial Sul aqui no desenho.",
     "refs": [
       "gruber",
       "noy",
@@ -357,6 +357,7 @@ const falasDoPalco = [
     ],
     "speaker": "Glaucia Lemos",
     "support": [
+      "[Regra e inferência] Neste modelo, se um contrato cobre uma filial, então ela é beneficiária daquele contrato. Essa regra é um axioma do nosso modelo. A inferência é concluir, a partir da cobertura registrada, que a Filial Sul é beneficiária. Uma simples menção deixa a cobertura em aberto.",
       "[Fonte] Thomas Gruber, A Translation Approach to Portable Ontology Specifications, 1993. Um axioma é uma afirmação adotada no modelo. A regra de cobertura é um exemplo criado pra palestra.",
       "[Outro exemplo de negócio] Uma mesma pessoa pode atender uma venda e comprar em outra. O papel depende do pedido. Declarar esses dois tipos como disjuntos para sempre impediria representar esse caso."
     ],
@@ -367,7 +368,7 @@ const falasDoPalco = [
     "visual": "Dois tipos e uma relação. A seta contínua vai do contrato à filial. A tracejada volta da filial ao contrato e mostra o papel que a cobertura permite inferir neste modelo.",
     "actions": [
       {
-        "after": "Pra comprovar a cobertura, preciso da cláusula.",
+        "after": "eu preciso da cláusula de cobertura.",
         "key": "→",
         "effect": "Exibir a conclusão que a regra permite tirar"
       },
@@ -375,7 +376,7 @@ const falasDoPalco = [
         "key": "→",
         "slide": 9,
         "effect": "O que é um grafo de conhecimento?",
-        "after": "Vamos colocar os nomes do caso do Grupo Ipê nesse desenho."
+        "after": "Deixa eu colocar a Filial Sul aqui no desenho."
       }
     ]
   },
@@ -386,13 +387,13 @@ const falasDoPalco = [
     "start": 632,
     "seconds": 83,
     "body": [
-      "[10:32 · Os nós e as arestas] Agora nós temos um grafo de conhecimento. O que é isso? É uma rede de fatos sobre entidades e as relações entre elas. Os pontos são os nós, os nodes. As ligações são as arestas. Vamos ler de cima pra baixo. O Grupo Ipê inclui a Filial Sul.",
-      "[10:56 · Quem representa a filial] A Luísa representa a Filial Sul. Duas setas chegam à mesma filial. Aqui vocês leem o nome. Por baixo, o sistema usa um identificador pra distinguir filiais com nomes parecidos. Falta uma relação. Quem cobre essa filial?",
-      "[11:14 · A tripla] O contrato cobre a Filial Sul. Parece aula de português, né? Em RDF, esse fato é uma tripla. O contrato é o sujeito, “cobre” é o predicado e a Filial Sul é o objeto.",
-      "[11:30 · Três fatos, um pedido] Reparem que as três setas apontam pra Filial Sul. São três fatos distintos que o agente usa pra analisar um único pedido de compensação. Se a Luísa nunca tivesse aberto o chamado, o contrato ainda cobriria a filial? Sim. Pela regra da nossa ontologia, é essa cobertura que faz da Filial Sul a beneficiária."
+      "[10:32 · O grupo] Aqui a gente juntou os fatos que vieram de fontes diferentes num grafo de conhecimento. Olha lá em cima. O Grupo Ipê inclui a Filial Sul. Cada um é um nó. A ligação entre eles, com o verbo “inclui”, é o que a gente chama de aresta.",
+      "[10:57 · O atendimento] Aqui no meio está a Luísa. Ela representa a Filial Sul. Se fosse o Carlos que tivesse aberto o chamado, eu trocaria a Luísa pelo Carlos aqui no meio. O grupo continuaria o mesmo.",
+      "[11:15 · A cobertura] E aqui embaixo está a relação que resolve a nossa dúvida. O contrato cobre a Filial Sul. Quem trabalha com RDF vai reconhecer uma tripla aí. Sujeito, predicado e objeto.",
+      "[11:31 · A solicitação] Repara que as três setas chegam na mesma filial. A gente está analisando um único pedido de compensação. Dos três fatos, é a cobertura que me permite concluir que a Filial Sul é a beneficiária."
     ],
-    "cue": "Leia cada seta como uma frase. Quando as três aparecerem, aponte para a Filial Sul. Dê tempo pra plateia responder à pergunta sobre o chamado da Luísa.",
-    "next": "Mas será que a multa é devida?",
+    "cue": "Aponte pra Filial Sul enquanto lê as três relações. Troque a pessoa do chamado pra mostrar o que permanece igual.",
+    "next": "Agora, eu ainda posso pagar uma multa indevida pra filial certa.",
     "refs": [
       "kg",
       "c2"
@@ -410,12 +411,12 @@ const falasDoPalco = [
     "visual": "Três relações chegam à Filial Sul. Só a relação de cobertura permite concluir quem é a beneficiária.",
     "actions": [
       {
-        "after": "O Grupo Ipê inclui a Filial Sul.",
+        "after": "o que a gente chama de aresta.",
         "key": "→",
         "effect": "Ligar a Luísa à filial"
       },
       {
-        "after": "Quem cobre essa filial?",
+        "after": "O grupo continuaria o mesmo.",
         "key": "→",
         "effect": "Ler a relação de cobertura"
       },
@@ -423,7 +424,7 @@ const falasDoPalco = [
         "key": "→",
         "slide": 10,
         "effect": "O que é uma ontologia de contexto?",
-        "after": "Mas será que a multa é devida?"
+        "after": "eu ainda posso pagar uma multa indevida pra filial certa."
       }
     ]
   },
@@ -434,15 +435,17 @@ const falasDoPalco = [
     "seconds": 83,
     "time": "1min23s",
     "speaker": "Glaucia Lemos",
-    "cue": "Aponte para o significado à esquerda. Só mostre o aditivo quando a história voltar à filial.",
+    "cue": "Faça uma pausa depois de “o que eu ponho ali?”. Aponte pra esquerda antes de mostrar o aditivo.",
     "body": [
-      "[11:55 · O que continua valendo] A Filial Sul continua sendo beneficiária mesmo que abra mão da multa. É o que está à esquerda, o significado de “cobrir”. O que pode mudar é a obrigação de pagar por essa entrega.",
-      "[12:13 · Ontologia de contexto] Uma ontologia de contexto descreve quais circunstâncias importam numa situação e como elas se relacionam. Em 2004, Wang e equipe já faziam isso na CONON. Um dos exemplos deles liga uma pessoa ao lugar onde ela está. Na nossa entrega, importa quando a dispensa vale.",
-      "[12:37 · O aditivo] A filial pode assinar um aditivo, um documento que complementa o contrato. Aqui ele permite dispensar a multa. Eu preciso conferir três coisas. A dispensa inclui essa entrega? A data está dentro do período? A filial assinou?",
-      "[12:57 · A linha do tempo] A entrega está incluída. O dia treze está dentro do período. Mas a consulta da assinatura deu timeout. Isso prova que ninguém assinou? Não. Nós ficamos sem resposta. O crédito vai pra revisão."
+      "[11:55 · Duas entregas] Eu tenho duas entregas pra mesma filial. Nas duas, a gente atrasou doze dias. A filial abriu mão da multa da primeira e quer receber a da segunda.",
+      "[12:09 · O campo no cadastro] Agora, se eu criei um campo “dispensar multa” no cadastro da filial, o que eu ponho ali? Se eu marcar sim, dispenso as duas. Se eu marcar não, posso pagar as duas. E olha ali à esquerda. O contrato continua cobrindo a filial nos dois casos.",
+      "[12:33 · O aditivo] Então eu preciso ligar a dispensa à entrega. A filial precisa assinar um aditivo ao contrato, que diz pra qual entrega a dispensa vale e por quanto tempo. Quando eu modelo como essa entrega, o período e a assinatura se relacionam, estou construindo uma ontologia de contexto.",
+      "[12:57 · A consulta] O aditivo inclui a primeira entrega. Ela chegou no dia treze, dentro do prazo. Só que a consulta da assinatura deu timeout. Se eu traduzir isso como “não assinou”, posso pagar uma multa que a filial já dispensou."
     ],
-    "next": "Vamos ver quem impede o pagamento.",
+    "next": "É por isso que esse pedido vai pra revisão.",
     "support": [
+      "[Se perguntarem o que muda na decisão] Com dispensa assinada, vigente e aplicável a essa entrega, não há multa a pagar. Com ausência de dispensa confirmada, o processo ainda verifica a aprovação e as demais condições. Com assinatura incerta, encaminha pra revisão. O contrato continua cobrindo a filial nos três cenários.",
+      "[Como implementar] No exemplo de código, a dispensa faz referência ao contrato C9 e à entrega E12. A fonte informa a versão e o estado da dispensa. A função recebe o resultado da verificação de vigência. Ela não lê nem valida a assinatura no PDF.",
       "[O exemplo do artigo] Na CONON, se uma pessoa está em um quarto e o quarto fica em uma casa, as relações de localização permitem inferir que a pessoa está nessa casa. O contrato da filial é uma aplicação didática nossa.",
       "[Referência] Wang, Zhang, Gu e Pung, Ontology Based Context Modeling and Reasoning using OWL, 2004. A ontologia de contexto modela a situação. A janela de contexto da LLM é o espaço que o modelo tem para processar a entrada."
     ],
@@ -459,12 +462,12 @@ const falasDoPalco = [
     "visual": "A filial continua coberta. A validade da dispensa depende da entrega, da data e da assinatura.",
     "actions": [
       {
-        "after": "Na nossa entrega, importa quando a dispensa vale.",
+        "after": "O contrato continua cobrindo a filial nos dois casos.",
         "key": "→",
         "effect": "Mostrar a dispensa por aditivo"
       },
       {
-        "after": "A filial assinou?",
+        "after": "estou construindo uma ontologia de contexto.",
         "key": "→",
         "effect": "Conferir data e assinatura"
       },
@@ -472,7 +475,7 @@ const falasDoPalco = [
         "key": "→",
         "slide": 11,
         "effect": "Quem autoriza a compensação?",
-        "after": "Vamos ver quem impede o pagamento."
+        "after": "É por isso que esse pedido vai pra revisão."
       }
     ]
   },
@@ -483,14 +486,14 @@ const falasDoPalco = [
     "start": 798,
     "seconds": 82,
     "body": [
-      "[13:18 · Quem decide] Quem segura esse crédito é o serviço de pagamento. O agente pode escolher a ferramenta e a entrega certas. O serviço ainda precisa aplicar as regras do contrato. Essa combinação de um modelo neural com regras explícitas é um exemplo de arquitetura neurossimbólica.",
-      "[13:38 · Busca] Vamos acompanhar o caminho na tela. O RAG ajuda a localizar a cláusula em vigor. Ela fala em mais de dez dias. Mas como nós contamos esses dias?",
-      "[13:51 · Semântica] Neste contrato são dias corridos. A entrega estava prometida pro dia primeiro e chegou no dia treze. São doze dias de atraso. Passou do limite.",
-      "[14:03 · Grafo] O grafo mostra qual filial o contrato cobre. É a Filial Sul.",
-      "[14:09 · Processo] O serviço confere as permissões e a situação da operação. Sem a confirmação da assinatura, o crédito continua em revisão. Pra chegar a essa decisão, o serviço pode consultar o contrato e devolver ao agente só o resultado que ele tem permissão pra ver. E se o processo mudar amanhã? Eu pergunto pro time de Contratos “mudou só a tela de assinatura ou mudou o que vale como dispensa?”. Isso é governança. Se a definição mudou, a gente revisa a ontologia, ajusta a regra e testa de novo."
+      "[13:18 · A ferramenta] Agora, quem segura esse pagamento? Se vocês abrirem o código que está no repositório, reparem no que o agente passa pra ferramenta. Só o identificador da entrega.",
+      "[13:32 · A cláusula] O agente usa o RAG pra explicar pro usuário o que diz a cláusula. Mas quem confere qual versão do contrato vale praquela entrega é o serviço. Aqui a multa só se aplica acima de dez dias.",
+      "[13:51 · A contagem] Nesse contrato a gente conta dias corridos. Era pra chegar dia primeiro, chegou dia treze. Deu doze dias de atraso.",
+      "[14:01 · A filial] Aí o serviço confere se a filial da nota é a mesma que o contrato cobre. Bateu. É a Filial Sul.",
+      "[14:11 · A decisão] A assinatura continua incerta. Mesmo que eu tenha alçada pra aprovar, o serviço devolve “revisar”. No teste, eu confiro também o saldo. Tem que ficar igual. É daí que vem o nome “neurossimbólica” ali em cima. O modelo neural interpreta o pedido e as regras explícitas do serviço controlam o pagamento."
     ],
-    "cue": "Feche o caso do contrato. Anuncie a volta à compra da Ana com o Pedro.",
-    "next": "Agora o Pedro vai voltar ao reembolso da Ana e mostrar onde o código bloqueia um crédito indevido. Com vocês, Pedro Mello.",
+    "cue": "Explique o que entra na chamada da ferramenta e termine pelo que aconteceu com o saldo.",
+    "next": "Pedro, mostra pra gente como isso funciona no reembolso da Ana?",
     "refs": [
       "rag",
       "metric",
@@ -498,6 +501,8 @@ const falasDoPalco = [
     ],
     "speaker": "Glaucia Lemos",
     "support": [
+      "[Se a plateia perguntar sobre a ordem] A sessão já precisa ter acesso à entrega antes que os dados sejam revelados. O desenho separa responsabilidades. Na função de exemplo, o serviço confere primeiro a permissão de acesso.",
+      "[Governança] Se o time de Contratos trocar “dias corridos” por “dias úteis”, precisamos versionar a regra, saber desde quando se aplica e testar entregas que atravessam um fim de semana. Se mudar só a tela de assinatura, a definição de dispensa pode continuar igual.",
       "[Sobre a arquitetura] Essas responsabilidades podem ficar no mesmo serviço. O RAG pode usar busca vetorial, busca por palavras ou consultas a grafos. A camada semântica também pode incluir relações. Cada entrada do desenho indica o que testar.",
       "[Sobre as garantias] Uma busca determinística também pode trazer a versão errada. Repetir a decisão com os mesmos dados e regras ajuda a investigar uma falha. Ainda precisamos conferir a qualidade dos dados e lidar com indisponibilidade e transações entre serviços."
     ],
@@ -510,12 +515,12 @@ const falasDoPalco = [
     "visual": "O agente propõe uma compensação. O serviço confere a cláusula, a contagem do atraso, a beneficiária e as condições para autorizar a operação.",
     "actions": [
       {
-        "after": "Mas como nós contamos esses dias?",
+        "after": "Aqui a multa só se aplica acima de dez dias.",
         "key": "→",
         "effect": "Conferir o cálculo do atraso"
       },
       {
-        "after": "Passou do limite.",
+        "after": "Deu doze dias de atraso.",
         "key": "→",
         "effect": "Mostrar a filial coberta"
       },
@@ -528,7 +533,7 @@ const falasDoPalco = [
         "key": "→",
         "slide": 12,
         "effect": "Início do Pedro · Reembolso da Ana",
-        "after": "Com vocês, Pedro Mello."
+        "after": "Pedro, mostra pra gente como isso funciona no reembolso da Ana?"
       }
     ]
   },
