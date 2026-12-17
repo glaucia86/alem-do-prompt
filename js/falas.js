@@ -158,7 +158,7 @@ const falasDoPalco = [
     "cue": "Aponte pro GROUP BY. Antes de apresentar o experimento, lembre que a equipe de Logística já tem consultas prontas.",
     "body": [
       "[04:41 · A compra da Ana] Vamos voltar lá pro dia da compra, antes da devolução. A Ana mora no Rio de Janeiro e pediu pra entregar o fone em São Paulo. Aí eu pergunto pro agente “quanto a loja vendeu por cidade?” Parece simples, né? Mas de qual cidade eu estou falando?",
-      "[05:00 · Marketing] Se eu trabalho no Marketing, eu quero saber onde moram as pessoas que compram da gente. Então eu vou lá no cadastro da Ana. Ela mora no Rio. Os cem reais entram no Rio de Janeiro. Agora eu vou fazer a mesma pergunta pra Logística.",
+      "[05:00 · Marketing] Se eu trabalho no Marketing, eu quero saber onde moram os nossos clientes. Então eu vou lá no cadastro da Ana. Ela mora no Rio. Os cem reais entram no Rio de Janeiro. Agora eu vou fazer a mesma pergunta pra Logística.",
       "[05:17 · Logística] Pra onde foi a caixa com o fone? São Paulo. O Marketing olha pra quem comprou. A Logística, pra onde a caixa chegou. Lembra do Bounded Context, lá do DDD? A mesma palavra, “cidade”, muda de sentido conforme a área. Olha o GROUP BY ali embaixo. Troquei só a coluna. Se eu testar só o total de cem reais, passa nos dois casos.",
       "[05:42 · As consultas da equipe] Agora, pessoal, imagina que eu tenha um histórico de consultas SQL que o próprio time de Logística já usa pra gerar esses relatórios. Será que, se eu mostrar algumas dessas consultas, o modelo entende melhor o que eu tô pedindo? Olha que interessante o experimento que o Syed Humair fez. Ele pegou onze modelos e pediu pra cada um transformar uma pergunta em SQL, com três tentativas. Na primeira rodada, sem nenhuma consulta de referência…",
       "[06:12 · Sem exemplo] Quase todos erraram. Na segunda, ele deu um exemplo de SQL junto com a pergunta.",
@@ -229,10 +229,10 @@ const falasDoPalco = [
     "speaker": "Glaucia Lemos",
     "cue": "Espere a plateia fazer a conta. Quando aparecerem os R$ 120, aponte pro cabo e explique por que você o incluiu.",
     "body": [
-      "[06:29 · A compra] Pra ilustrar o experimento, imagina que, em outra compra, a Ana levou um fone de cem reais e um cabo de vinte. Quanto a gente vendeu só em fones?",
-      "[06:44 · Por que o cabo importa] Olha, o agente somou a compra inteira e me trouxe cento e vinte reais. Agora, se eu tirasse o cabo, até essa consulta errada ia me devolver cem reais.",
-      "[06:58 · O exemplo] Aí eu mostro pro modelo como a gente calcula a venda de cabos. Repara que o WHERE escolhe qual produto entra na soma.",
-      "[07:10 · O filtro] Pra chegar nos cem reais, o modelo aproveitou o exemplo e trocou “cabo” por “fone” no filtro. É o que a gente chama de in-context learning."
+      "[06:29 · A compra] Pra ilustrar o experimento, imagina outra compra da Ana, um fone de cem reais e um cabo de vinte. Quanto nós vendemos só em fones?",
+      "[06:42 · Por que o cabo importa] O agente somou a compra inteira e deu cento e vinte. Sem o cabo, até essa consulta errada ia me devolver cem reais.",
+      "[06:54 · O exemplo] Aí eu mostro pro modelo como nós calculamos a venda de cabos. Olha como o WHERE define qual produto entra na soma.",
+      "[07:05 · In-context learning] Pra chegar nos cem reais, o modelo trocou “cabo” por “fone” no filtro. Ele usou o exemplo que eu dei na conversa pra resolver uma pergunta nova, sem precisar de outro treinamento. É o que nós chamamos de in-context learning."
     ],
     "sync": [
       0,
@@ -244,7 +244,7 @@ const falasDoPalco = [
     "refs": [],
     "support": [
       "[Por que o teste passa?] Com um único item, somar a compra inteira e somar só os fones dá o mesmo resultado. O cabo cria uma diferença de vinte reais entre as duas consultas. É isso que permite ao teste detectar a falta do filtro.",
-      "[In-context learning] A consulta dos cabos mostra como filtrar por produto. O modelo usa esse padrão na hora de responder, sem outro treinamento. Quem calcula o valor é o banco ao executar o SQL.",
+      "[In-context learning] “In-context” quer dizer que o exemplo está disponível na entrada que o modelo recebe. Aqui ele usa uma consulta como referência pra gerar outra, sem atualizar os pesos. O banco executa o SQL e calcula o total. Se o exemplo sair do contexto, o modelo pode deixar de seguir aquele padrão.",
       "[Exemplo didático] Esta compra é fictícia e independente do pedido 42. A tabela itens tem duas linhas. Cada valor representa o total da linha. O SQL do cabo ilustra uma referência possível. O guia do autor não publica a consulta exata.",
       "[Ligação com o experimento] A consulta do cabo mostra como filtrar por produto sem dar o valor das vendas de fones. Os R$ 120 ilustram um erro possível. O autor não atribui esse erro aos modelos.",
       "[Da pergunta à regra] O esquema do banco mostra as duas colunas. Qual delas a Logística usa pra calcular as vendas por cidade? Será que eu preciso mostrar um SQL pra cada pergunta? Como eu posso definir essa regra uma vez e deixar vários agentes consultarem a mesma definição?"
@@ -252,7 +252,7 @@ const falasDoPalco = [
     "visual": "A compra fictícia ilustra o papel da consulta de exemplo. A soma passa de R$ 120 para R$ 20 e depois para R$ 100.",
     "actions": [
       {
-        "after": "Quanto a gente vendeu só em fones?",
+        "after": "Quanto nós vendemos só em fones?",
         "key": "→",
         "effect": "Mostrar a soma dos dois itens",
         "pause": 2
@@ -285,7 +285,7 @@ const falasDoPalco = [
     "start": 445,
     "seconds": 91,
     "body": [
-      "[07:25 · A demanda] Imagina que a gente fornece mercadoria pro Grupo Ipê. Uma entrega nossa atrasou doze dias. O atendimento quer automatizar o pagamento da multa. E a descrição da tarefa que chega pra gente é essa aqui.",
+      "[07:25 · A demanda] Imagina que nós fornecemos mercadoria pro Grupo Ipê. Uma entrega nossa atrasou doze dias. O atendimento quer automatizar o pagamento da multa. E a descrição da tarefa que chega pra nós é essa aqui.",
       "[07:42 · A conta comercial] “Compense o cliente Ipê.” Qual cliente? Eu abro o CRM e encontro o Grupo Ipê. Faz sentido pro pessoal de Vendas, que negocia com o grupo inteiro. Só que eu preciso lançar um crédito em algum CNPJ.",
       "[08:01 · A fatura] Aí eu vou no ERP e pego a nota dessa entrega. Filial Sul. Eu já consigo imaginar o código. Pega o CNPJ da nota e lança o crédito. Só que tem uma suposição minha aí.",
       "[08:19 · O chamado] Eu assumi que quem recebeu a fatura tem direito à multa. O chamado da Luísa confirma que ela fez o pedido em nome da filial. Pra saber se eu posso usar aquele CNPJ, eu preciso ler o contrato.",
@@ -346,9 +346,9 @@ const falasDoPalco = [
     "seconds": 96,
     "body": [
       "[08:56 · A busca no contrato] Se eu der um Control F nesse contrato e procurar por “Filial Sul”, eu vou achar. Inclusive, pode ser que eu ache logo na primeira página. Está escrito lá “Toda correspondência deve ser enviada pra Filial Sul”.",
-      "[09:16 · A cláusula] Imagina eu liberar um pagamento porque achei o endereço da filial. Parece absurdo quando a gente fala assim, né? Mas, se o meu teste do RAG só verifica se o trecho que voltou tem o nome da filial, esse trecho passa.",
+      "[09:16 · A cláusula] Imagina eu liberar um pagamento porque achei o endereço da filial. Parece absurdo quando nós falamos assim, né? Mas, se o meu teste do RAG só verifica se o trecho que voltou tem o nome da filial, esse trecho passa.",
       "[09:38 · A seta de cima] É aqui que a ontologia ajuda. Olha a seta de cima. Contrato e filial são as classes, os tipos de entidade que eu estou modelando. Agora lê a relação entre elas. O contrato cobre a filial. Pra afirmar isso eu preciso da cláusula de cobertura.",
-      "[10:05 · A seta de volta] Agora olha a seta voltando. A filial é beneficiária daquele contrato. De onde saiu essa informação, se a palavra “beneficiária” nem apareceu no texto? A gente definiu, nesse modelo, que toda filial coberta é beneficiária. Aplicar essa regra ao que eu li na cláusula é fazer uma inferência."
+      "[10:05 · A seta de volta] Agora olha a seta voltando. A filial é beneficiária daquele contrato. De onde saiu essa informação, se a palavra “beneficiária” nem apareceu no texto? Nesse modelo, nós definimos que toda filial coberta é beneficiária. Aplicar essa regra ao que eu li na cláusula é fazer uma inferência."
     ],
     "cue": "Compare o endereço com a cláusula. Leia a seta de volta só depois de avançar.",
     "next": "Deixa eu colocar a Filial Sul aqui no desenho.",
@@ -389,10 +389,10 @@ const falasDoPalco = [
     "start": 632,
     "seconds": 83,
     "body": [
-      "[10:32 · O grupo] Aqui a gente juntou os fatos que vieram de fontes diferentes num grafo de conhecimento. Olha lá em cima. O Grupo Ipê inclui a Filial Sul. Cada um é um nó. A ligação entre eles, com o verbo “inclui”, é o que a gente chama de aresta.",
+      "[10:32 · O grupo] Aqui nós juntamos os fatos que vieram de fontes diferentes num grafo de conhecimento. Olha lá em cima. O Grupo Ipê inclui a Filial Sul. Cada um é um nó. A ligação entre eles, com o verbo “inclui”, é o que nós chamamos de aresta.",
       "[10:57 · O atendimento] Aqui no meio está a Luísa. Ela representa a Filial Sul. Se fosse o Carlos que tivesse aberto o chamado, eu trocaria a Luísa pelo Carlos aqui no meio. O grupo continuaria o mesmo.",
       "[11:15 · A cobertura] E aqui embaixo está a relação que resolve a nossa dúvida. O contrato cobre a Filial Sul. Quem trabalha com RDF vai reconhecer uma tripla aí. Sujeito, predicado e objeto.",
-      "[11:31 · A solicitação] Repara que as três setas chegam na mesma filial. A gente está analisando um único pedido de compensação. Dos três fatos, é a cobertura que me permite concluir que a Filial Sul é a beneficiária."
+      "[11:31 · A solicitação] Repara que as três setas chegam na mesma filial. Nós estamos analisando um único pedido de compensação. Dos três fatos, é a cobertura que me permite concluir que a Filial Sul é a beneficiária."
     ],
     "cue": "Aponte pra Filial Sul enquanto lê as três relações. Troque a pessoa do chamado pra mostrar o que permanece igual.",
     "next": "Agora, eu ainda posso pagar uma multa indevida pra filial certa.",
@@ -413,7 +413,7 @@ const falasDoPalco = [
     "visual": "Três relações chegam à Filial Sul. Só a relação de cobertura permite concluir quem é a beneficiária.",
     "actions": [
       {
-        "after": "o que a gente chama de aresta.",
+        "after": "o que nós chamamos de aresta.",
         "key": "→",
         "effect": "Ligar a Luísa à filial"
       },
@@ -439,7 +439,7 @@ const falasDoPalco = [
     "speaker": "Glaucia Lemos",
     "cue": "Faça uma pausa depois de “o que eu ponho ali?”. Aponte pra esquerda antes de mostrar o aditivo.",
     "body": [
-      "[11:55 · Duas entregas] Eu tenho duas entregas pra mesma filial. Nas duas, a gente atrasou doze dias. A filial abriu mão da multa da primeira e quer receber a da segunda.",
+      "[11:55 · Duas entregas] Eu tenho duas entregas pra mesma filial. Nas duas, nós atrasamos doze dias. A filial abriu mão da multa da primeira e quer receber a da segunda.",
       "[12:09 · O campo no cadastro] Agora, se eu criei um campo “dispensar multa” no cadastro da filial, o que eu ponho ali? Se eu marcar sim, dispenso as duas. Se eu marcar não, posso pagar as duas. E olha ali à esquerda. O contrato continua cobrindo a filial nos dois casos.",
       "[12:33 · O aditivo] Então eu preciso ligar a dispensa à entrega. A filial precisa assinar um aditivo ao contrato, que diz pra qual entrega a dispensa vale e por quanto tempo. Quando eu modelo como essa entrega, o período e a assinatura se relacionam, estou construindo uma ontologia de contexto.",
       "[12:57 · A consulta] O aditivo inclui a primeira entrega. Ela chegou no dia treze, dentro do prazo. Só que a consulta da assinatura deu timeout. Se eu traduzir isso como “não assinou”, posso pagar uma multa que a filial já dispensou."
@@ -490,12 +490,12 @@ const falasDoPalco = [
     "body": [
       "[13:18 · A ferramenta] Agora, quem segura esse pagamento? Se vocês abrirem o código que está no repositório, reparem no que o agente passa pra ferramenta. Só o identificador da entrega.",
       "[13:32 · A cláusula] O agente usa o RAG pra explicar pro usuário o que diz a cláusula. Mas quem confere qual versão do contrato vale praquela entrega é o serviço. Aqui a multa só se aplica acima de dez dias.",
-      "[13:51 · A contagem] Nesse contrato a gente conta dias corridos. Era pra chegar dia primeiro, chegou dia treze. Deu doze dias de atraso.",
+      "[13:51 · A contagem] Nesse contrato, nós contamos dias corridos. Era pra chegar dia primeiro, chegou dia treze. Deu doze dias de atraso.",
       "[14:01 · A filial] Aí o serviço confere se a filial da nota é a mesma que o contrato cobre. Bateu. É a Filial Sul.",
       "[14:11 · A decisão] A assinatura continua incerta. Mesmo que eu tenha alçada pra aprovar, o serviço devolve “revisar”. No teste, eu confiro também o saldo. Tem que ficar igual. É daí que vem o nome “neurossimbólica” ali em cima. O modelo neural interpreta o pedido e as regras explícitas do serviço controlam o pagamento."
     ],
     "cue": "Explique o que entra na chamada da ferramenta e termine pelo que aconteceu com o saldo.",
-    "next": "Pedro, mostra pra gente como isso funciona no reembolso da Ana?",
+    "next": "Pedro, mostra pra nós como isso funciona no reembolso da Ana?",
     "refs": [
       "rag",
       "metric",
@@ -535,7 +535,7 @@ const falasDoPalco = [
         "key": "→",
         "slide": 12,
         "effect": "Início do Pedro · Reembolso da Ana",
-        "after": "Pedro, mostra pra gente como isso funciona no reembolso da Ana?"
+        "after": "Pedro, mostra pra nós como isso funciona no reembolso da Ana?"
       }
     ]
   },
