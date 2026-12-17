@@ -227,12 +227,12 @@ const falasDoPalco = [
     "seconds": 56,
     "time": "56s",
     "speaker": "Glaucia Lemos",
-    "cue": "Deixe a plateia fazer a conta. Aponte pro cabo quando aparecerem os cento e vinte reais.",
+    "cue": "Espere a plateia fazer a conta. Quando aparecerem os R$ 120, aponte pro cabo e explique por que você o incluiu.",
     "body": [
-      "[06:29 · A compra] Pra ilustrar o experimento, eu inventei essa compra aqui. Um fone de cem reais e um cabo de vinte. Eu quero saber quanto vendi só em fones.",
-      "[06:44 · O cabo] Deu cento e vinte. Somou tudo. Coloquei o cabo aí de propósito. Se eu tivesse cadastrado só o fone, esse erro passava no meu teste.",
-      "[06:54 · A consulta de exemplo] Aí eu passo pro modelo o SQL que a equipe usa pra calcular a venda de cabos. Repara no WHERE.",
-      "[07:06 · O filtro] Ele troca cabo por fone e chega nos cem reais. Isso é in-context learning. O modelo usou o exemplo da conversa sem precisar de novo treinamento."
+      "[06:29 · A compra] Pra ilustrar o experimento, imagina que, em outra compra, a Ana levou um fone de cem reais e um cabo de vinte. Quanto a gente vendeu só em fones?",
+      "[06:44 · Por que o cabo importa] Olha, o agente somou a compra inteira e me trouxe cento e vinte reais. Agora, se eu tirasse o cabo, até essa consulta errada ia me devolver cem reais.",
+      "[06:58 · O exemplo] Aí eu mostro pro modelo como a gente calcula a venda de cabos. Repara que o WHERE escolhe qual produto entra na soma.",
+      "[07:10 · O filtro] Pra chegar nos cem reais, o modelo aproveitou o exemplo e trocou “cabo” por “fone” no filtro. É o que a gente chama de in-context learning."
     ],
     "sync": [
       0,
@@ -240,9 +240,11 @@ const falasDoPalco = [
       2,
       3
     ],
-    "next": "Agora olha a dificuldade quando a palavra é “cliente”.",
+    "next": "E se o filtro fosse por cliente?",
     "refs": [],
     "support": [
+      "[Por que o teste passa?] Com um único item, somar a compra inteira e somar só os fones dá o mesmo resultado. O cabo cria uma diferença de vinte reais entre as duas consultas. É isso que permite ao teste detectar a falta do filtro.",
+      "[In-context learning] A consulta dos cabos mostra como filtrar por produto. O modelo usa esse padrão na hora de responder, sem outro treinamento. Quem calcula o valor é o banco ao executar o SQL.",
       "[Exemplo didático] Esta compra é fictícia e independente do pedido 42. A tabela itens tem duas linhas. Cada valor representa o total da linha. O SQL do cabo ilustra uma referência possível. O guia do autor não publica a consulta exata.",
       "[Ligação com o experimento] A consulta do cabo mostra como filtrar por produto sem dar o valor das vendas de fones. Os R$ 120 ilustram um erro possível. O autor não atribui esse erro aos modelos.",
       "[Da pergunta à regra] O esquema do banco mostra as duas colunas. Qual delas a Logística usa pra calcular as vendas por cidade? Será que eu preciso mostrar um SQL pra cada pergunta? Como eu posso definir essa regra uma vez e deixar vários agentes consultarem a mesma definição?"
@@ -250,25 +252,25 @@ const falasDoPalco = [
     "visual": "A compra fictícia ilustra o papel da consulta de exemplo. A soma passa de R$ 120 para R$ 20 e depois para R$ 100.",
     "actions": [
       {
-        "after": "Eu quero saber quanto vendi só em fones.",
+        "after": "Quanto a gente vendeu só em fones?",
         "key": "→",
         "effect": "Mostrar a soma dos dois itens",
-        "pause": 3
-      },
-      {
-        "after": "esse erro passava no meu teste.",
-        "key": "→",
-        "effect": "Filtrar o cabo e mostrar R$ 20",
         "pause": 2
       },
       {
-        "after": "Repara no WHERE.",
+        "after": "até essa consulta errada ia me devolver cem reais.",
         "key": "→",
-        "effect": "Selecionar o fone e mostrar R$ 100",
-        "pause": 3
+        "effect": "Filtrar o cabo e mostrar R$ 20",
+        "pause": 1
       },
       {
-        "after": "Agora olha a dificuldade quando a palavra é “cliente”.",
+        "after": "qual produto entra na soma.",
+        "key": "→",
+        "effect": "Selecionar o fone e mostrar R$ 100",
+        "pause": 1
+      },
+      {
+        "after": "E se o filtro fosse por cliente?",
         "key": "→",
         "effect": "Caso 2 · O atraso da Filial Sul",
         "pause": 1,
