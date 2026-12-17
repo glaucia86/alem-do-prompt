@@ -155,16 +155,16 @@ const falasDoPalco = [
     "seconds": 108,
     "time": "1min48s",
     "speaker": "Glaucia Lemos",
-    "cue": "Acompanhe os cem reais da Ana. Deixe o valor mudar de cidade antes de falar de DDD. Aponte pro GROUP BY quando comparar os relatórios.",
+    "cue": "Aponte pro GROUP BY. Antes de apresentar o experimento, lembre que a equipe de Logística já tem consultas prontas.",
     "body": [
       "[04:41 · A compra da Ana] Vamos voltar lá pro dia da compra, antes da devolução. A Ana mora no Rio de Janeiro e pediu pra entregar o fone em São Paulo. Aí eu pergunto pro agente “quanto a loja vendeu por cidade?” Parece simples, né? Mas de qual cidade eu estou falando?",
-      "[05:04 · Marketing] Se eu trabalho no Marketing, eu quero saber onde moram as pessoas que compram da gente. Então eu vou lá no cadastro da Ana. Ela mora no Rio. Os cem reais entram no Rio de Janeiro. Agora eu vou fazer a mesma pergunta pra Logística.",
-      "[05:26 · Logística] Pra onde foi a caixa com o fone? São Paulo. O Marketing olha pra quem comprou. A Logística, pra onde a caixa chegou. Lembra do Bounded Context, lá do DDD? A mesma palavra, “cidade”, muda de sentido conforme a área. Olha o GROUP BY ali embaixo. Troquei só a coluna. Se eu testar só o total de cem reais, passa nos dois casos.",
-      "[05:56 · O experimento] E como eu mostro pro agente qual coluna usar? O Syed Humair testou uma ideia com onze modelos. Cada um teve três tentativas pra transformar uma pergunta em SQL. Primeiro, sem exemplo.",
-      "[06:11 · Sem exemplo] Quase todos erraram. Aí ele incluiu uma consulta de exemplo junto com a pergunta.",
-      "[06:19 · Com exemplo] Dessa vez, quase todos acertaram aquela tarefa."
+      "[05:00 · Marketing] Se eu trabalho no Marketing, eu quero saber onde moram as pessoas que compram da gente. Então eu vou lá no cadastro da Ana. Ela mora no Rio. Os cem reais entram no Rio de Janeiro. Agora eu vou fazer a mesma pergunta pra Logística.",
+      "[05:17 · Logística] Pra onde foi a caixa com o fone? São Paulo. O Marketing olha pra quem comprou. A Logística, pra onde a caixa chegou. Lembra do Bounded Context, lá do DDD? A mesma palavra, “cidade”, muda de sentido conforme a área. Olha o GROUP BY ali embaixo. Troquei só a coluna. Se eu testar só o total de cem reais, passa nos dois casos.",
+      "[05:42 · As consultas da equipe] Agora, pessoal, imagina que eu tenha um histórico de consultas SQL que o próprio time de Logística já usa pra gerar esses relatórios. Será que, se eu mostrar algumas dessas consultas, o modelo entende melhor o que eu tô pedindo? Olha que interessante o experimento que o Syed Humair fez. Ele pegou onze modelos e pediu pra cada um transformar uma pergunta em SQL, com três tentativas. Na primeira rodada, sem nenhuma consulta de referência…",
+      "[06:12 · Sem exemplo] Quase todos erraram. Na segunda, ele deu um exemplo de SQL junto com a pergunta.",
+      "[06:19 · Com exemplo] E aí, quase todos acertaram aquela tarefa."
     ],
-    "next": "Como é que eu dou um exemplo sem entregar a resposta?",
+    "next": "Mas o que tinha nesse exemplo que ajudou tanto? Pessoal, pra vocês entenderem na prática, vamos voltar ao fone e ao cabo.",
     "support": [
       "[Separe os exemplos] Rio e São Paulo ilustram uma ambiguidade criada para a palestra. Syed Humair comparou onze modelos, três tentativas por modelo, com e sem consulta de exemplo, em uma base de demonstração. O relato não atribui todos os erros a uma única causa.",
       "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro.",
@@ -200,7 +200,7 @@ const falasDoPalco = [
         "pause": 1
       },
       {
-        "after": "Primeiro, sem exemplo.",
+        "after": "Na primeira rodada, sem nenhuma consulta de referência…",
         "key": "→",
         "effect": "Revelar o resultado sem exemplo",
         "pause": 1
@@ -212,7 +212,7 @@ const falasDoPalco = [
         "pause": 2
       },
       {
-        "after": "Como é que eu dou um exemplo sem entregar a resposta?",
+        "after": "vamos voltar ao fone e ao cabo.",
         "key": "→",
         "effect": "Quanto vendemos só em fones?",
         "pause": 2,
@@ -227,10 +227,10 @@ const falasDoPalco = [
     "seconds": 56,
     "time": "56s",
     "speaker": "Glaucia Lemos",
-    "cue": "Aponte pro cabo quando os 120 aparecerem. Ele é o motivo de ter duas linhas nessa compra.",
+    "cue": "Deixe a plateia fazer a conta. Aponte pro cabo quando aparecerem os cento e vinte reais.",
     "body": [
-      "[06:29 · A compra] Pra ilustrar o experimento, eu inventei uma compra. Quero saber quanto vendi só em fones. Coloquei o cabo aí de propósito.",
-      "[06:42 · O cabo] Olha lá, cento e vinte reais. Somou tudo. Se eu tivesse cadastrado só o fone, esse erro passava no meu teste.",
+      "[06:29 · A compra] Pra ilustrar o experimento, eu inventei essa compra aqui. Um fone de cem reais e um cabo de vinte. Eu quero saber quanto vendi só em fones.",
+      "[06:44 · O cabo] Deu cento e vinte. Somou tudo. Coloquei o cabo aí de propósito. Se eu tivesse cadastrado só o fone, esse erro passava no meu teste.",
       "[06:54 · A consulta de exemplo] Aí eu passo pro modelo o SQL que a equipe usa pra calcular a venda de cabos. Repara no WHERE.",
       "[07:06 · O filtro] Ele troca cabo por fone e chega nos cem reais. Isso é in-context learning. O modelo usou o exemplo da conversa sem precisar de novo treinamento."
     ],
@@ -250,7 +250,7 @@ const falasDoPalco = [
     "visual": "A compra fictícia ilustra o papel da consulta de exemplo. A soma passa de R$ 120 para R$ 20 e depois para R$ 100.",
     "actions": [
       {
-        "after": "Coloquei o cabo aí de propósito.",
+        "after": "Eu quero saber quanto vendi só em fones.",
         "key": "→",
         "effect": "Mostrar a soma dos dois itens",
         "pause": 3
