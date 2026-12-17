@@ -232,8 +232,8 @@
   const chapters=[
     ['inicio','Abertura'],
     ['conceito','01 · Conceito e a chamada de reembolso'],
-    ['agente','Receita de qual cidade?'],
-    ['exemplo-sql','Do filtro de produto aos onze modelos'],
+    ['agente','Receita por cidade e o teste com 11 modelos'],
+    ['exemplo-sql','Quanto vendemos só em fones?'],
     ['cliente','O atraso da Filial Sul'],
     ['ontologia','Ontologia, grafo e contexto'],
     ['camadas','As quatro responsabilidades'],
@@ -324,7 +324,8 @@
       const marker=doc.createElement('span');
       const label=a.slide?'SLIDE '+pad(a.slide):a.key==='D'?'TROCAR CENÁRIO':'AVANÇAR';
       marker.className='action-mark'+(a.slide?' change-slide':'');
-      marker.textContent='│ '+(a.key==='D'?'D':'→')+'  '+label;
+      const pause=a.pause?'PAUSA DE '+a.pause+' s  ':'';
+      marker.textContent=(pause||'│ ')+(a.key==='D'?'D':'→')+'  '+label;
       marker.title=a.effect;
       host.append(' ',marker);
     });
@@ -369,7 +370,8 @@
     d('#open').hidden=!!act?.end;
     if(!act){d('#readMore').hidden=true;return}
     bar.dataset.kind=act.end?'end':act.slide?'slide':isDemo?'demo':'effect';
-    d('#whenLabel').textContent=act.end?'ENCERRAMENTO':'DEPOIS DE DIZER';
+    d('#whenLabel').textContent=act.end?'ENCERRAMENTO':act.pause
+      ?'DEPOIS DE DIZER, PAUSE '+act.pause+' s':'DEPOIS DE DIZER';
     d('#when').textContent=act.after;
     d('#press').textContent=act.key;
     d('#what').textContent=act.effect;
@@ -397,7 +399,7 @@
     d('#position').textContent=pad(i+1)+' / '+slides.length+(length>1?'   ·   '+(demo?'Cenário ':'Parte ')+(step+1)+'/'+length:'');
     d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Painel de apresentação';
     d('#map').disabled=s.classList.contains('phase');
-    d('#title').textContent=s.id==='exemplo-sql'&&step>=4?'Experimento com onze modelos':s.dataset.title;
+    d('#title').textContent=s.id==='agente'&&step>=3?'Experimento com onze modelos':s.dataset.title;
     const slot=plan[i];
     d('#duration').textContent=asClock(slot.start)+'–'+asClock(slot.end);
     clock();

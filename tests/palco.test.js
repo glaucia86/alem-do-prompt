@@ -145,13 +145,29 @@ test('O fone mantém o mesmo PNG com canal alfa nas quatro aparições', () => {
     ['chamada', 'busca', 'exemplo-sql', 'revisao']);
 });
 
-test('A compra didática vem antes dos onze modelos, com uma fala por etapa',()=>{
-  const s=slides[5], n=publicNotes[5];
-  assert.equal(s.id,'exemplo-sql');
-  assert.deepEqual(n.sync,[0,1,2,3,4,5,6]);
-  assert.equal(n.actions.length,n.sync.length);
-  assert.match(s.content,/R\$ 120[\s\S]+WHERE produto = 'cabo'[\s\S]+R\$ 20[\s\S]+WHERE produto = 'fone'[\s\S]+R\$ 100[\s\S]+11<\/div>/);
-  assert.ok(n.body[3].includes('in-context learning'));
+test('O experimento fecha o slide 5 e a compra fictícia ilustra o resultado no 6',()=>{
+  const [study,example]=slides.slice(4,6), [report,demo]=publicNotes.slice(4,6);
+  assert.equal(study.id,'agente');
+  assert.equal(example.id,'exemplo-sql');
+  assert.match(study.content,/11<\/div>[\s\S]+Sem SQL de exemplo[\s\S]+Com SQL de exemplo[\s\S]+Syed Humair/);
+  assert.doesNotMatch(example.content,/class="face experiment/);
+  assert.match(example.content,/Exemplo fictício/);
+  assert.match(example.content,/R\$ 120[\s\S]+WHERE produto = 'cabo'[\s\S]+R\$ 20[\s\S]+WHERE produto = 'fone'[\s\S]+R\$ 100/);
+  assert.deepEqual(report.sync,[0,1,2,3,4,5]);
+  assert.deepEqual(demo.sync,[0,1,2,3]);
+  assert.match(demo.body[0],/experimento|estudo|teste/i);
+  assert.match(demo.body[3],/in-context learning/);
+  for (const n of [report,demo]) {
+    assert.equal(n.actions.length,n.sync.length);
+    n.actions.forEach((a,k)=>{
+      const spoken=a.slide?n.next:n.body[n.sync[k]];
+      assert.ok(spoken.endsWith(a.after),a.after);
+    });
+  }
+  for (const action of demo.actions) {
+    assert.ok(Number.isInteger(action.pause) && action.pause>0);
+    assert.equal(action.key,'→');
+  }
   for (const [i,entry] of publicNotes.slice(0,-1).entries()) {
     assert.equal(entry.actions.at(-1).slide,i+2,entry.id);
   }

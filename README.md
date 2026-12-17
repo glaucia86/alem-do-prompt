@@ -72,8 +72,8 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 
 ### Da busca à decisão
 
-- **04–05 · [RAG](https://glaucia86.github.io/alem-do-prompt/#/busca) e [SQL](https://glaucia86.github.io/alem-do-prompt/#/agente).** O RAG combina busca e geração de texto. A busca traz a política da loja, que orienta a resposta do modelo. No relatório por cidade, compare o endereço de cadastro com o de entrega.
-- **06 · [Quanto vendemos só em fones?](https://glaucia86.github.io/alem-do-prompt/#/exemplo-sql)** A seta direita mostra a soma dos dois itens, o filtro por cabo e o filtro por fone. O avanço seguinte abre a comparação com onze modelos.
+- **04–05 · [RAG](https://glaucia86.github.io/alem-do-prompt/#/busca) e [SQL](https://glaucia86.github.io/alem-do-prompt/#/agente).** O RAG combina busca e geração de texto. A busca traz a política da loja, que orienta a resposta do modelo. Compare as cidades de cadastro e de entrega. O slide 5 termina com o [experimento de Syed Humair](https://glaucia86.github.io/alem-do-prompt/#/agente/2) sobre o uso de um exemplo de SQL em uma tarefa com onze modelos.
+- **06 · [Quanto vendemos só em fones?](https://glaucia86.github.io/alem-do-prompt/#/exemplo-sql)** Uma compra fictícia ilustra o que uma consulta de exemplo pode ensinar. Avance três vezes para ver a compra inteira, só o cabo e só o fone. O painel de falas sugere pausas antes de cada avanço. Você controla o ritmo com as setas.
 - **08–10 · [Ontologia](https://glaucia86.github.io/alem-do-prompt/#/ontologia), [grafo](https://glaucia86.github.io/alem-do-prompt/#/grafo) e [contexto](https://glaucia86.github.io/alem-do-prompt/#/semantica).** A ontologia define o que significa cobrir uma filial. O grafo registra qual contrato cobre a Filial Sul. A vigência e a assinatura do aditivo dizem se a dispensa vale para essa entrega.
 - **11–13 · [Arquitetura](https://glaucia86.github.io/alem-do-prompt/#/camadas) e [ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop).** Siga a linha destacada até o serviço que pode alterar o saldo.
 

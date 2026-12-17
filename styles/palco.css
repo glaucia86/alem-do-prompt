@@ -387,8 +387,8 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 .lab .claim {font-size:49px}
 .lab .fragment p+p {font-weight:600}
 .lab .hero-stat {letter-spacing:-.08em;padding-right:24px}
-#exemplo-sql .kicker {align-self:flex-end}
-#exemplo-sql a {color:var(--muted)}
+#agente .experiment .kicker {align-self:flex-end}
+#agente .experiment a {color:var(--muted)}
 /* O mesmo objeto acompanha a proposta, a venda e o teste de regressão. */
 #chamada .etch {--span:1450px;--cx:73%;--cy:47%;--tilt:-15deg;--density:.18;mask-image:linear-gradient(90deg,transparent 50%,black 65%),linear-gradient(0deg,transparent 19%,black 29%,black 82%,transparent 96%);mask-composite:intersect}
 .order-case {display:grid;grid-template-columns:710px 1fr;height:100%;align-items:center;gap:32px}
@@ -571,13 +571,14 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 #agente:has(.money.visible):not(:has(.entrega.visible)) .cadastro {display:block}
 #agente:has(.money.visible):not(:has(.entrega.visible)) .town:first-child .caption,
 #agente:has(.entrega.visible) .town:nth-child(2) .caption {color:var(--gold)}
-#exemplo-sql .experiment .lab {--cols:40% 1fr}
-#exemplo-sql .experiment .lab .claim {font-size:45px}
-#exemplo-sql .experiment .lab .fragment p:not(.caption){font-size:36px}
-#exemplo-sql .experiment .lab .fragment {margin-top:40px}
+#agente .experiment .lab {--cols:40% 1fr}
+#agente .experiment .lab .claim {font-size:45px}
+#agente .experiment .lab .fragment p:not(.caption){font-size:36px}
+#agente .experiment .lab .fragment {margin-top:40px}
 :is(#agente,#exemplo-sql) .etch {transition:opacity .3s}
 :is(#agente,#exemplo-sql):not(:has(.experiment.visible)) .etch{opacity:.26}
-#exemplo-sql .experiment:not(.visible),#cliente .case-facts:not(.visible){display:none}
+#agente:has(.experiment.visible) .city-choice,
+#agente .experiment:not(.visible),#cliente .case-facts:not(.visible){display:none}
 #cliente:has(.case-facts.visible) .case-start {display:none}
 #cliente .case-start {justify-content:center;gap:40px}
 #cliente .case-start .kicker {color:var(--gold);font-size:32px}
@@ -596,7 +597,7 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 #semantica .meaning .caption{font-size:33px}
 #qwantyco .terms {font-size:33px}
 @media (prefers-reduced-motion:no-preference){
- #exemplo-sql .experiment.current-fragment .hero-stat, #cliente .case-facts.current-fragment h2 {animation:result-in .42s var(--release) both}
+ #agente .experiment.current-fragment .hero-stat, #cliente .case-facts.current-fragment h2 {animation:result-in .42s var(--release) both}
 }
 @media (prefers-reduced-motion:reduce){
  #agente .money,:is(#agente,#exemplo-sql) .etch {transition:none}
@@ -694,7 +695,6 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
 }
 
 /* O filtro destaca a linha que entra na soma. As setas também desfazem cada etapa. */
-#exemplo-sql:has(.experiment.visible) .sale-demo,
 #exemplo-sql .sale-steps .fragment:not(.visible),
 #exemplo-sql:has(.sum-all.visible) .sale-question,
 #exemplo-sql:has(.sum-cable.visible) .sum-all,
@@ -725,6 +725,3 @@ body.reveal-viewport {background:var(--matte,var(--carbon))}
   #exemplo-sql .sale-steps .current-fragment em {display:inline-block;animation:sql-filter .38s var(--release) both}
   @keyframes sql-filter {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
 }
-/* A miniatura do mapa mostra o resultado do filtro do produto. */
-html.mapa #exemplo-sql .experiment.visible {display:none}
-html.mapa #exemplo-sql:has(.experiment.visible) .sale-demo {display:flex}

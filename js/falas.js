@@ -152,26 +152,36 @@ const falasDoPalco = [
     "id": "agente",
     "title": "Receita de qual cidade?",
     "start": 281,
-    "seconds": 72,
-    "time": "1min12s",
+    "seconds": 108,
+    "time": "1min48s",
     "speaker": "Glaucia Lemos",
-    "cue": "Acompanhe os mesmos cem reais entre o Rio de Janeiro e São Paulo.",
+    "cue": "Acompanhe os cem reais da Ana. Ao abrir o experimento, separe o caso da loja do teste de Syed Humair.",
     "body": [
       "[04:41 · A compra da Ana] Vamos voltar ao dia da compra, antes da devolução. A Ana mora no Rio de Janeiro e pediu pra entregar o fone em São Paulo. Aí eu pergunto pro agente “quanto a loja vendeu por cidade?” Parece simples, né? Mas de qual cidade eu estou falando?",
       "[05:03 · Onde a compradora mora] Se eu trabalho no Marketing e quero saber onde moram os compradores, eu uso a cidade do cadastro. Nesse relatório, os cem reais da Ana entram no Rio de Janeiro. Agora vou fazer a mesma pergunta do ponto de vista da Logística.",
-      "[05:24 · Onde o fone foi entregue] A Logística quer saber pra onde a loja enviou o fone. Aí os cem reais entram em São Paulo. Quem aqui já trabalhou com DDD? Lembram do Bounded Context? Olhem como o contexto muda o sentido de “cidade”. Pro Marketing, onde a Ana mora. Pra Logística, onde ela recebe o fone. Olhem o GROUP BY, a parte do SQL que agrupa as vendas. Mudei só a coluna. Se o teste olhar o total, cem reais, vai passar nos dois casos. Eu preciso testar se esses cem reais entraram em São Paulo."
+      "[05:24 · Onde o fone foi entregue] Pra Logística, os cem reais entram em São Paulo. Quem aqui já trabalhou com DDD? Lembram do Bounded Context? Pro Marketing, a cidade é a do cadastro. Pra Logística, é a da entrega. Olhem o GROUP BY. Troquei só a coluna que agrupa as vendas. O total continua em cem reais. O teste precisa conferir também em qual cidade o dinheiro entrou.",
+      "[05:53 · O experimento] O Syed Humair pediu a onze modelos de IA que transformassem uma pergunta em SQL. Foram três tentativas por modelo. Primeiro, sem exemplo.",
+      "[06:05 · Sem exemplo] Quase todos erraram. E quando ele incluiu uma consulta de exemplo junto com a pergunta?",
+      "[06:14 · Com exemplo] Quase todos acertaram aquela tarefa. No nosso relatório de Logística, por exemplo, eu mostraria uma consulta que agrupa pela cidade de entrega."
     ],
-    "next": "Agora vamos trocar a cidade pelo produto.",
+    "next": "Como um exemplo pode ajudar sem entregar a resposta?",
     "support": [
-      "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro."
+      "[Separe os exemplos] Rio e São Paulo ilustram uma ambiguidade criada para a palestra. Syed Humair comparou onze modelos, três tentativas por modelo, com e sem consulta de exemplo, em uma base de demonstração. O relato não atribui todos os erros a uma única causa.",
+      "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro.",
+      "[Fonte] Syed Humair, guia NVIDIA Auto Ontology, seção The model comparison. A comparação começa por volta de 21min04s no vídeo citado no guia."
     ],
     "sync": [
       0,
       1,
-      2
+      2,
+      3,
+      4,
+      5
     ],
-    "refs": [],
-    "visual": "O valor acompanha a coluna escolhida no GROUP BY.",
+    "refs": [
+      "humair"
+    ],
+    "visual": "Os R$ 100 mudam de cidade. Em seguida, a comparação de Syed Humair mostra os resultados sem e com uma consulta de exemplo.",
     "actions": [
       {
         "after": "Mas de qual cidade eu estou falando?",
@@ -184,9 +194,28 @@ const falasDoPalco = [
         "effect": "Mover os mesmos R$ 100 para São Paulo"
       },
       {
-        "after": "Agora vamos trocar a cidade pelo produto.",
+        "after": "O teste precisa conferir também em qual cidade o dinheiro entrou.",
+        "key": "→",
+        "effect": "Abrir o experimento com onze modelos",
+        "pause": 1
+      },
+      {
+        "after": "Primeiro, sem exemplo.",
+        "key": "→",
+        "effect": "Revelar o resultado sem exemplo",
+        "pause": 1
+      },
+      {
+        "after": "E quando ele incluiu uma consulta de exemplo junto com a pergunta?",
+        "key": "→",
+        "effect": "Revelar o resultado com exemplo",
+        "pause": 2
+      },
+      {
+        "after": "Como um exemplo pode ajudar sem entregar a resposta?",
         "key": "→",
         "effect": "Quanto vendemos só em fones?",
+        "pause": 2,
         "slide": 6
       }
     ]
@@ -194,77 +223,56 @@ const falasDoPalco = [
   {
     "id": "exemplo-sql",
     "title": "Quanto vendemos só em fones?",
-    "start": 353,
-    "seconds": 92,
-    "time": "1min32s",
+    "start": 389,
+    "seconds": 56,
+    "time": "56s",
     "speaker": "Glaucia Lemos",
-    "cue": "Mostre os dois itens. Espere a plateia responder antes de revelar a soma da compra.",
+    "cue": "Deixe a plateia responder antes de mostrar os R$ 120. As pausas são sugestões. Avance com a seta no seu ritmo.",
     "body": [
-      "[05:53 · Outra compra] Agora imaginem outra compra. Um fone de cem reais e um cabo de vinte. Quanto a gente vendeu só em fones?",
-      "[06:03 · A soma sem filtro] Olha o que pode acontecer. O SQL rodou e trouxe cento e vinte reais. Entrou o cabo na conta. Como eu mostro o critério sem dar a resposta?",
-      "[06:16 · Um exemplo] Eu mostro como somar só os cabos. Reparem no WHERE. Ele seleciona o produto. E se eu trocar cabo por fone?",
-      "[06:26 · Só fones] Cem reais. O modelo seguiu o exemplo sem precisar de um novo treinamento. Isso é in-context learning.",
-      "[06:33 · O experimento] O caso da Ana foi um exemplo nosso. Já o Syed Humair fez um experimento com onze modelos de IA. Pediu que transformassem uma pergunta sobre receita por cidade em uma consulta SQL. Foram três tentativas por modelo. Primeiro, sem fornecer uma consulta de exemplo.",
-      "[06:55 · Sem exemplo] Sem essa referência, quase todos os onze modelos erraram. Na segunda rodada, o autor incluiu uma consulta de exemplo.",
-      "[07:04 · Com exemplo] Com a consulta de exemplo, quase todos os modelos acertaram aquela tarefa. O que eu levaria desse teste pro relatório da Logística? Eu mostraria um SQL que agrupa pela cidade de entrega.",
-      "[Da pergunta à regra] Reparem, pessoal. O esquema do banco mostra as duas colunas. Mas qual delas a Logística usa pra calcular as vendas por cidade? O SQL de exemplo mostra esse critério. Quando o modelo usa um exemplo no próprio contexto pra resolver a tarefa, a gente chama isso de in-context learning. Agora, será que eu preciso mostrar um SQL pra cada pergunta? Como eu posso definir essa regra uma vez e deixar vários agentes consultarem a mesma definição?"
+      "[06:29 · A compra fictícia] Pra explicar o experimento do slide anterior, eu inventei uma compra. Um fone de cem reais e um cabo de vinte. Quanto a gente vendeu só em fones?",
+      "[06:45 · A soma sem filtro] Cento e vinte? O SQL rodou, mas somou o cabo também. Como eu mostro pro modelo o que filtrar?",
+      "[06:56 · O exemplo do cabo] Eu mostro como somar só os cabos. Olhem o WHERE. Pra responder sobre os fones, o que precisa mudar?",
+      "[07:07 · Só fones] Troco cabo por fone. Cem reais. O exemplo mostrou como filtrar sem dar a resposta. Quando o modelo segue esse exemplo no contexto, sem novo treinamento, é in-context learning."
     ],
     "sync": [
       0,
       1,
       2,
-      3,
-      4,
-      5,
-      6
+      3
     ],
-    "next": "Na loja, a dúvida era “cidade”. No próximo caso, é “cliente”.",
-    "refs": [
-      "humair"
-    ],
+    "next": "E como a gente define uma vez só, pra vários agentes, quem é o cliente?",
+    "refs": [],
     "support": [
       "[Exemplo didático] Esta compra é fictícia e independente do pedido 42. A tabela itens tem duas linhas. Cada valor representa o total da linha. O SQL do cabo ilustra uma referência possível. O guia do autor não publica a consulta exata.",
-      "[Separe os exemplos] Rio e São Paulo ilustram uma ambiguidade criada para a palestra. Syed Humair comparou onze modelos, três tentativas por modelo, com e sem consulta de exemplo, em uma base de demonstração. O relato não atribui todos os erros a uma única causa.",
-      "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro.",
-      "[Fonte] Syed Humair, guia NVIDIA Auto Ontology, seção The model comparison. A comparação começa por volta de 21min04s no vídeo citado no guia."
+      "[Ligação com o experimento] A consulta do cabo mostra como filtrar por produto sem dar o valor das vendas de fones. Os R$ 120 ilustram um erro possível. O autor não atribui esse erro aos modelos.",
+      "[Da pergunta à regra] O esquema do banco mostra as duas colunas. Qual delas a Logística usa pra calcular as vendas por cidade? Será que eu preciso mostrar um SQL pra cada pergunta? Como eu posso definir essa regra uma vez e deixar vários agentes consultarem a mesma definição?"
     ],
-    "visual": "O filtro passa do cabo para o fone. O valor acompanha a linha selecionada. Depois entram os resultados dos onze modelos.",
+    "visual": "A compra fictícia ilustra o papel da consulta de exemplo. A soma passa de R$ 120 para R$ 20 e depois para R$ 100.",
     "actions": [
       {
         "after": "Quanto a gente vendeu só em fones?",
         "key": "→",
-        "effect": "Mostrar a soma dos dois itens"
+        "effect": "Mostrar a soma dos dois itens",
+        "pause": 3
       },
       {
-        "after": "Como eu mostro o critério sem dar a resposta?",
+        "after": "Como eu mostro pro modelo o que filtrar?",
         "key": "→",
-        "effect": "Filtrar o cabo e mostrar R$ 20"
+        "effect": "Filtrar o cabo e mostrar R$ 20",
+        "pause": 2
       },
       {
-        "after": "E se eu trocar cabo por fone?",
+        "after": "Pra responder sobre os fones, o que precisa mudar?",
         "key": "→",
-        "effect": "Selecionar o fone e mostrar R$ 100"
+        "effect": "Selecionar o fone e mostrar R$ 100",
+        "pause": 3
       },
       {
-        "after": "Isso é in-context learning.",
+        "after": "quem é o cliente?",
         "key": "→",
-        "effect": "Abrir o experimento com onze modelos"
-      },
-      {
-        "after": "Primeiro, sem fornecer uma consulta de exemplo.",
-        "key": "→",
-        "effect": "Revelar o resultado sem exemplo"
-      },
-      {
-        "after": "Na segunda rodada, o autor incluiu uma consulta de exemplo.",
-        "key": "→",
-        "effect": "Revelar o resultado com exemplo"
-      },
-      {
-        "key": "→",
-        "slide": 7,
         "effect": "Caso 2 · O atraso da Filial Sul",
-        "after": "No próximo caso, é “cliente”."
+        "pause": 1,
+        "slide": 7
       }
     ]
   },
