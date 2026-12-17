@@ -172,3 +172,20 @@ test('O experimento fecha o slide 5 e a compra fictícia ilustra o resultado no 
     assert.equal(entry.actions.at(-1).slide,i+2,entry.id);
   }
 });
+
+test('No caso Ipê, cada pista tem sua fala e o contrato aparece por último',()=>{
+  const slide=slides[6], note=publicNotes[6];
+  assert.equal(slide.id,'cliente');
+  assert.deepEqual(note.sync,[0,1,2,3,4]);
+  assert.deepEqual([...slide.content.matchAll(/data-fragment-index="(\d+)"/g)].map(m=>Number(m[1])),[0,1,2,3]);
+  assert.match(slide.content,/CRM[\s\S]+ERP[\s\S]+Suporte[\s\S]+data-fragment-index="3"[\s\S]+O que diz o contrato\?/);
+  assert.match(slide.content,/mais de 10 dias, a filial coberta pelo contrato tem direito à multa\./);
+  assert.match(slide.content,/Ela pode abrir mão desse valor assinando um termo\./);
+  assert.match(note.body[1],/Qual cliente\?[\s\S]+CRM[\s\S]+Grupo Ipê/);
+  assert.match(note.body[2],/ERP[\s\S]+Filial Sul/);
+  assert.match(note.body[3],/Luísa[\s\S]+contrato/);
+  assert.match(note.body[4],/cobre a Filial Sul\?[\s\S]+abrindo mão da multa\?/);
+  assert.match(note.next,/ontologia de contexto/i);
+  assert.equal(note.actions.length,note.sync.length);
+  note.actions.forEach((a,i)=>assert.ok((a.slide?note.next:note.body[note.sync[i]]).endsWith(a.after),a.after));
+});

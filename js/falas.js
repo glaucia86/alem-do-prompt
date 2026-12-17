@@ -283,20 +283,21 @@ const falasDoPalco = [
     "start": 445,
     "seconds": 91,
     "body": [
-      "[07:25 · Outro caso, outra decisão] Vamos sair da loja. Agora nós somos o fornecedor de um grupo de empresas, o Grupo Ipê. Esse caso é fictício. Uma entrega nossa chegou doze dias atrasada. O agente recebeu uma instrução de quatro palavras.",
-      "[07:44 · O grupo] “Compense o cliente Ipê.” Parece simples, né? Quando nós abrimos o CRM, o cadastro comercial, encontramos o grupo inteiro. Só que o grupo tem várias filiais. Pra descobrir qual delas recebeu a cobrança, vou abrir a fatura dessa entrega.",
-      "[08:05 · A filial] Aqui no ERP, o sistema de faturamento, aparece a Filial Sul. Então já sei pra qual filial nós emitimos a fatura. E quem pediu a compensação?",
-      "[08:18 · A pessoa] A Luísa. Ela representa a Filial Sul no atendimento. Nós temos um grupo, uma filial e uma pessoa. Pra saber quem tem direito à multa, eu preciso consultar o contrato.",
-      "[08:34 · A regra] O contrato diz que, acima de dez dias, a multa é devida à filial coberta, salvo dispensa assinada. Isso significa que a filial pode abrir mão da multa por escrito."
+      "[07:25 · O atraso] Pessoal, vamos sair da loja. Imaginem que somos o fornecedor do Grupo Ipê. Nesse caso fictício, uma entrega nossa chegou doze dias atrasada. Quem tem direito à multa? O agente recebeu uma instrução de quatro palavras.",
+      "[07:44 · O grupo] “Compense o cliente Ipê.” Qual cliente? Quando abrimos o CRM, encontramos o Grupo Ipê inteiro, com várias filiais. Só que a palavra “cliente” pode mudar de sentido de uma área pra outra. Vamos abrir a fatura dessa entrega.",
+      "[08:05 · A filial] Aqui no ERP, a gente vê que a cobrança saiu no CNPJ da Filial Sul. Já sabemos quem recebeu a fatura. E quem pediu a compensação?",
+      "[08:18 · O suporte] A Luísa. Ela abriu o chamado em nome da Filial Sul. Olha quantas nuances numa palavra só. Temos um grupo, uma filial e uma pessoa. E quem tem direito à multa? Vamos consultar o contrato.",
+      "[08:34 · A regra] A entrega atrasou doze dias. Passou dos dez previstos no contrato. Agora, o contrato cobre a Filial Sul? E ela assinou algum termo abrindo mão da multa?"
     ],
-    "cue": "Marque a mudança de caso. Agora nós somos o fornecedor que fez a entrega.",
-    "next": "Primeiro, vamos entender o que significa o contrato cobrir uma filial.",
+    "cue": "Depois de perguntar “Qual cliente?”, faça uma pausa curta. Apresente uma pista por vez.",
+    "next": "Uma ontologia de contexto ajuda o agente a identificar quais condições se aplicam a essa entrega. Mas o que é uma ontologia?",
     "refs": [
       "ddd"
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[E se houver um identificador único?] Um identificador ajuda a cruzar registros da mesma entidade. A Luísa, o grupo e a filial têm papéis diferentes. Mesmo com um cadastro único, nós precisamos dizer como eles se relacionam."
+      "[E se houver um identificador único?] Um identificador ajuda a cruzar registros da mesma entidade. A Luísa, o grupo e a filial têm papéis diferentes. Mesmo com um cadastro único, nós precisamos dizer como eles se relacionam.",
+      "[Quem recebe?] O CRM identifica o grupo, o ERP indica a filial faturada e o suporte registra quem fez o pedido. Para decidir, o agente precisa confirmar a cobertura da filial e verificar se há uma dispensa assinada válida para essa entrega."
     ],
     "sync": [
       0,
@@ -313,7 +314,7 @@ const falasDoPalco = [
         "effect": "Mostrar a instrução e o cadastro comercial"
       },
       {
-        "after": "…recebeu a cobrança, vou abrir a fatura dessa entrega.",
+        "after": "Vamos abrir a fatura dessa entrega.",
         "key": "→",
         "effect": "Mostrar a filial faturada"
       },
@@ -323,15 +324,15 @@ const falasDoPalco = [
         "effect": "Mostrar quem abriu o atendimento"
       },
       {
-        "after": "Pra saber quem tem direito à multa, eu preciso consultar o contrato.",
+        "after": "Vamos consultar o contrato.",
         "key": "→",
-        "effect": "Ler a cláusula do contrato"
+        "effect": "Mostrar a regra do contrato e a possibilidade de abrir mão da multa"
       },
       {
         "key": "→",
         "slide": 8,
         "effect": "O que é uma ontologia?",
-        "after": "Primeiro, vamos entender o que significa o contrato cobrir uma filial."
+        "after": "Mas o que é uma ontologia?"
       }
     ]
   },
