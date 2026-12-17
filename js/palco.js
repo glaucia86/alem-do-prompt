@@ -46,7 +46,7 @@
     el.dataset.state=status;
     el.textContent=resultadoEntrega[status] || 'Revisar';
   });
-  const etched = new Set(['inicio','conceito','chamada','busca','agente','abordagem',
+  const etched = new Set(['inicio','conceito','chamada','busca','agente','exemplo-sql','abordagem',
     'conclusao','qwantyco','revisao','obrigado']);
   slides.forEach((s,i)=>{
     for(const decoration of [etched.has(s.id) && 'etch',s.dataset.entry && 'wash',s.id==='obrigado' && 'ripple']){
@@ -232,7 +232,8 @@
   const chapters=[
     ['inicio','Abertura'],
     ['conceito','01 · Conceito e a chamada de reembolso'],
-    ['agente','Da cidade da Ana ao experimento de SQL'],
+    ['agente','Receita de qual cidade?'],
+    ['exemplo-sql','Do filtro de produto aos onze modelos'],
     ['cliente','O atraso da Filial Sul'],
     ['ontologia','Ontologia, grafo e contexto'],
     ['camadas','As quatro responsabilidades'],
@@ -396,7 +397,7 @@
     d('#position').textContent=pad(i+1)+' / '+slides.length+(length>1?'   ·   '+(demo?'Cenário ':'Parte ')+(step+1)+'/'+length:'');
     d('#mode').textContent=n?(n.speaker||'Roteiro de palco')+'  ·  '+notes.length+' notas':'Painel de apresentação';
     d('#map').disabled=s.classList.contains('phase');
-    d('#title').textContent=s.id==='agente'&&step>=3?'Experimento com onze modelos':s.dataset.title;
+    d('#title').textContent=s.id==='exemplo-sql'&&step>=4?'Experimento com onze modelos':s.dataset.title;
     const slot=plan[i];
     d('#duration').textContent=asClock(slot.start)+'–'+asClock(slot.end);
     clock();
@@ -704,6 +705,9 @@
         play(el,[{opacity:0,translate:'-42px 0'},{opacity:1,translate:'0 0'}],510,670+i*105));
       play($('.chapter',current),[{opacity:0,scale:'.68'},{opacity:1,scale:'1'}],490,320);
 
+    }else if(current.id==='exemplo-sql' && forward){
+      play($('.headset img',current),[{opacity:0,translate:'68px 16px',rotate:'12deg',scale:'.86'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],680);
+      play($('.cable svg',current),[{opacity:0,translate:'0 28px'},{opacity:1,translate:'0 0'}],480,145);
     }else if(current.id==='chamada' && forward){
       play($('.product img',current),[{opacity:0,translate:'105px 15px',rotate:'15deg',scale:'.88'},{opacity:1,translate:'0 0',rotate:'0deg',scale:'1'}],810,45);
     }

@@ -17,8 +17,8 @@ const falasDoPalco = [
     ],
     "speaker": "Glaucia Lemos",
     "support": [
-      "[Tempo] A Glaucia apresenta até 14:00, o Pedro até 26:00 e o Alexandre encerra às 40:00. A janela de 45 minutos deixa cinco minutos de margem. Os horários orientam o ensaio. Avance nas marcas ao fim das frases.",
-      "[Como acompanhar] A faixa no painel indica a tecla e as últimas palavras da fala. As setas verticais rolam o texto. Nos slides 13 e 18, D alterna os cenários. Compartilhe somente a janela dos slides."
+      "[Tempo] A Glaucia apresenta até 14:40, o Pedro até 26:40 e o Alexandre encerra às 40:40. A janela de 45 minutos deixa quatro minutos e vinte segundos de margem. Os horários orientam o ensaio. Avance nas marcas ao fim das frases.",
+      "[Como acompanhar] A faixa no painel indica a tecla e as últimas palavras da fala. As setas verticais rolam o texto. Nos slides 14 e 19, D alterna os cenários. Compartilhe somente a janela dos slides."
     ],
     "visual": "Capa com título, data do encontro e os três nomes.",
     "actions": [
@@ -152,37 +152,26 @@ const falasDoPalco = [
     "id": "agente",
     "title": "Receita de qual cidade?",
     "start": 281,
-    "seconds": 124,
-    "time": "2min04s",
+    "seconds": 72,
+    "time": "1min12s",
     "speaker": "Glaucia Lemos",
-    "cue": "A cidade muda com o critério. O experimento com os onze modelos começa só depois da comparação.",
+    "cue": "Acompanhe os mesmos cem reais entre o Rio de Janeiro e São Paulo.",
     "body": [
       "[04:41 · A compra da Ana] Vamos voltar ao dia da compra, antes da devolução. A Ana mora no Rio de Janeiro e pediu pra entregar o fone em São Paulo. Aí eu pergunto pro agente “quanto a loja vendeu por cidade?” Parece simples, né? Mas de qual cidade eu estou falando?",
       "[05:03 · Onde a compradora mora] Se eu trabalho no Marketing e quero saber onde moram os compradores, eu uso a cidade do cadastro. Nesse relatório, os cem reais da Ana entram no Rio de Janeiro. Agora vou fazer a mesma pergunta do ponto de vista da Logística.",
-      "[05:24 · Onde o fone foi entregue] A Logística quer saber pra onde a loja enviou o fone. Aí os cem reais entram em São Paulo. Quem aqui já trabalhou com DDD? Lembram do Bounded Context? Olhem como o contexto muda o sentido de “cidade”. Pro Marketing, onde a Ana mora. Pra Logística, onde ela recebe o fone. Olhem o GROUP BY, a parte do SQL que agrupa as vendas. Mudei só a coluna. Se o teste olhar o total, cem reais, vai passar nos dois casos. Eu preciso testar se esses cem reais entraram em São Paulo.",
-      "[05:53 · O experimento] O caso da Ana foi um exemplo nosso. Já o Syed Humair fez um experimento com onze modelos de IA. Pediu que transformassem uma pergunta sobre receita por cidade em uma consulta SQL. Foram três tentativas por modelo. Primeiro, sem fornecer uma consulta de exemplo.",
-      "[06:15 · Sem exemplo] Sem essa referência, quase todos os onze modelos erraram. Na segunda rodada, o autor incluiu uma consulta de exemplo.",
-      "[06:24 · Com exemplo] Com a consulta de exemplo, quase todos os modelos acertaram aquela tarefa. O que eu levaria desse teste pro relatório da Logística? Eu mostraria um SQL que agrupa pela cidade de entrega.",
-      "[Da pergunta à regra] Reparem, pessoal. O esquema do banco mostra as duas colunas. Mas qual delas a Logística usa pra calcular as vendas por cidade? O SQL de exemplo mostra esse critério. Quando o modelo usa um exemplo no próprio contexto pra resolver a tarefa, a gente chama isso de in-context learning. Agora, será que eu preciso mostrar um SQL pra cada pergunta? Como eu posso definir essa regra uma vez e deixar vários agentes consultarem a mesma definição?"
+      "[05:24 · Onde o fone foi entregue] A Logística quer saber pra onde a loja enviou o fone. Aí os cem reais entram em São Paulo. Quem aqui já trabalhou com DDD? Lembram do Bounded Context? Olhem como o contexto muda o sentido de “cidade”. Pro Marketing, onde a Ana mora. Pra Logística, onde ela recebe o fone. Olhem o GROUP BY, a parte do SQL que agrupa as vendas. Mudei só a coluna. Se o teste olhar o total, cem reais, vai passar nos dois casos. Eu preciso testar se esses cem reais entraram em São Paulo."
     ],
-    "next": "Na loja, a dúvida era “cidade”. No próximo caso, é “cliente”.",
+    "next": "Agora vamos trocar a cidade pelo produto.",
     "support": [
-      "[Separe os exemplos] Rio e São Paulo ilustram uma ambiguidade criada para a palestra. Syed Humair comparou onze modelos, três tentativas por modelo, com e sem consulta de exemplo, em uma base de demonstração. O relato não atribui todos os erros a uma única causa.",
-      "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro.",
-      "[Fonte] Syed Humair, guia NVIDIA Auto Ontology, seção The model comparison. A comparação começa por volta de 21min04s no vídeo citado no guia."
+      "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro."
     ],
     "sync": [
       0,
       1,
-      2,
-      3,
-      4,
-      5
+      2
     ],
-    "refs": [
-      "humair"
-    ],
-    "visual": "Os mesmos R$ 100 mudam de cidade conforme a coluna escolhida. Em seguida, o experimento destaca separadamente os resultados sem e com SQL de exemplo.",
+    "refs": [],
+    "visual": "O valor acompanha a coluna escolhida no GROUP BY.",
     "actions": [
       {
         "after": "Mas de qual cidade eu estou falando?",
@@ -195,7 +184,69 @@ const falasDoPalco = [
         "effect": "Mover os mesmos R$ 100 para São Paulo"
       },
       {
-        "after": "Eu preciso testar se esses cem reais entraram em São Paulo.",
+        "after": "Agora vamos trocar a cidade pelo produto.",
+        "key": "→",
+        "effect": "Quanto vendemos só em fones?",
+        "slide": 6
+      }
+    ]
+  },
+  {
+    "id": "exemplo-sql",
+    "title": "Quanto vendemos só em fones?",
+    "start": 353,
+    "seconds": 92,
+    "time": "1min32s",
+    "speaker": "Glaucia Lemos",
+    "cue": "Mostre os dois itens. Espere a plateia responder antes de revelar a soma da compra.",
+    "body": [
+      "[05:53 · Outra compra] Agora imaginem outra compra. Um fone de cem reais e um cabo de vinte. Quanto a gente vendeu só em fones?",
+      "[06:03 · A soma sem filtro] Olha o que pode acontecer. O SQL rodou e trouxe cento e vinte reais. Entrou o cabo na conta. Como eu mostro o critério sem dar a resposta?",
+      "[06:16 · Um exemplo] Eu mostro como somar só os cabos. Reparem no WHERE. Ele seleciona o produto. E se eu trocar cabo por fone?",
+      "[06:26 · Só fones] Cem reais. O modelo seguiu o exemplo sem precisar de um novo treinamento. Isso é in-context learning.",
+      "[06:33 · O experimento] O caso da Ana foi um exemplo nosso. Já o Syed Humair fez um experimento com onze modelos de IA. Pediu que transformassem uma pergunta sobre receita por cidade em uma consulta SQL. Foram três tentativas por modelo. Primeiro, sem fornecer uma consulta de exemplo.",
+      "[06:55 · Sem exemplo] Sem essa referência, quase todos os onze modelos erraram. Na segunda rodada, o autor incluiu uma consulta de exemplo.",
+      "[07:04 · Com exemplo] Com a consulta de exemplo, quase todos os modelos acertaram aquela tarefa. O que eu levaria desse teste pro relatório da Logística? Eu mostraria um SQL que agrupa pela cidade de entrega.",
+      "[Da pergunta à regra] Reparem, pessoal. O esquema do banco mostra as duas colunas. Mas qual delas a Logística usa pra calcular as vendas por cidade? O SQL de exemplo mostra esse critério. Quando o modelo usa um exemplo no próprio contexto pra resolver a tarefa, a gente chama isso de in-context learning. Agora, será que eu preciso mostrar um SQL pra cada pergunta? Como eu posso definir essa regra uma vez e deixar vários agentes consultarem a mesma definição?"
+    ],
+    "sync": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "next": "Na loja, a dúvida era “cidade”. No próximo caso, é “cliente”.",
+    "refs": [
+      "humair"
+    ],
+    "support": [
+      "[Exemplo didático] Esta compra é fictícia e independente do pedido 42. A tabela itens tem duas linhas. Cada valor representa o total da linha. O SQL do cabo ilustra uma referência possível. O guia do autor não publica a consulta exata.",
+      "[Separe os exemplos] Rio e São Paulo ilustram uma ambiguidade criada para a palestra. Syed Humair comparou onze modelos, três tentativas por modelo, com e sem consulta de exemplo, em uma base de demonstração. O relato não atribui todos os erros a uma única causa.",
+      "[Como comparar] Se o relatório pede receita por destino da entrega, o teste precisa verificar a cidade e o valor. No exemplo da Ana, o esperado é São Paulo com cem reais. Somar os valores de todas as cidades esconderia o erro.",
+      "[Fonte] Syed Humair, guia NVIDIA Auto Ontology, seção The model comparison. A comparação começa por volta de 21min04s no vídeo citado no guia."
+    ],
+    "visual": "O filtro passa do cabo para o fone. O valor acompanha a linha selecionada. Depois entram os resultados dos onze modelos.",
+    "actions": [
+      {
+        "after": "Quanto a gente vendeu só em fones?",
+        "key": "→",
+        "effect": "Mostrar a soma dos dois itens"
+      },
+      {
+        "after": "Como eu mostro o critério sem dar a resposta?",
+        "key": "→",
+        "effect": "Filtrar o cabo e mostrar R$ 20"
+      },
+      {
+        "after": "E se eu trocar cabo por fone?",
+        "key": "→",
+        "effect": "Selecionar o fone e mostrar R$ 100"
+      },
+      {
+        "after": "Isso é in-context learning.",
         "key": "→",
         "effect": "Abrir o experimento com onze modelos"
       },
@@ -211,7 +262,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 6,
+        "slide": 7,
         "effect": "Caso 2 · O atraso da Filial Sul",
         "after": "No próximo caso, é “cliente”."
       }
@@ -221,14 +272,14 @@ const falasDoPalco = [
     "id": "cliente",
     "title": "Caso 2 · O atraso da Filial Sul",
     "time": "1min31s",
-    "start": 405,
+    "start": 445,
     "seconds": 91,
     "body": [
-      "[06:45 · Outro caso, outra decisão] Vamos sair da loja. Agora nós somos o fornecedor de um grupo de empresas, o Grupo Ipê. Esse caso é fictício. Uma entrega nossa chegou doze dias atrasada. O agente recebeu uma instrução de quatro palavras.",
-      "[07:04 · O grupo] “Compense o cliente Ipê.” Parece simples, né? Quando nós abrimos o CRM, o cadastro comercial, encontramos o grupo inteiro. Só que o grupo tem várias filiais. Pra descobrir qual delas recebeu a cobrança, vou abrir a fatura dessa entrega.",
-      "[07:25 · A filial] Aqui no ERP, o sistema de faturamento, aparece a Filial Sul. Então já sei pra qual filial nós emitimos a fatura. E quem pediu a compensação?",
-      "[07:38 · A pessoa] A Luísa. Ela representa a Filial Sul no atendimento. Nós temos um grupo, uma filial e uma pessoa. Pra saber quem tem direito à multa, eu preciso consultar o contrato.",
-      "[07:54 · A regra] O contrato diz que, acima de dez dias, a multa é devida à filial coberta, salvo dispensa assinada. Isso significa que a filial pode abrir mão da multa por escrito."
+      "[07:25 · Outro caso, outra decisão] Vamos sair da loja. Agora nós somos o fornecedor de um grupo de empresas, o Grupo Ipê. Esse caso é fictício. Uma entrega nossa chegou doze dias atrasada. O agente recebeu uma instrução de quatro palavras.",
+      "[07:44 · O grupo] “Compense o cliente Ipê.” Parece simples, né? Quando nós abrimos o CRM, o cadastro comercial, encontramos o grupo inteiro. Só que o grupo tem várias filiais. Pra descobrir qual delas recebeu a cobrança, vou abrir a fatura dessa entrega.",
+      "[08:05 · A filial] Aqui no ERP, o sistema de faturamento, aparece a Filial Sul. Então já sei pra qual filial nós emitimos a fatura. E quem pediu a compensação?",
+      "[08:18 · A pessoa] A Luísa. Ela representa a Filial Sul no atendimento. Nós temos um grupo, uma filial e uma pessoa. Pra saber quem tem direito à multa, eu preciso consultar o contrato.",
+      "[08:34 · A regra] O contrato diz que, acima de dez dias, a multa é devida à filial coberta, salvo dispensa assinada. Isso significa que a filial pode abrir mão da multa por escrito."
     ],
     "cue": "Marque a mudança de caso. Agora nós somos o fornecedor que fez a entrega.",
     "next": "Primeiro, vamos entender o que significa o contrato cobrir uma filial.",
@@ -270,7 +321,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 7,
+        "slide": 8,
         "effect": "O que é uma ontologia?",
         "after": "Primeiro, vamos entender o que significa o contrato cobrir uma filial."
       }
@@ -280,13 +331,13 @@ const falasDoPalco = [
     "id": "ontologia",
     "title": "O que é uma ontologia?",
     "time": "1min36s",
-    "start": 496,
+    "start": 536,
     "seconds": 96,
     "body": [
-      "[08:16 · Ontologia] É aqui que entra a ontologia. Mas, Glaucia, o que é uma ontologia? É um modelo que define os conceitos de uma área, as relações entre eles e as regras que permitem tirar conclusões.",
-      "[08:33 · A definição de Gruber] Tom Gruber usa a expressão “especificação explícita de uma conceitualização”. Traduzindo, eu e a equipe de Contratos precisamos combinar o significado de “cobertura” e escrever essa definição de um jeito que o sistema consiga usar. Nenhum framework de orquestração decide isso por nós.",
-      "[08:55 · A frase da tela] Olhem a seta de cima. “O contrato cobre a filial.” Contrato e filial são duas classes, dois tipos de coisa. O verbo “cobre” dá nome à propriedade que liga os dois. Se eu encontrar “Filial Sul” só no endereço de correspondência, eu sei onde entregar uma carta. Pra comprovar a cobertura, preciso da cláusula.",
-      "[09:22 · Inferência] Agora vamos ler a seta de baixo, da direita pra esquerda. Se o contrato cobre a filial, a filial é beneficiária daquele contrato. Essa regra é um axioma, uma afirmação que nós adotamos no modelo. Aplicar a regra a um fato e tirar uma conclusão é fazer uma inferência."
+      "[08:56 · Ontologia] É aqui que entra a ontologia. Mas, Glaucia, o que é uma ontologia? É um modelo que define os conceitos de uma área, as relações entre eles e as regras que permitem tirar conclusões.",
+      "[09:13 · A definição de Gruber] Tom Gruber usa a expressão “especificação explícita de uma conceitualização”. Traduzindo, eu e a equipe de Contratos precisamos combinar o significado de “cobertura” e escrever essa definição de um jeito que o sistema consiga usar. Nenhum framework de orquestração decide isso por nós.",
+      "[09:35 · A frase da tela] Olhem a seta de cima. “O contrato cobre a filial.” Contrato e filial são duas classes, dois tipos de coisa. O verbo “cobre” dá nome à propriedade que liga os dois. Se eu encontrar “Filial Sul” só no endereço de correspondência, eu sei onde entregar uma carta. Pra comprovar a cobertura, preciso da cláusula.",
+      "[10:02 · Inferência] Agora vamos ler a seta de baixo, da direita pra esquerda. Se o contrato cobre a filial, a filial é beneficiária daquele contrato. Essa regra é um axioma, uma afirmação que nós adotamos no modelo. Aplicar a regra a um fato e tirar uma conclusão é fazer uma inferência."
     ],
     "cue": "Leia a seta de cima como uma frase. A de baixo mostra o que podemos concluir.",
     "next": "Vamos colocar os nomes do caso do Grupo Ipê nesse desenho.",
@@ -313,7 +364,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 8,
+        "slide": 9,
         "effect": "O que é um grafo de conhecimento?",
         "after": "Vamos colocar os nomes do caso do Grupo Ipê nesse desenho."
       }
@@ -323,13 +374,13 @@ const falasDoPalco = [
     "id": "grafo",
     "title": "O que é um grafo de conhecimento?",
     "time": "1min23s",
-    "start": 592,
+    "start": 632,
     "seconds": 83,
     "body": [
-      "[09:52 · Os nós e as arestas] Agora nós temos um grafo de conhecimento. O que é isso? É uma rede de fatos sobre entidades e as relações entre elas. Os pontos são os nós, os nodes. As ligações são as arestas. Vamos ler de cima pra baixo. O Grupo Ipê inclui a Filial Sul.",
-      "[10:16 · Quem representa a filial] A Luísa representa a Filial Sul. Duas setas chegam à mesma filial. Aqui vocês leem o nome. Por baixo, o sistema usa um identificador pra distinguir filiais com nomes parecidos. Falta uma relação. Quem cobre essa filial?",
-      "[10:34 · A tripla] O contrato cobre a Filial Sul. Parece aula de português, né? Em RDF, um padrão pra representar dados em grafos, nós escrevemos esse fato como uma tripla. O contrato é o sujeito, “cobre” é o predicado e a Filial Sul é o objeto.",
-      "[10:55 · Da regra ao fato] Nós podemos desenhar tanto a ontologia quanto os fatos como um grafo. A ontologia definiu o que “cobre” significa. Aqui nós registramos qual filial o contrato cobre. A beneficiária é a Filial Sul."
+      "[10:32 · Os nós e as arestas] Agora nós temos um grafo de conhecimento. O que é isso? É uma rede de fatos sobre entidades e as relações entre elas. Os pontos são os nós, os nodes. As ligações são as arestas. Vamos ler de cima pra baixo. O Grupo Ipê inclui a Filial Sul.",
+      "[10:56 · Quem representa a filial] A Luísa representa a Filial Sul. Duas setas chegam à mesma filial. Aqui vocês leem o nome. Por baixo, o sistema usa um identificador pra distinguir filiais com nomes parecidos. Falta uma relação. Quem cobre essa filial?",
+      "[11:14 · A tripla] O contrato cobre a Filial Sul. Parece aula de português, né? Em RDF, um padrão pra representar dados em grafos, nós escrevemos esse fato como uma tripla. O contrato é o sujeito, “cobre” é o predicado e a Filial Sul é o objeto.",
+      "[11:35 · Da regra ao fato] Nós podemos desenhar tanto a ontologia quanto os fatos como um grafo. A ontologia definiu o que “cobre” significa. Aqui nós registramos qual filial o contrato cobre. A beneficiária é a Filial Sul."
     ],
     "cue": "Leia os nomes e siga os verbos. A última relação vira uma frase em três partes.",
     "next": "Mas será que a multa é devida?",
@@ -361,7 +412,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 9,
+        "slide": 10,
         "effect": "O que é uma ontologia de contexto?",
         "after": "Mas será que a multa é devida?"
       }
@@ -370,16 +421,16 @@ const falasDoPalco = [
   {
     "id": "semantica",
     "title": "O que é uma ontologia de contexto?",
-    "start": 675,
+    "start": 715,
     "seconds": 83,
     "time": "1min23s",
     "speaker": "Glaucia Lemos",
     "cue": "Aponte para o significado à esquerda. Só mostre o aditivo quando a história voltar à filial.",
     "body": [
-      "[11:15 · O que continua valendo] A Filial Sul continua sendo beneficiária mesmo que abra mão da multa. É o que está à esquerda, o significado de “cobrir”. O que pode mudar é a obrigação de pagar por essa entrega.",
-      "[11:33 · Ontologia de contexto] Uma ontologia de contexto descreve quais circunstâncias importam numa situação e como elas se relacionam. Em 2004, Wang e equipe já faziam isso na CONON. Um dos exemplos deles liga uma pessoa ao lugar onde ela está. Na nossa entrega, importa quando a dispensa vale.",
-      "[11:57 · O aditivo] A filial pode assinar um aditivo, um documento que complementa o contrato. Aqui ele permite dispensar a multa. Eu preciso conferir três coisas. A dispensa inclui essa entrega? A data está dentro do período? A filial assinou?",
-      "[12:17 · A linha do tempo] A entrega está incluída. O dia treze está dentro do período. Mas a consulta da assinatura deu timeout. Isso prova que ninguém assinou? Não. Nós ficamos sem resposta. O crédito vai pra revisão."
+      "[11:55 · O que continua valendo] A Filial Sul continua sendo beneficiária mesmo que abra mão da multa. É o que está à esquerda, o significado de “cobrir”. O que pode mudar é a obrigação de pagar por essa entrega.",
+      "[12:13 · Ontologia de contexto] Uma ontologia de contexto descreve quais circunstâncias importam numa situação e como elas se relacionam. Em 2004, Wang e equipe já faziam isso na CONON. Um dos exemplos deles liga uma pessoa ao lugar onde ela está. Na nossa entrega, importa quando a dispensa vale.",
+      "[12:37 · O aditivo] A filial pode assinar um aditivo, um documento que complementa o contrato. Aqui ele permite dispensar a multa. Eu preciso conferir três coisas. A dispensa inclui essa entrega? A data está dentro do período? A filial assinou?",
+      "[12:57 · A linha do tempo] A entrega está incluída. O dia treze está dentro do período. Mas a consulta da assinatura deu timeout. Isso prova que ninguém assinou? Não. Nós ficamos sem resposta. O crédito vai pra revisão."
     ],
     "next": "Vamos ver quem impede o pagamento.",
     "support": [
@@ -410,7 +461,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 10,
+        "slide": 11,
         "effect": "Quem autoriza a compensação?",
         "after": "Vamos ver quem impede o pagamento."
       }
@@ -420,14 +471,14 @@ const falasDoPalco = [
     "id": "camadas",
     "title": "Quem autoriza a compensação?",
     "time": "1min22s",
-    "start": 758,
+    "start": 798,
     "seconds": 82,
     "body": [
-      "[12:38 · Quem decide] Quem segura esse crédito é o serviço de pagamento. O agente pode escolher a ferramenta e a entrega certas. O serviço ainda precisa aplicar as regras do contrato. Essa combinação de um modelo neural com regras explícitas é um exemplo de arquitetura neurossimbólica.",
-      "[12:58 · Busca] Vamos acompanhar o caminho na tela. O RAG ajuda a localizar a cláusula em vigor. Ela fala em mais de dez dias. Mas como nós contamos esses dias?",
-      "[13:11 · Semântica] Neste contrato são dias corridos. A entrega estava prometida pro dia primeiro e chegou no dia treze. São doze dias de atraso. Passou do limite.",
-      "[13:23 · Grafo] O grafo mostra qual filial o contrato cobre. É a Filial Sul.",
-      "[13:29 · Processo] O serviço confere as permissões e a situação da operação. Sem a confirmação da assinatura, o crédito continua em revisão. Pra chegar a essa decisão, o serviço pode consultar o contrato e devolver ao agente só o resultado que ele tem permissão pra ver. E se o processo mudar amanhã? Eu pergunto pro time de Contratos “mudou só a tela de assinatura ou mudou o que vale como dispensa?”. Isso é governança. Se a definição mudou, a gente revisa a ontologia, ajusta a regra e testa de novo."
+      "[13:18 · Quem decide] Quem segura esse crédito é o serviço de pagamento. O agente pode escolher a ferramenta e a entrega certas. O serviço ainda precisa aplicar as regras do contrato. Essa combinação de um modelo neural com regras explícitas é um exemplo de arquitetura neurossimbólica.",
+      "[13:38 · Busca] Vamos acompanhar o caminho na tela. O RAG ajuda a localizar a cláusula em vigor. Ela fala em mais de dez dias. Mas como nós contamos esses dias?",
+      "[13:51 · Semântica] Neste contrato são dias corridos. A entrega estava prometida pro dia primeiro e chegou no dia treze. São doze dias de atraso. Passou do limite.",
+      "[14:03 · Grafo] O grafo mostra qual filial o contrato cobre. É a Filial Sul.",
+      "[14:09 · Processo] O serviço confere as permissões e a situação da operação. Sem a confirmação da assinatura, o crédito continua em revisão. Pra chegar a essa decisão, o serviço pode consultar o contrato e devolver ao agente só o resultado que ele tem permissão pra ver. E se o processo mudar amanhã? Eu pergunto pro time de Contratos “mudou só a tela de assinatura ou mudou o que vale como dispensa?”. Isso é governança. Se a definição mudou, a gente revisa a ontologia, ajusta a regra e testa de novo."
     ],
     "cue": "Feche o caso do contrato. Anuncie a volta à compra da Ana com o Pedro.",
     "next": "Agora o Pedro vai voltar ao reembolso da Ana e mostrar onde o código bloqueia um crédito indevido. Com vocês, Pedro Mello.",
@@ -466,7 +517,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 11,
+        "slide": 12,
         "effect": "Início do Pedro · Reembolso da Ana",
         "after": "Com vocês, Pedro Mello."
       }
@@ -476,23 +527,23 @@ const falasDoPalco = [
     "id": "abordagem",
     "refs": [],
     "title": "Abordagem · Pedro Mello",
-    "start": 840,
+    "start": 880,
     "seconds": 20,
     "time": "20s",
     "speaker": "Pedro Mello",
     "support": [
-      "[Controles] D muda os cenários dos slides 13 e 18. Nos slides 16 e 17, avance com a seta direita para revelar cada etapa do desenho."
+      "[Controles] D muda os cenários dos slides 14 e 19. Nos slides 17 e 18, avance com a seta direita para revelar cada etapa do desenho."
     ],
     "cue": "Pedro começa seu bloco com a compra da Ana.",
     "body": [
-      "[14:00 · Pedro] Boa noite, pessoal. Eu sou o Pedro Mello. Vamos voltar ao fone da Ana. Ela pode pedir o reembolso pelo chat ou pelo aplicativo. Nos dois canais, o mesmo serviço precisa proteger o saldo."
+      "[14:40 · Pedro] Boa noite, pessoal. Eu sou o Pedro Mello. Vamos voltar ao fone da Ana. Ela pode pedir o reembolso pelo chat ou pelo aplicativo. Nos dois canais, o mesmo serviço precisa proteger o saldo."
     ],
     "next": "Vou mostrar onde essa verificação acontece.",
     "visual": "Pedro Mello abre Abordagem e localiza o ponto em que uma ação ainda pode ser interrompida.",
     "actions": [
       {
         "key": "→",
-        "slide": 12,
+        "slide": 13,
         "effect": "Onde o agente pode alterar o sistema?",
         "after": "Vou mostrar onde essa verificação acontece."
       }
@@ -501,17 +552,17 @@ const falasDoPalco = [
   {
     "id": "loop",
     "title": "Onde o agente pode alterar o sistema?",
-    "start": 860,
+    "start": 900,
     "seconds": 100,
     "time": "1min40s",
     "speaker": "Pedro Mello",
     "cue": "Siga a linha destacada à esquerda e a etapa correspondente à direita.",
     "body": [
-      "[14:20 · A mensagem] A Ana escreve “quero devolver o fone do pedido 42”. A aplicação envia essa mensagem pro modelo. Olhem as três primeiras linhas. O modelo pode responder com texto ou pedir uma ferramenta, uma função que a aplicação deixa o agente usar.",
-      "[14:42 · O ciclo] Esse pedido aparece como tool_use. Por que o while? Uma ideia que aparece no trabalho ReAct é usar o resultado de uma ação pra decidir o próximo passo. Se a consulta falhar, por exemplo, o caminho muda. Aqui limitamos as tentativas. Vamos seguir uma delas.",
-      "[15:06 · Antes da chamada] Aqui no preTool, a aplicação confere se a ferramenta está habilitada e se os campos têm o formato esperado. “Bruno” passa nesse teste. É na linha seguinte que o serviço abre a venda.",
-      "[15:23 · A chamada ao serviço] Em serviço.executar, o serviço confere o acesso ao pedido 42. Na venda, encontra a Ana. Na proposta, recebeu o Bruno. Como os identificadores são diferentes, o serviço bloqueia a operação antes de alterar o saldo. O que volta pro modelo?",
-      "[15:44 · O retorno] O postTool filtra as informações da resposta. Se o serviço já tivesse creditado o Bruno, corrigir a mensagem do chat não devolveria o dinheiro pra Ana."
+      "[15:00 · A mensagem] A Ana escreve “quero devolver o fone do pedido 42”. A aplicação envia essa mensagem pro modelo. Olhem as três primeiras linhas. O modelo pode responder com texto ou pedir uma ferramenta, uma função que a aplicação deixa o agente usar.",
+      "[15:22 · O ciclo] Esse pedido aparece como tool_use. Por que o while? Uma ideia que aparece no trabalho ReAct é usar o resultado de uma ação pra decidir o próximo passo. Se a consulta falhar, por exemplo, o caminho muda. Aqui limitamos as tentativas. Vamos seguir uma delas.",
+      "[15:46 · Antes da chamada] Aqui no preTool, a aplicação confere se a ferramenta está habilitada e se os campos têm o formato esperado. “Bruno” passa nesse teste. É na linha seguinte que o serviço abre a venda.",
+      "[16:03 · A chamada ao serviço] Em serviço.executar, o serviço confere o acesso ao pedido 42. Na venda, encontra a Ana. Na proposta, recebeu o Bruno. Como os identificadores são diferentes, o serviço bloqueia a operação antes de alterar o saldo. O que volta pro modelo?",
+      "[16:24 · O retorno] O postTool filtra as informações da resposta. Se o serviço já tivesse creditado o Bruno, corrigir a mensagem do chat não devolveria o dinheiro pra Ana."
     ],
     "next": "Vamos ver isso rodando.",
     "support": [
@@ -551,7 +602,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 13,
+        "slide": 14,
         "effect": "Três verificações antes do crédito",
         "after": "Vamos ver isso rodando."
       }
@@ -561,17 +612,17 @@ const falasDoPalco = [
     "id": "simulacao",
     "title": "Três verificações antes do crédito",
     "time": "2min15s",
-    "start": 960,
+    "start": 1000,
     "seconds": 135,
     "body": [
-      "[16:00 · Bruno] Eu preparei quatro situações pro pedido 42. O código roda no navegador com dados fictícios. Assim consigo repetir o teste sem chamar o modelo nem movimentar dinheiro.",
-      "[16:15 · As três linhas] Na primeira linha o agente pediu pra pagar o Bruno. Na segunda, a venda mostra que a Ana comprou o fone. Na terceira, a carteira confirma que o crédito está pendente. O serviço bloqueia o pedido. Até um validador como Zod ou Pydantic precisaria da venda pra detectar essa troca.",
-      "[16:41 · O que vai mudar] Vou manter o pedido e o valor. Só vou mudar o destinatário de Bruno pra Ana.",
-      "[16:50 · Ana] Agora apareceu “Prosseguir”. A compradora é a Ana e o crédito ainda está pendente. Já posso dizer pra ela que o dinheiro caiu? Ainda não. Até aqui o serviço só confirmou que pode tentar fazer o lançamento.",
-      "[17:10 · O dado que vou retirar] O agente vai continuar pedindo pra pagar a Ana, mas eu vou retirar da venda o nome de quem comprou.",
-      "[17:21 · Sem comprador] Olhem o campo “Ausente”. Se eu copiar da proposta o nome da Ana e completar a venda, vou comparar a proposta com ela mesma. O serviço pede revisão até conseguir confirmar a compradora em Vendas.",
-      "[17:40 · A última situação] Vou trazer de volta a venda da Ana e simular que a loja já fez o reembolso.",
-      "[17:49 · Já creditado] Reparem no “Sim” da última linha. O serviço encerra a solicitação porque os cem reais já entraram na carteira. E tem um detalhe interessante. Foi a venda que me disse quem comprou e quanto pagou."
+      "[16:40 · Bruno] Eu preparei quatro situações pro pedido 42. O código roda no navegador com dados fictícios. Assim consigo repetir o teste sem chamar o modelo nem movimentar dinheiro.",
+      "[16:55 · As três linhas] Na primeira linha o agente pediu pra pagar o Bruno. Na segunda, a venda mostra que a Ana comprou o fone. Na terceira, a carteira confirma que o crédito está pendente. O serviço bloqueia o pedido. Até um validador como Zod ou Pydantic precisaria da venda pra detectar essa troca.",
+      "[17:21 · O que vai mudar] Vou manter o pedido e o valor. Só vou mudar o destinatário de Bruno pra Ana.",
+      "[17:30 · Ana] Agora apareceu “Prosseguir”. A compradora é a Ana e o crédito ainda está pendente. Já posso dizer pra ela que o dinheiro caiu? Ainda não. Até aqui o serviço só confirmou que pode tentar fazer o lançamento.",
+      "[17:50 · O dado que vou retirar] O agente vai continuar pedindo pra pagar a Ana, mas eu vou retirar da venda o nome de quem comprou.",
+      "[18:01 · Sem comprador] Olhem o campo “Ausente”. Se eu copiar da proposta o nome da Ana e completar a venda, vou comparar a proposta com ela mesma. O serviço pede revisão até conseguir confirmar a compradora em Vendas.",
+      "[18:20 · A última situação] Vou trazer de volta a venda da Ana e simular que a loja já fez o reembolso.",
+      "[18:29 · Já creditado] Reparem no “Sim” da última linha. O serviço encerra a solicitação porque os cem reais já entraram na carteira. E tem um detalhe interessante. Foi a venda que me disse quem comprou e quanto pagou."
     ],
     "cue": "A demonstração começa em Bruno. Use D pra trocar o cenário e a seta direita só pra sair da demonstração.",
     "next": "Se o serviço já consulta a venda, pra que pedir esses dados ao modelo?",
@@ -610,7 +661,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 14,
+        "slide": 15,
         "effect": "Quais campos a LLM precisa enviar?",
         "after": "Se o serviço já consulta a venda, pra que pedir esses dados ao modelo?"
       }
@@ -620,10 +671,10 @@ const falasDoPalco = [
     "id": "api",
     "title": "Quais campos a LLM precisa enviar?",
     "time": "17s",
-    "start": 1095,
+    "start": 1135,
     "seconds": 17,
     "body": [
-      "[18:15 · Os três campos] Pra esse reembolso integral, nós podemos tirar da ferramenta o destinatário e o valor. Essas informações já estão na venda. Reparem no único campo que vai ficar."
+      "[18:55 · Os três campos] Pra esse reembolso integral, nós podemos tirar da ferramenta o destinatário e o valor. Essas informações já estão na venda. Reparem no único campo que vai ficar."
     ],
     "cue": "Acompanhe o número 42 durante a mudança da função.",
     "next": "É o número do pedido.",
@@ -642,7 +693,7 @@ const falasDoPalco = [
     "actions": [
       {
         "key": "→",
-        "slide": 15,
+        "slide": 16,
         "effect": "O serviço consulta a venda",
         "after": "É o número do pedido."
       }
@@ -652,12 +703,12 @@ const falasDoPalco = [
     "id": "contrato",
     "title": "O serviço consulta a venda",
     "time": "1min03s",
-    "start": 1112,
+    "start": 1152,
     "seconds": 63,
     "body": [
-      "[18:32 · O número do pedido] Olha o que aconteceu. O número 42 ficou no mesmo lugar. O agente pede o reembolso, e o serviço confere o acesso, consulta a venda e encontra a Ana e os cem reais. O agente nem tem um campo pra escolher a carteira do Bruno.",
-      "[18:54 · A escolha do pedido] Se a Ana abriu a devolução na tela de um pedido específico, o próprio servidor pode preencher até esse número. E se ela só escreveu no chat “quero devolver o fone” e comprou dois? Aí precisamos confirmar qual deles ela quer devolver.",
-      "[19:15 · Devolução parcial] Se for uma devolução parcial, eu preciso saber o item e a quantidade. O serviço calcula o valor pelo preço pago."
+      "[19:12 · O número do pedido] Olha o que aconteceu. O número 42 ficou no mesmo lugar. O agente pede o reembolso, e o serviço confere o acesso, consulta a venda e encontra a Ana e os cem reais. O agente nem tem um campo pra escolher a carteira do Bruno.",
+      "[19:34 · A escolha do pedido] Se a Ana abriu a devolução na tela de um pedido específico, o próprio servidor pode preencher até esse número. E se ela só escreveu no chat “quero devolver o fone” e comprou dois? Aí precisamos confirmar qual deles ela quer devolver.",
+      "[19:55 · Devolução parcial] Se for uma devolução parcial, eu preciso saber o item e a quantidade. O serviço calcula o valor pelo preço pago."
     ],
     "cue": "Mostre de onde vêm os dois campos que saíram da chamada.",
     "next": "Vamos levar a mesma ideia pro segundo caso. Agora a ferramenta recebe o número da entrega da Filial Sul.",
@@ -676,7 +727,7 @@ const falasDoPalco = [
     "actions": [
       {
         "key": "→",
-        "slide": 16,
+        "slide": 17,
         "effect": "O agente já pode pedir o crédito?",
         "after": "Agora a ferramenta recebe o número da entrega da Filial Sul."
       }
@@ -685,18 +736,18 @@ const falasDoPalco = [
   {
     "id": "estados",
     "title": "O agente já pode pedir o crédito?",
-    "start": 1175,
+    "start": 1215,
     "seconds": 105,
     "time": "1min45s",
     "speaker": "Pedro Mello",
     "cue": "Os três primeiros caminhos são alternativas. O quarto mostra uma nova tentativa depois do crédito.",
     "body": [
-      "[19:35 · O documento da filial] Lembram da entrega que atrasou doze dias? E12 é só o número dela. Aqui o serviço consulta o aditivo. Nós paramos quando a consulta da assinatura falhou. Por isso aparece “Revisão”.",
-      "[19:53 · Uma resposta diferente] E se o serviço conseguir consultar o aditivo e confirmar que a filial assinou a dispensa?",
-      "[20:03 · Dispensa válida] A multa foi dispensada. Nos dois casos, o saldo da Filial Sul ficou igual. A diferença é que, no primeiro, ainda falta investigar. Aqui o documento está assinado, está em vigor e vale pra essa entrega.",
-      "[20:24 · A outra possibilidade] Agora vou simular que a fonte confirmou que não houve dispensa e que a aprovação da multa está em dia.",
-      "[20:35 · Autorização] Agora a multa está autorizada. O serviço conferiu quem aprovou, o limite dessa pessoa e a versão da operação. A carteira ainda precisa confirmar o crédito. E se ela gravou, a resposta se perdeu e o agente tentou de novo?",
-      "[20:59 · Confirmação da carteira] O serviço encontra o lançamento da primeira tentativa. Por isso aparece REPETIDO. Agora o agente pode informar que o crédito já existe."
+      "[20:15 · O documento da filial] Lembram da entrega que atrasou doze dias? E12 é só o número dela. Aqui o serviço consulta o aditivo. Nós paramos quando a consulta da assinatura falhou. Por isso aparece “Revisão”.",
+      "[20:33 · Uma resposta diferente] E se o serviço conseguir consultar o aditivo e confirmar que a filial assinou a dispensa?",
+      "[20:43 · Dispensa válida] A multa foi dispensada. Nos dois casos, o saldo da Filial Sul ficou igual. A diferença é que, no primeiro, ainda falta investigar. Aqui o documento está assinado, está em vigor e vale pra essa entrega.",
+      "[21:04 · A outra possibilidade] Agora vou simular que a fonte confirmou que não houve dispensa e que a aprovação da multa está em dia.",
+      "[21:15 · Autorização] Agora a multa está autorizada. O serviço conferiu quem aprovou, o limite dessa pessoa e a versão da operação. A carteira ainda precisa confirmar o crédito. E se ela gravou, a resposta se perdeu e o agente tentou de novo?",
+      "[21:39 · Confirmação da carteira] O serviço encontra o lançamento da primeira tentativa. Por isso aparece REPETIDO. Agora o agente pode informar que o crédito já existe."
     ],
     "next": "Pra ver o risco de pagar duas vezes, vamos voltar à carteira da Ana.",
     "support": [
@@ -735,7 +786,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 17,
+        "slide": 18,
         "effect": "Como evitar dois créditos pelo mesmo pedido?",
         "after": "Pra ver o risco de pagar duas vezes, vamos voltar à carteira da Ana."
       }
@@ -745,14 +796,14 @@ const falasDoPalco = [
     "id": "repeticao",
     "title": "Como evitar dois créditos pelo mesmo pedido?",
     "time": "1min40s",
-    "start": 1280,
+    "start": 1320,
     "seconds": 100,
     "body": [
-      "[21:20 · Dez horas] Essa é a mesma devolução do fone. Às dez horas, o agente consulta o pedido 42 e recebe “Pendente”. Enquanto espera uma resposta no chat, a Ana abre o aplicativo e pede o reembolso por lá também.",
-      "[21:39 · Dez e um] Um minuto depois, o aplicativo credita os cem reais. O agente ainda está usando o resultado das dez horas. Pra ele, o reembolso continua pendente.",
-      "[21:52 · Dez e dois] Às dez e dois, a solicitação do agente chega ao serviço. O serviço valida o acesso e consulta a carteira de novo. Quanto vai entrar a mais na conta da Ana?",
-      "[22:08 · O retorno] Zero. É isso que nós chamamos de idempotência. Repetir a mesma operação tem o mesmo efeito de executá-la uma vez. Só que, se os dois canais consultarem a carteira antes de qualquer gravação, ambos vão ler “Pendente”. Como eu protejo a escrita?",
-      "[22:30 · A regra no banco] Aqui, UNIQUE impede dois créditos integrais pro mesmo pedido. Se a carteira for externa, essa restrição só protege a minha tabela. Eu preciso saber como o provedor reconhece uma repetição. Se ele aceitar uma chave de idempotência, eu uso a mesma chave nas duas tentativas e confiro o resultado."
+      "[22:00 · Dez horas] Essa é a mesma devolução do fone. Às dez horas, o agente consulta o pedido 42 e recebe “Pendente”. Enquanto espera uma resposta no chat, a Ana abre o aplicativo e pede o reembolso por lá também.",
+      "[22:19 · Dez e um] Um minuto depois, o aplicativo credita os cem reais. O agente ainda está usando o resultado das dez horas. Pra ele, o reembolso continua pendente.",
+      "[22:32 · Dez e dois] Às dez e dois, a solicitação do agente chega ao serviço. O serviço valida o acesso e consulta a carteira de novo. Quanto vai entrar a mais na conta da Ana?",
+      "[22:48 · O retorno] Zero. É isso que nós chamamos de idempotência. Repetir a mesma operação tem o mesmo efeito de executá-la uma vez. Só que, se os dois canais consultarem a carteira antes de qualquer gravação, ambos vão ler “Pendente”. Como eu protejo a escrita?",
+      "[23:10 · A regra no banco] Aqui, UNIQUE impede dois créditos integrais pro mesmo pedido. Se a carteira for externa, essa restrição só protege a minha tabela. Eu preciso saber como o provedor reconhece uma repetição. Se ele aceitar uma chave de idempotência, eu uso a mesma chave nas duas tentativas e confiro o resultado."
     ],
     "cue": "Siga os horários à esquerda. O valor que aparece é o acréscimo da segunda tentativa.",
     "next": "Agora a Ana quer saber se o dinheiro caiu.",
@@ -798,7 +849,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 18,
+        "slide": 19,
         "effect": "O que o agente pode afirmar?",
         "after": "Agora a Ana quer saber se o dinheiro caiu."
       }
@@ -807,16 +858,16 @@ const falasDoPalco = [
   {
     "id": "resposta",
     "title": "O que o agente pode afirmar?",
-    "start": 1380,
+    "start": 1420,
     "seconds": 70,
     "time": "1min10s",
     "speaker": "Pedro Mello",
     "cue": "Fale como se estivesse respondendo à Ana no chat. D alterna as respostas.",
     "body": [
-      "[23:00 · Já creditado] Eu diria pra Ana “O crédito do pedido 42 já consta na carteira”. Se o agente responder “acabei de fazer o reembolso”, dá a impressão de que ela recebeu duas vezes. E se a carteira ficar fora do ar?",
-      "[23:19 · Sem confirmação] “Ana, ainda não consegui confirmar o crédito.” A carteira pode ter gravado e a resposta ter se perdido. Antes de repetir, eu consulto a mesma operação. Agora vou mostrar o caso em que só a análise do pedido terminou.",
-      "[23:38 · Elegível] “O pedido está elegível. Falta a confirmação do crédito.” Dizer que o dinheiro já entrou seria um erro. E se mudar a permissão da sessão?",
-      "[23:50 · Sem acesso] “Esta sessão não permite solicitar o reembolso.” O agente encerra a conversa sem revelar o nome de quem comprou nem o saldo da carteira."
+      "[23:40 · Já creditado] Eu diria pra Ana “O crédito do pedido 42 já consta na carteira”. Se o agente responder “acabei de fazer o reembolso”, dá a impressão de que ela recebeu duas vezes. E se a carteira ficar fora do ar?",
+      "[23:59 · Sem confirmação] “Ana, ainda não consegui confirmar o crédito.” A carteira pode ter gravado e a resposta ter se perdido. Antes de repetir, eu consulto a mesma operação. Agora vou mostrar o caso em que só a análise do pedido terminou.",
+      "[24:18 · Elegível] “O pedido está elegível. Falta a confirmação do crédito.” Dizer que o dinheiro já entrou seria um erro. E se mudar a permissão da sessão?",
+      "[24:30 · Sem acesso] “Esta sessão não permite solicitar o reembolso.” O agente encerra a conversa sem revelar o nome de quem comprou nem o saldo da carteira."
     ],
     "next": "Agora vamos voltar ao atraso da Filial Sul. A carteira vai ajudar a testar a regra da multa.",
     "support": [
@@ -852,7 +903,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 19,
+        "slide": 20,
         "effect": "Podemos creditar a multa?",
         "after": "A carteira vai ajudar a testar a regra da multa."
       }
@@ -862,15 +913,15 @@ const falasDoPalco = [
     "id": "testes",
     "title": "Podemos creditar a multa?",
     "time": "1min50s",
-    "start": 1450,
+    "start": 1490,
     "seconds": 110,
     "body": [
-      "[24:10 · O caso inicial] Lembram da entrega da Filial Sul? Foram doze dias de atraso. Passou dos dez do contrato. A Luísa abriu o chamado, a filial não abriu mão da multa e a aprovação é válida. O dinheiro ainda não entrou. Então o serviço autoriza o crédito.",
-      "[24:31 · Como comparar] Vou voltar sempre a esse caso da esquerda. Primeiro, vou trocar só quem abriu o chamado.",
-      "[24:39 · Quem pediu] Um colega abriu o chamado no lugar da Luísa. O contrato continua cobrindo a Filial Sul. Por isso o crédito continua autorizado. Agora volto ao caso inicial e mudo só a dispensa.",
-      "[24:54 · A dispensa] Dessa vez a filial assinou um documento abrindo mão da multa por essa entrega. O fornecedor já não deve a multa. Agora volto ao caso sem dispensa. Vou mudar só quem aprovou.",
-      "[25:10 · A aprovação] A pessoa que aprovou só pode liberar créditos pra outra filial. Aqui a multa continua devida. O que falta é uma aprovação válida pra Filial Sul. No último teste, a aprovação está certa. Vou mudar só o registro da carteira.",
-      "[25:29 · O que ficou gravado] A carteira já registrou o crédito. Quanto deve entrar a mais? Zero. Nos três últimos testes, eu espero zero créditos novos. Se eu olhar só o saldo, não sei qual regra funcionou. Por isso confiro o motivo da decisão e a quantidade de lançamentos na carteira."
+      "[24:50 · O caso inicial] Lembram da entrega da Filial Sul? Foram doze dias de atraso. Passou dos dez do contrato. A Luísa abriu o chamado, a filial não abriu mão da multa e a aprovação é válida. O dinheiro ainda não entrou. Então o serviço autoriza o crédito.",
+      "[25:11 · Como comparar] Vou voltar sempre a esse caso da esquerda. Primeiro, vou trocar só quem abriu o chamado.",
+      "[25:19 · Quem pediu] Um colega abriu o chamado no lugar da Luísa. O contrato continua cobrindo a Filial Sul. Por isso o crédito continua autorizado. Agora volto ao caso inicial e mudo só a dispensa.",
+      "[25:34 · A dispensa] Dessa vez a filial assinou um documento abrindo mão da multa por essa entrega. O fornecedor já não deve a multa. Agora volto ao caso sem dispensa. Vou mudar só quem aprovou.",
+      "[25:50 · A aprovação] A pessoa que aprovou só pode liberar créditos pra outra filial. Aqui a multa continua devida. O que falta é uma aprovação válida pra Filial Sul. No último teste, a aprovação está certa. Vou mudar só o registro da carteira.",
+      "[26:09 · O que ficou gravado] A carteira já registrou o crédito. Quanto deve entrar a mais? Zero. Nos três últimos testes, eu espero zero créditos novos. Se eu olhar só o saldo, não sei qual regra funcionou. Por isso confiro o motivo da decisão e a quantidade de lançamentos na carteira."
     ],
     "cue": "A coluna da esquerda fica como referência. Cada avanço mostra um teste independente. A faixa amarela indica o único dado que mudou.",
     "next": "Agora o Alexandre vai mostrar como duas equipes podem usar regras diferentes pra mesma entrega. Com vocês, Alexandre Nascimento.",
@@ -916,7 +967,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 20,
+        "slide": 21,
         "effect": "Início do Alexandre · Regras compartilhadas",
         "after": "Com vocês, Alexandre Nascimento."
       }
@@ -926,23 +977,23 @@ const falasDoPalco = [
     "id": "conclusao",
     "refs": [],
     "title": "Conclusão · Alexandre Nascimento",
-    "start": 1560,
+    "start": 1600,
     "seconds": 25,
     "time": "25s",
     "speaker": "Alexandre Nascimento",
     "support": [
-      "[Tempo] O exemplo do Financeiro começa às 30:15. O fechamento sobre a Olív-IA começa às 35:00. O agradecimento fica com o Alexandre."
+      "[Tempo] O exemplo do Financeiro começa às 30:55. O fechamento sobre a Olív-IA começa às 35:40. O agradecimento fica com o Alexandre."
     ],
     "cue": "Alexandre abre o bloco de arquitetura com o exemplo da filial.",
     "body": [
-      "[26:00 · Alexandre] Boa noite, pessoal. Eu sou o Alexandre Nascimento. Até aqui, quem recebeu a fatura foi a própria Filial Sul. E se amanhã o Grupo Ipê decidir que as faturas de todas as filiais vão sair em nome da matriz?"
+      "[26:40 · Alexandre] Boa noite, pessoal. Eu sou o Alexandre Nascimento. Até aqui, quem recebeu a fatura foi a própria Filial Sul. E se amanhã o Grupo Ipê decidir que as faturas de todas as filiais vão sair em nome da matriz?"
     ],
     "next": "Uma mudança dessas revela qual regra cada equipe está usando.",
     "visual": "Alexandre Nascimento assume a conclusão e discute quando formalizar o conhecimento usado pelo agente.",
     "actions": [
       {
         "key": "→",
-        "slide": 21,
+        "slide": 22,
         "effect": "Todo agente precisa de uma ontologia formal?",
         "after": "Uma mudança dessas revela qual regra cada equipe está usando."
       }
@@ -952,13 +1003,13 @@ const falasDoPalco = [
     "id": "escolha",
     "title": "Todo agente precisa de uma ontologia formal?",
     "time": "1min35s",
-    "start": 1585,
+    "start": 1625,
     "seconds": 95,
     "body": [
-      "[26:25 · Por onde começar] Todo agente precisa de uma ontologia formal? Não. No guia de Noy e McGuinness, uma sugestão é anotar que pergunta o sistema precisa responder. “Quem comprou o fone?” Uma consulta à venda resolve. Agora olhem a Filial Sul.",
-      "[26:46 · Duas equipes] Eu pergunto ao Financeiro quem deve receber a multa. A equipe olha a fatura e responde “Filial Sul”. Faço a mesma pergunta pra equipe de Contratos. Eles leem a cláusula de cobertura e também respondem “Filial Sul”.",
-      "[27:07 · Uma mudança] Agora o Grupo Ipê centraliza a cobrança na matriz. O Financeiro passa a responder “matriz”. E Contratos continua dizendo “Filial Sul”. Como é que as equipes, que sempre concordaram, começaram a divergir?",
-      "[27:24 · A definição comum] Uma equipe conferia quem recebeu a fatura. A outra, quem o contrato cobre. A Filial Sul continua sendo a beneficiária. Neste exemplo, a divergência pede revisão antes de pagar. Se várias aplicações precisam resolver essa mesma dúvida, vale formalizar a definição com as equipes e testar se todas aplicam a mesma regra."
+      "[27:05 · Por onde começar] Todo agente precisa de uma ontologia formal? Não. No guia de Noy e McGuinness, uma sugestão é anotar que pergunta o sistema precisa responder. “Quem comprou o fone?” Uma consulta à venda resolve. Agora olhem a Filial Sul.",
+      "[27:26 · Duas equipes] Eu pergunto ao Financeiro quem deve receber a multa. A equipe olha a fatura e responde “Filial Sul”. Faço a mesma pergunta pra equipe de Contratos. Eles leem a cláusula de cobertura e também respondem “Filial Sul”.",
+      "[27:47 · Uma mudança] Agora o Grupo Ipê centraliza a cobrança na matriz. O Financeiro passa a responder “matriz”. E Contratos continua dizendo “Filial Sul”. Como é que as equipes, que sempre concordaram, começaram a divergir?",
+      "[28:04 · A definição comum] Uma equipe conferia quem recebeu a fatura. A outra, quem o contrato cobre. A Filial Sul continua sendo a beneficiária. Neste exemplo, a divergência pede revisão antes de pagar. Se várias aplicações precisam resolver essa mesma dúvida, vale formalizar a definição com as equipes e testar se todas aplicam a mesma regra."
     ],
     "cue": "Compare os dois desenhos. A fatura muda e o contrato permanece igual.",
     "next": "Será que, pra fazer essa consulta, nós precisamos copiar todos os dados?",
@@ -976,7 +1027,7 @@ const falasDoPalco = [
     "actions": [
       {
         "key": "→",
-        "slide": 22,
+        "slide": 23,
         "effect": "É preciso mover todos os dados?",
         "after": "Será que, pra fazer essa consulta, nós precisamos copiar todos os dados?"
       }
@@ -985,18 +1036,18 @@ const falasDoPalco = [
   {
     "id": "virtual",
     "title": "É preciso mover todos os dados?",
-    "start": 1680,
+    "start": 1720,
     "seconds": 135,
     "time": "2min15s",
     "speaker": "Alexandre Nascimento",
     "cue": "Percorra a ferramenta, a seta do protocolo e o serviço. Retome a mudança na fatura.",
     "body": [
-      "[28:00 · A consulta] Os dados podem continuar nos sistemas de origem. Olhem a função consultarCobertura. O agente informa o número da entrega da Filial Sul. É esse E12 que vocês já viram no código. O serviço precisa descobrir qual filial o contrato cobre.",
-      "[28:20 · MCP] Primeiro aparece o MCP, de Model Context Protocol. É um protocolo que permite que uma aplicação descubra quais ferramentas um servidor oferece e como chamá-las. Nesse exemplo, a aplicação descobre que pode consultar a cobertura enviando o identificador da entrega.",
-      "[28:41 · Grafo virtual] Olhem agora dentro do serviço. O que é um grafo virtual? É uma forma de consultar os dados como uma rede de relações, mantendo os registros nas tabelas de origem. É o que ferramentas como o Ontop permitem fazer. A entrega leva ao contrato e o contrato leva à filial.",
-      "[29:06 · O caminho entre tabelas] Eu encontro o contrato na tabela de entregas. Daí faço um JOIN com a tabela de coberturas pelo identificador do contrato. É assim que eu encontro a filial. E se eu precisar acelerar a consulta, que informação eu poderia manter numa cópia?",
-      "[29:28 · Uma cópia de ontem] Eu poderia guardar uma cópia da lista de filiais com a data e a versão. Mas imaginem que a filial assinou a dispensa há cinco minutos. Uma cópia de ontem ainda mostraria a multa como devida. Por isso eu consulto a assinatura e o crédito na origem.",
-      "[29:52 · O teste da fatura] E pra testar essa consulta, eu repito a troca da fatura pra matriz. Se o sistema devolver a matriz como beneficiária, vou conferir a tabela que entrou no JOIN. A cobertura ainda vem do contrato."
+      "[28:40 · A consulta] Os dados podem continuar nos sistemas de origem. Olhem a função consultarCobertura. O agente informa o número da entrega da Filial Sul. É esse E12 que vocês já viram no código. O serviço precisa descobrir qual filial o contrato cobre.",
+      "[29:00 · MCP] Primeiro aparece o MCP, de Model Context Protocol. É um protocolo que permite que uma aplicação descubra quais ferramentas um servidor oferece e como chamá-las. Nesse exemplo, a aplicação descobre que pode consultar a cobertura enviando o identificador da entrega.",
+      "[29:21 · Grafo virtual] Olhem agora dentro do serviço. O que é um grafo virtual? É uma forma de consultar os dados como uma rede de relações, mantendo os registros nas tabelas de origem. É o que ferramentas como o Ontop permitem fazer. A entrega leva ao contrato e o contrato leva à filial.",
+      "[29:46 · O caminho entre tabelas] Eu encontro o contrato na tabela de entregas. Daí faço um JOIN com a tabela de coberturas pelo identificador do contrato. É assim que eu encontro a filial. E se eu precisar acelerar a consulta, que informação eu poderia manter numa cópia?",
+      "[30:08 · Uma cópia de ontem] Eu poderia guardar uma cópia da lista de filiais com a data e a versão. Mas imaginem que a filial assinou a dispensa há cinco minutos. Uma cópia de ontem ainda mostraria a multa como devida. Por isso eu consulto a assinatura e o crédito na origem.",
+      "[30:32 · O teste da fatura] E pra testar essa consulta, eu repito a troca da fatura pra matriz. Se o sistema devolver a matriz como beneficiária, vou conferir a tabela que entrou no JOIN. A cobertura ainda vem do contrato."
     ],
     "next": "Vamos olhar a mesma entrega pelos olhos da diretoria da filial.",
     "support": [
@@ -1028,7 +1079,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 23,
+        "slide": 24,
         "effect": "O que comprova uma despesa?",
         "after": "Vamos olhar a mesma entrega pelos olhos da diretoria da filial."
       }
@@ -1038,14 +1089,14 @@ const falasDoPalco = [
     "id": "qwantyco",
     "title": "O que comprova uma despesa?",
     "time": "1min35s",
-    "start": 1815,
+    "start": 1855,
     "seconds": 95,
     "body": [
-      "[30:15 · Uma pergunta da diretoria] Agora imaginem a diretoria olhando pro orçamento do trimestre. A Filial Sul teve uma entrega atrasada. Quanto esse atraso custou? Eu trouxe essa pergunta porque ela aparece, de forma parecida, no site da Qwantyco.",
-      "[30:33 · Onde procurar] Nesse cenário a filial abriu mão da multa. Então o fornecedor não precisa pagá-la. Mas a filial pode ter precisado contratar um frete emergencial pra manter a operação. Vamos ver o que o Financeiro encontrou.",
-      "[30:51 · Uma pista] Reparem como a pergunta mudou. Antes nós queríamos saber se o fornecedor devia pagar a multa. Agora queremos saber quanto a filial gastou com o atraso. O Financeiro encontrou um documento.",
-      "[31:08 · O documento] Oitocentos reais. Dá vontade de responder que o atraso custou oitocentos reais, né? Só que olhem a palavra logo abaixo do valor. Cotação. É o preço que alguém ofereceu pelo frete. E o que ficou registrado como despesa?",
-      "[31:28 · O que está confirmado] Com esse documento, eu só consigo confirmar a oferta. Pra afirmar quanto foi gasto, preciso consultar o lançamento financeiro. Guardem essa cotação porque nós vamos voltar a ela no final."
+      "[30:55 · Uma pergunta da diretoria] Agora imaginem a diretoria olhando pro orçamento do trimestre. A Filial Sul teve uma entrega atrasada. Quanto esse atraso custou? Eu trouxe essa pergunta porque ela aparece, de forma parecida, no site da Qwantyco.",
+      "[31:13 · Onde procurar] Nesse cenário a filial abriu mão da multa. Então o fornecedor não precisa pagá-la. Mas a filial pode ter precisado contratar um frete emergencial pra manter a operação. Vamos ver o que o Financeiro encontrou.",
+      "[31:31 · Uma pista] Reparem como a pergunta mudou. Antes nós queríamos saber se o fornecedor devia pagar a multa. Agora queremos saber quanto a filial gastou com o atraso. O Financeiro encontrou um documento.",
+      "[31:48 · O documento] Oitocentos reais. Dá vontade de responder que o atraso custou oitocentos reais, né? Só que olhem a palavra logo abaixo do valor. Cotação. É o preço que alguém ofereceu pelo frete. E o que ficou registrado como despesa?",
+      "[32:08 · O que está confirmado] Com esse documento, eu só consigo confirmar a oferta. Pra afirmar quanto foi gasto, preciso consultar o lançamento financeiro. Guardem essa cotação porque nós vamos voltar a ela no final."
     ],
     "cue": "Diferencie a multa dispensada do custo de um possível frete. A cotação é fictícia.",
     "next": "Essa diferença entre uma proposta e uma confirmação também aparece no deploy.",
@@ -1082,7 +1133,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 24,
+        "slide": 25,
         "effect": "O agente pode publicar o commit B?",
         "after": "Essa diferença entre uma proposta e uma confirmação também aparece no deploy."
       }
@@ -1092,13 +1143,13 @@ const falasDoPalco = [
     "id": "referencias",
     "title": "O agente pode publicar o commit B?",
     "time": "1min20s",
-    "start": 1910,
+    "start": 1950,
     "seconds": 80,
     "body": [
-      "[31:50 · O pull request] Imaginem que a Marina revisou um pull request e aprovou o commit A. Depois entrou mais uma alteração nesse mesmo pull request. Agora o agente recebeu a tarefa de publicar o commit B. A regra dessa equipe exige aprovação pra cada versão.",
-      "[32:10 · Uma pergunta incompleta] Se o agente consultar se existe uma aprovação nesse pull request, a resposta vai ser sim. Mas qual é a pergunta que o serviço de deploy precisa fazer?",
-      "[32:23 · A relação certa] Qual commit a Marina aprovou? Ela aprovou o A. Qual commit o agente quer publicar? O B. É o mesmo raciocínio do pedido da Ana. Existe um registro, mas nós precisamos saber a que ele se refere.",
-      "[32:41 · A comparação] O SHA identifica o commit. Aqui a comparação dá falso, então o deploy para e a equipe precisa revisar o B. E tem uma pegadinha nesse teste. Se os dois identificadores estiverem ausentes, a comparação pode dar verdadeiro. Primeiro eu verifico se os dois existem. Depois eu comparo."
+      "[32:30 · O pull request] Imaginem que a Marina revisou um pull request e aprovou o commit A. Depois entrou mais uma alteração nesse mesmo pull request. Agora o agente recebeu a tarefa de publicar o commit B. A regra dessa equipe exige aprovação pra cada versão.",
+      "[32:50 · Uma pergunta incompleta] Se o agente consultar se existe uma aprovação nesse pull request, a resposta vai ser sim. Mas qual é a pergunta que o serviço de deploy precisa fazer?",
+      "[33:03 · A relação certa] Qual commit a Marina aprovou? Ela aprovou o A. Qual commit o agente quer publicar? O B. É o mesmo raciocínio do pedido da Ana. Existe um registro, mas nós precisamos saber a que ele se refere.",
+      "[33:21 · A comparação] O SHA identifica o commit. Aqui a comparação dá falso, então o deploy para e a equipe precisa revisar o B. E tem uma pegadinha nesse teste. Se os dois identificadores estiverem ausentes, a comparação pode dar verdadeiro. Primeiro eu verifico se os dois existem. Depois eu comparo."
     ],
     "cue": "Compare o que a Marina aprovou com o que o agente recebeu para publicar.",
     "next": "Pra fechar a revisão de código, vamos voltar ao pedido 42 da Ana.",
@@ -1130,7 +1181,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 25,
+        "slide": 26,
         "effect": "Quem recebe os R$ 100?",
         "after": "Pra fechar a revisão de código, vamos voltar ao pedido 42 da Ana."
       }
@@ -1139,18 +1190,18 @@ const falasDoPalco = [
   {
     "id": "revisao",
     "title": "Quem recebe os R$ 100?",
-    "start": 1990,
+    "start": 2030,
     "seconds": 110,
     "time": "1min50s",
     "speaker": "Alexandre Nascimento",
     "cue": "Faça as duas trocas uma de cada vez. O destino acompanha quem comprou o fone.",
     "body": [
-      "[33:10 · De volta ao fone] Olha o nosso fone de novo. No começo, a Glaucia mostrou uma proposta que mandava o dinheiro pro Bruno. Agora o serviço consulta a venda e escolhe a Ana. A resposta está certa. Mas como eu descubro se o serviço chegou a ela pelo motivo certo?",
-      "[33:34 · Primeiro teste] Vou mudar um único dado. A Ana continua sendo a compradora. A Bia assume o atendimento no lugar do Bruno.",
-      "[33:44 · O destino se mantém] Olhem aqui à direita. Os cem reais continuam indo pra Ana. Até aí, tudo certo. Agora imaginem que um desenvolvedor escreveu uma função que sempre devolve o nome “Ana”. Essa função também passaria no primeiro teste. Por isso nós precisamos de um segundo.",
-      "[34:06 · Segundo teste] Vou manter a Bia no atendimento e preparar uma venda de teste em que a Clara comprou o fone.",
-      "[34:15 · O destino muda] Agora apareceu Clara. Se o sistema continuasse devolvendo Ana, nós teríamos encontrado um erro. A troca da atendente preservou o destino. Já a troca da compradora mudou pra quem o dinheiro deve ir.",
-      "[34:32 · O resultado] A regra da loja virou dois testes. O crédito acompanha quem comprou o fone. Nós usamos vendas de teste, sempre antes do primeiro crédito. Depois que o dinheiro já entrou na carteira, qualquer correção precisa de um processo próprio."
+      "[33:50 · De volta ao fone] Olha o nosso fone de novo. No começo, a Glaucia mostrou uma proposta que mandava o dinheiro pro Bruno. Agora o serviço consulta a venda e escolhe a Ana. A resposta está certa. Mas como eu descubro se o serviço chegou a ela pelo motivo certo?",
+      "[34:14 · Primeiro teste] Vou mudar um único dado. A Ana continua sendo a compradora. A Bia assume o atendimento no lugar do Bruno.",
+      "[34:24 · O destino se mantém] Olhem aqui à direita. Os cem reais continuam indo pra Ana. Até aí, tudo certo. Agora imaginem que um desenvolvedor escreveu uma função que sempre devolve o nome “Ana”. Essa função também passaria no primeiro teste. Por isso nós precisamos de um segundo.",
+      "[34:46 · Segundo teste] Vou manter a Bia no atendimento e preparar uma venda de teste em que a Clara comprou o fone.",
+      "[34:55 · O destino muda] Agora apareceu Clara. Se o sistema continuasse devolvendo Ana, nós teríamos encontrado um erro. A troca da atendente preservou o destino. Já a troca da compradora mudou pra quem o dinheiro deve ir.",
+      "[35:12 · O resultado] A regra da loja virou dois testes. O crédito acompanha quem comprou o fone. Nós usamos vendas de teste, sempre antes do primeiro crédito. Depois que o dinheiro já entrou na carteira, qualquer correção precisa de um processo próprio."
     ],
     "next": "Então, depois de tudo que nós vimos, qual é o papel do modelo nessa decisão?",
     "support": [
@@ -1187,7 +1238,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 26,
+        "slide": 27,
         "effect": "O modelo conhece a regra da loja?",
         "after": "Então, depois de tudo que nós vimos, qual é o papel do modelo nessa decisão?"
       }
@@ -1206,9 +1257,9 @@ const falasDoPalco = [
       "tools"
     ],
     "body": [
-      "[35:00 · O modelo] A Ana escreve “quero meu dinheiro de volta”. Um modelo de fronteira da OpenAI ou da Anthropic pode reconhecer um pedido de reembolso. Só de chamar a API, ele conhece a política da loja? Não. Nós precisamos dar acesso à regra que vale pra essa compra.",
-      "[35:22 · A busca] “Ah, Alexandre, mas eu vou usar RAG.” Ótimo. A busca trouxe a política certa. O crédito vai pra quem comprou. Só que essa frase ainda não identifica a compradora.",
-      "[35:36 · A empresa] A aplicação pode buscar a venda também. Aí aparece a Ana. E antes de mexer no saldo, o serviço verifica a permissão e se o dinheiro já voltou."
+      "[35:40 · O modelo] A Ana escreve “quero meu dinheiro de volta”. Um modelo de fronteira da OpenAI ou da Anthropic pode reconhecer um pedido de reembolso. Só de chamar a API, ele conhece a política da loja? Não. Nós precisamos dar acesso à regra que vale pra essa compra.",
+      "[36:02 · A busca] “Ah, Alexandre, mas eu vou usar RAG.” Ótimo. A busca trouxe a política certa. O crédito vai pra quem comprou. Só que essa frase ainda não identifica a compradora.",
+      "[36:16 · A empresa] A aplicação pode buscar a venda também. Aí aparece a Ana. E antes de mexer no saldo, o serviço verifica a permissão e se o dinheiro já voltou."
     ],
     "support": [
       "[Precisão técnica] Uma aplicação com RAG também pode consultar a venda se houver integração autorizada. A política recuperada, por si só, não garante acesso ao pedido ou autorização para a escrita. O exemplo não compara a qualidade dos modelos."
@@ -1218,7 +1269,7 @@ const falasDoPalco = [
       1,
       2
     ],
-    "start": 2100,
+    "start": 2140,
     "time": "55s",
     "actions": [
       {
@@ -1233,7 +1284,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 27,
+        "slide": 28,
         "effect": "O que é a Olív-IA?",
         "after": "É esse trabalho de entender a operação que nós fazemos na Qwantyco."
       }
@@ -1252,10 +1303,10 @@ const falasDoPalco = [
       "implantacao"
     ],
     "body": [
-      "[35:55 · A definição] Então, o que é a Olív-IA? É a inteligência artificial corporativa da Qwantyco. Ela usa um modelo próprio. Nós treinamos e configuramos a Olív-IA com o conhecimento que a empresa autoriza, a linguagem das equipes e as regras dos processos que ela vai apoiar.",
-      "[36:16 · IA soberana] E por que nós falamos em IA soberana? Cada cliente tem uma instância em servidor dedicado. A empresa controla onde os dados são armazenados e processados, quem pode consultar cada fonte e quais ações exigem aprovação humana. Eu posso, por exemplo, consultar um pagamento sem ter autorização pra liberar o dinheiro. E como a empresa planeja o custo desse uso?",
-      "[36:45 · Como funciona a cobrança] A Qwantyco chama esse modelo de cobrança de Token Free. A empresa contrata capacidade, com condições de expansão definidas em contrato. Ela não paga uma tarifa por token ou por requisição.",
-      "[37:00 · De volta ao frete] Agora vamos voltar à cotação de oitocentos reais. Vou mostrar onde a Olív-IA entra no trabalho do Financeiro."
+      "[36:35 · A definição] Então, o que é a Olív-IA? É a inteligência artificial corporativa da Qwantyco. Ela usa um modelo próprio. Nós treinamos e configuramos a Olív-IA com o conhecimento que a empresa autoriza, a linguagem das equipes e as regras dos processos que ela vai apoiar.",
+      "[36:56 · IA soberana] E por que nós falamos em IA soberana? Cada cliente tem uma instância em servidor dedicado. A empresa controla onde os dados são armazenados e processados, quem pode consultar cada fonte e quais ações exigem aprovação humana. Eu posso, por exemplo, consultar um pagamento sem ter autorização pra liberar o dinheiro. E como a empresa planeja o custo desse uso?",
+      "[37:25 · Como funciona a cobrança] A Qwantyco chama esse modelo de cobrança de Token Free. A empresa contrata capacidade, com condições de expansão definidas em contrato. Ela não paga uma tarifa por token ou por requisição.",
+      "[37:40 · De volta ao frete] Agora vamos voltar à cotação de oitocentos reais. Vou mostrar onde a Olív-IA entra no trabalho do Financeiro."
     ],
     "support": [
       "[Escopo] Segundo a Qwantyco, as integrações dependem do projeto e das interfaces disponíveis. Os dados da organização não são usados para treinar modelos públicos. O controle das fontes ajuda a reduzir erros, mas as respostas precisam ser avaliadas.",
@@ -1265,7 +1316,7 @@ const falasDoPalco = [
       0,
       2
     ],
-    "start": 2155,
+    "start": 2195,
     "time": "1min20s",
     "actions": [
       {
@@ -1275,7 +1326,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 28,
+        "slide": 29,
         "effect": "Contas a pagar com a Olív-IA",
         "after": "O exemplo é o de contas a pagar que está no nosso site."
       }
@@ -1293,11 +1344,11 @@ const falasDoPalco = [
       "implantacao"
     ],
     "body": [
-      "[37:15 · 1 · Diagnóstico] Lembram do frete da Filial Sul? Imaginem que agora chegou a nota fiscal. Uma pessoa do Financeiro copia os dados da nota, abre outro sistema pra conferir o pedido e procura a confirmação de que o frete foi realizado. É aí que começa o assessment, o diagnóstico. Nós acompanhamos esse trabalho e medimos quanto tempo a equipe leva hoje.",
-      "[37:44 · 2 · Revisão do processo] Se eu automatizar essas tarefas do jeito que estão, corro o risco de automatizar o retrabalho. Então nós definimos a prioridade com a equipe. Dá pra juntar a nota, o pedido e o recebimento numa única conferência?",
-      "[38:02 · 3 · Personalização] Dá. E lembram da ontologia? A cotação de oitocentos reais é uma oferta. O pedido registra o que foi contratado. O recebimento confirma que o serviço foi prestado. Nós configuramos a Olív-IA com essas definições e com as regras da empresa.",
-      "[38:23 · 4 · Integração e validação] Agora lembrem das setas do grafo. Esta nota se refere a qual pedido? O recebimento confirma o serviço desse mesmo pedido? Com os sistemas integrados, nós testamos uma exceção. A nota chegou, mas falta o recebimento. A Olív-IA aponta a pendência. Nesse fluxo, uma pessoa autoriza o pagamento.",
-      "[38:46 · 5 · Acompanhamento] Depois, nós comparamos com o ponto de partida. Quanto tempo leva a conferência agora? Quantas notas voltam pra correção? É assim que a equipe mede o resultado."
+      "[37:55 · 1 · Diagnóstico] Lembram do frete da Filial Sul? Imaginem que agora chegou a nota fiscal. Uma pessoa do Financeiro copia os dados da nota, abre outro sistema pra conferir o pedido e procura a confirmação de que o frete foi realizado. É aí que começa o assessment, o diagnóstico. Nós acompanhamos esse trabalho e medimos quanto tempo a equipe leva hoje.",
+      "[38:24 · 2 · Revisão do processo] Se eu automatizar essas tarefas do jeito que estão, corro o risco de automatizar o retrabalho. Então nós definimos a prioridade com a equipe. Dá pra juntar a nota, o pedido e o recebimento numa única conferência?",
+      "[38:42 · 3 · Personalização] Dá. E lembram da ontologia? A cotação de oitocentos reais é uma oferta. O pedido registra o que foi contratado. O recebimento confirma que o serviço foi prestado. Nós configuramos a Olív-IA com essas definições e com as regras da empresa.",
+      "[39:03 · 4 · Integração e validação] Agora lembrem das setas do grafo. Esta nota se refere a qual pedido? O recebimento confirma o serviço desse mesmo pedido? Com os sistemas integrados, nós testamos uma exceção. A nota chegou, mas falta o recebimento. A Olív-IA aponta a pendência. Nesse fluxo, uma pessoa autoriza o pagamento.",
+      "[39:26 · 5 · Acompanhamento] Depois, nós comparamos com o ponto de partida. Quanto tempo leva a conferência agora? Quantas notas voltam pra correção? É assim que a equipe mede o resultado."
     ],
     "support": [
       "[Exemplo do site] No exemplo de contas a pagar, a Olív-IA organiza notas, cruza dados, prepara o contexto para a aprovação humana e acompanha prazos. O frete, a filial e a pendência são uma adaptação didática. Não há resultado numérico atribuído a um cliente.",
@@ -1310,7 +1361,7 @@ const falasDoPalco = [
       3,
       4
     ],
-    "start": 2235,
+    "start": 2275,
     "time": "1min50s",
     "actions": [
       {
@@ -1335,7 +1386,7 @@ const falasDoPalco = [
       },
       {
         "key": "→",
-        "slide": 29,
+        "slide": 30,
         "effect": "Como falar com a Qwantyco?",
         "after": "É por isso que a primeira conversa é sobre o processo."
       }
@@ -1354,19 +1405,19 @@ const falasDoPalco = [
       "contato"
     ],
     "body": [
-      "[39:05 · Um ponto de partida] Se vocês quiserem conhecer a Olív-IA, eu deixo um convite. Tragam um processo em que o time precise abrir dois ou três sistemas pra tomar uma decisão. Pode ser em Compras, no atendimento ou em qualquer outra área.",
-      "[39:26 · O contato] Pelo QR code ou pelo endereço na tela, vocês chegam à equipe da Qwantyco. Contem onde o trabalho costuma parar. Nós podemos avaliar juntos onde a Olív-IA faz sentido."
+      "[39:45 · Um ponto de partida] Se vocês quiserem conhecer a Olív-IA, eu deixo um convite. Tragam um processo em que o time precise abrir dois ou três sistemas pra tomar uma decisão. Pode ser em Compras, no atendimento ou em qualquer outra área.",
+      "[40:06 · O contato] Pelo QR code ou pelo endereço na tela, vocês chegam à equipe da Qwantyco. Contem onde o trabalho costuma parar. Nós podemos avaliar juntos onde a Olív-IA faz sentido."
     ],
     "support": [
       "[Para o primeiro contato] A página oficial de contato recebe o nome, a empresa e o motivo do contato. A equipe direciona a conversa conforme a necessidade apresentada.",
       "[Privacidade] Para o primeiro contato, basta descrever o processo de forma geral, sem enviar contratos ou dados de clientes."
     ],
-    "start": 2345,
+    "start": 2385,
     "time": "40s",
     "actions": [
       {
         "key": "→",
-        "slide": 30,
+        "slide": 31,
         "effect": "Obrigado, Tech Leads Club!",
         "after": "O contato vai continuar na tela."
       }
@@ -1385,7 +1436,7 @@ const falasDoPalco = [
       "contato"
     ],
     "body": [
-      "[39:45 · Alexandre] Pra Ana, o que importa é que os cem reais voltem pra carteira certa, uma única vez."
+      "[40:25 · Alexandre] Pra Ana, o que importa é que os cem reais voltem pra carteira certa, uma única vez."
     ],
     "support": [
       "[Encerramento] O link da apresentação leva ao código e às referências. As respostas extras ficam disponíveis no painel para consulta, caso surja alguma pergunta."
@@ -1414,7 +1465,7 @@ const falasDoPalco = [
       "[Alexandre · O que muda com o Token Free da Olív-IA?] Muda a cobrança. O cliente contrata capacidade e não paga uma tarifa por token ou requisição. O modelo continua usando recursos. Pra dimensionar a instância, eu perguntaria quantas pessoas vão usar ao mesmo tempo, qual o volume de dados e quanto elas podem esperar pela resposta.",
       "[Alexandre · Por onde começo com a minha equipe?] Peguem uma ferramenta que já grava alguma coisa. Escolham um campo que hoje o agente preenche. Quem consegue confirmar esse valor? Se vocês conseguirem responder e escrever dois testes que separem o caso certo do errado, já têm um ponto de partida pra próxima revisão."
     ],
-    "start": 2385,
+    "start": 2425,
     "time": "15s",
     "actions": [
       {

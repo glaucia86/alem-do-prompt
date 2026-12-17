@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong><a href="https://glaucia86.github.io/alem-do-prompt/">Abrir a apresentação</a></strong>
-  &nbsp; · &nbsp; <a href="https://glaucia86.github.io/alem-do-prompt/?mapa=1">Mapa dos 30 slides</a>
+  &nbsp; · &nbsp; <a href="https://glaucia86.github.io/alem-do-prompt/?mapa=1">Mapa dos 31 slides</a>
   &nbsp; · &nbsp; <a href="#como-apresentar">Como apresentar</a>
   &nbsp; · &nbsp; <a href="GUIA.md">Guia de estudos</a>
 </p>
@@ -24,7 +24,7 @@ O mesmo problema aparece numa entrega com 12 dias de atraso. Luísa abriu o cham
 
 <p align="center">
   <a href="https://glaucia86.github.io/alem-do-prompt/#/chamada"><img width="49%" src="assets/readme/chamada.jpg" alt="Abrir o slide 3. O agente propõe creditar os R$ 100 do pedido 42 a Bruno."></a>
-  <a href="https://glaucia86.github.io/alem-do-prompt/#/grafo"><img width="49%" src="assets/readme/grafo.png" alt="Abrir o slide 8. O Grupo Ipê inclui a Filial Sul, Luísa a representa e o contrato a cobre."></a>
+  <a href="https://glaucia86.github.io/alem-do-prompt/#/grafo"><img width="49%" src="assets/readme/grafo.png" alt="Abrir o slide 9. O Grupo Ipê inclui a Filial Sul, Luísa a representa e o contrato a cobre."></a>
 </p>
 
 ### Experimente no navegador
@@ -36,32 +36,32 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 
 ## Capítulos e palestrantes
 
-**Além do Prompt** · Tech Leads Club · 17 de dezembro de 2026 · 40 min de palestra e 5 min de margem
+**Além do Prompt** · Tech Leads Club · 17 de dezembro de 2026 · 40 min 40 s de palestra e 4 min 20 s de margem
 
 <table>
   <tr>
     <td align="center" width="124" rowspan="2">
       <a href="https://glaucia86.github.io/alem-do-prompt/#/conceito"><strong>Glaucia Lemos</strong></a>
     </td>
-    <td><code>00:00</code> · Slides 01–05<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/inicio">Quem comprou o fone?</a></strong><br>O pedido 42, a busca com RAG e a consulta SQL por cidade.</td>
+    <td><code>00:00</code> · Slides 01–06<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/inicio">Quem comprou o fone?</a></strong><br>O pedido 42, a busca com RAG e a consulta SQL por cidade.</td>
   </tr>
   <tr>
-    <td><code>06:45</code> · Slides 06–10<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/cliente">Quem tem direito à multa?</a></strong><br>Ontologia, grafo de conhecimento e contexto da entrega.</td>
+    <td><code>07:25</code> · Slides 07–11<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/cliente">Quem tem direito à multa?</a></strong><br>Ontologia, grafo de conhecimento e contexto da entrega.</td>
   </tr>
   <tr>
     <td align="center" width="124">
       <a href="https://glaucia86.github.io/alem-do-prompt/#/abordagem"><strong>Pedro Mello</strong></a>
     </td>
-    <td><code>14:00</code> · Slides 11–19<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/abordagem">Onde o código pode alterar o saldo?</a></strong><br>O ciclo do agente, as permissões da ferramenta e os testes que evitam um crédito em duplicidade.</td>
+    <td><code>14:40</code> · Slides 12–20<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/abordagem">Onde o código pode alterar o saldo?</a></strong><br>O ciclo do agente, as permissões da ferramenta e os testes que evitam um crédito em duplicidade.</td>
   </tr>
   <tr>
     <td align="center" width="124" rowspan="2">
       <a href="https://glaucia86.github.io/alem-do-prompt/#/conclusao"><strong>Alexandre Nascimento</strong></a>
     </td>
-    <td><code>26:00</code> · Slides 20–25<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/conclusao">Quando formalizar uma regra de negócio?</a></strong><br>Grafos virtuais, MCP e a aprovação de um deploy.</td>
+    <td><code>26:40</code> · Slides 21–26<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/conclusao">Quando formalizar uma regra de negócio?</a></strong><br>Grafos virtuais, MCP e a aprovação de um deploy.</td>
   </tr>
   <tr>
-    <td><code>35:00</code> · Slides 26–30<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/modelo">O modelo conhece as regras da empresa?</a></strong><br>IA soberana, Olív-IA e o diagnóstico do processo de contas a pagar.</td>
+    <td><code>35:40</code> · Slides 27–31<br><strong><a href="https://glaucia86.github.io/alem-do-prompt/#/modelo">O modelo conhece as regras da empresa?</a></strong><br>IA soberana, Olív-IA e o diagnóstico do processo de contas a pagar.</td>
   </tr>
 </table>
 
@@ -73,25 +73,26 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 ### Da busca à decisão
 
 - **04–05 · [RAG](https://glaucia86.github.io/alem-do-prompt/#/busca) e [SQL](https://glaucia86.github.io/alem-do-prompt/#/agente).** O RAG combina busca e geração de texto. A busca traz a política da loja, que orienta a resposta do modelo. No relatório por cidade, compare o endereço de cadastro com o de entrega.
-- **07–09 · [Ontologia](https://glaucia86.github.io/alem-do-prompt/#/ontologia), [grafo](https://glaucia86.github.io/alem-do-prompt/#/grafo) e [contexto](https://glaucia86.github.io/alem-do-prompt/#/semantica).** A ontologia define o que significa cobrir uma filial. O grafo registra qual contrato cobre a Filial Sul. A vigência e a assinatura do aditivo dizem se a dispensa vale para essa entrega.
-- **10–12 · [Arquitetura](https://glaucia86.github.io/alem-do-prompt/#/camadas) e [ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop).** Siga a linha destacada até o serviço que pode alterar o saldo.
+- **06 · [Quanto vendemos só em fones?](https://glaucia86.github.io/alem-do-prompt/#/exemplo-sql)** A seta direita mostra a soma dos dois itens, o filtro por cabo e o filtro por fone. O avanço seguinte abre a comparação com onze modelos.
+- **08–10 · [Ontologia](https://glaucia86.github.io/alem-do-prompt/#/ontologia), [grafo](https://glaucia86.github.io/alem-do-prompt/#/grafo) e [contexto](https://glaucia86.github.io/alem-do-prompt/#/semantica).** A ontologia define o que significa cobrir uma filial. O grafo registra qual contrato cobre a Filial Sul. A vigência e a assinatura do aditivo dizem se a dispensa vale para essa entrega.
+- **11–13 · [Arquitetura](https://glaucia86.github.io/alem-do-prompt/#/camadas) e [ciclo do agente](https://glaucia86.github.io/alem-do-prompt/#/loop).** Siga a linha destacada até o serviço que pode alterar o saldo.
 
 ### Do crédito à confirmação
 
 | Slide | Como testar |
 | --- | --- |
-| [13 · Reembolso](https://glaucia86.github.io/alem-do-prompt/#/simulacao) | Use <kbd>D</kbd>. O serviço bloqueia o crédito a Bruno e permite prosseguir com Ana. Se faltar o comprador, pede revisão. Se o crédito já existir, encerra. |
-| [14 e 15 · Ferramenta](https://glaucia86.github.io/alem-do-prompt/#/api) | Avance e siga o campo `pedido: 42`. Na [nova chamada](https://glaucia86.github.io/alem-do-prompt/#/contrato), o serviço obtém comprador e valor da venda. |
-| [16 · Estados](https://glaucia86.github.io/alem-do-prompt/#/estados) | Avance três vezes. Uma assinatura incerta exige revisão. Uma dispensa válida afasta a multa. Sem dispensa, a aprovação pode autorizar o crédito. Uma repetição encontra o lançamento anterior. |
-| [17 · Idempotência](https://glaucia86.github.io/alem-do-prompt/#/repeticao) | Use <kbd>R</kbd> para ver todas as etapas ou reiniciar. Duas tentativas do mesmo reembolso integral geram um único crédito. |
-| [18 · Resposta](https://glaucia86.github.io/alem-do-prompt/#/resposta) | Alterne com <kbd>D</kbd>. A resposta ao cliente depende do que o serviço confirmou e do acesso da sessão. |
-| [19 · Multa](https://glaucia86.github.io/alem-do-prompt/#/testes) | Compare cada teste com o caso inicial. Dispensa, falta de permissão e crédito anterior mantêm o saldo inalterado por motivos diferentes. |
+| [14 · Reembolso](https://glaucia86.github.io/alem-do-prompt/#/simulacao) | Use <kbd>D</kbd>. O serviço bloqueia o crédito a Bruno e permite prosseguir com Ana. Se faltar o comprador, pede revisão. Se o crédito já existir, encerra. |
+| [15 e 16 · Ferramenta](https://glaucia86.github.io/alem-do-prompt/#/api) | Avance e siga o campo `pedido: 42`. Na [nova chamada](https://glaucia86.github.io/alem-do-prompt/#/contrato), o serviço obtém comprador e valor da venda. |
+| [17 · Estados](https://glaucia86.github.io/alem-do-prompt/#/estados) | Avance três vezes. Uma assinatura incerta exige revisão. Uma dispensa válida afasta a multa. Sem dispensa, a aprovação pode autorizar o crédito. Uma repetição encontra o lançamento anterior. |
+| [18 · Idempotência](https://glaucia86.github.io/alem-do-prompt/#/repeticao) | Use <kbd>R</kbd> para ver todas as etapas ou reiniciar. Duas tentativas do mesmo reembolso integral geram um único crédito. |
+| [19 · Resposta](https://glaucia86.github.io/alem-do-prompt/#/resposta) | Alterne com <kbd>D</kbd>. A resposta ao cliente depende do que o serviço confirmou e do acesso da sessão. |
+| [20 · Multa](https://glaucia86.github.io/alem-do-prompt/#/testes) | Compare cada teste com o caso inicial. Dispensa, falta de permissão e crédito anterior mantêm o saldo inalterado por motivos diferentes. |
 
 ### Da regra à operação
 
-- **21–23 · [Critérios de adoção](https://glaucia86.github.io/alem-do-prompt/#/escolha), [grafos virtuais e MCP](https://glaucia86.github.io/alem-do-prompt/#/virtual).** Compare as definições de cliente usadas por Contratos e Financeiro. Depois, veja [o que comprova uma despesa](https://glaucia86.github.io/alem-do-prompt/#/qwantyco).
-- **24–25 · [Deploy](https://glaucia86.github.io/alem-do-prompt/#/referencias) e [pedido 42](https://glaucia86.github.io/alem-do-prompt/#/revisao).** A aprovação vale para qual commit? No reembolso, trocar Bruno por Bia no atendimento mantém Ana como destinatária. Mudar a compradora para Clara muda o destino.
-- **26–30 · [Regra da loja](https://glaucia86.github.io/alem-do-prompt/#/modelo), [Olív-IA](https://glaucia86.github.io/alem-do-prompt/#/olivia) e [implantação](https://glaucia86.github.io/alem-do-prompt/#/diagnostico).** A imagem entra automaticamente no slide 27. Avance para ver a cobrança *Token Free*. O [contato](https://glaucia86.github.io/alem-do-prompt/#/contato) continua visível no [agradecimento](https://glaucia86.github.io/alem-do-prompt/#/obrigado).
+- **22–24 · [Critérios de adoção](https://glaucia86.github.io/alem-do-prompt/#/escolha), [grafos virtuais e MCP](https://glaucia86.github.io/alem-do-prompt/#/virtual).** Compare as definições de cliente usadas por Contratos e Financeiro. Depois, veja [o que comprova uma despesa](https://glaucia86.github.io/alem-do-prompt/#/qwantyco).
+- **25–26 · [Deploy](https://glaucia86.github.io/alem-do-prompt/#/referencias) e [pedido 42](https://glaucia86.github.io/alem-do-prompt/#/revisao).** A aprovação vale para qual commit? No reembolso, trocar Bruno por Bia no atendimento mantém Ana como destinatária. Mudar a compradora para Clara muda o destino.
+- **27–31 · [Regra da loja](https://glaucia86.github.io/alem-do-prompt/#/modelo), [Olív-IA](https://glaucia86.github.io/alem-do-prompt/#/olivia) e [implantação](https://glaucia86.github.io/alem-do-prompt/#/diagnostico).** A imagem entra automaticamente no slide 28. Avance para ver a cobrança *Token Free*. O [contato](https://glaucia86.github.io/alem-do-prompt/#/contato) continua visível no [agradecimento](https://glaucia86.github.io/alem-do-prompt/#/obrigado).
 
 </details>
 
@@ -106,8 +107,8 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 | <kbd>←</kbd> <kbd>→</kbd> | Voltar ou avançar uma etapa ou um slide. |
 | <kbd>S</kbd> | Abrir o painel de falas. |
 | <kbd>M</kbd> | Escolher um capítulo. |
-| <kbd>D</kbd> | Trocar de cenário nos slides 13 e 18. |
-| <kbd>R</kbd> | Mostrar todas as etapas do slide 17 ou reiniciar o diagrama. |
+| <kbd>D</kbd> | Trocar de cenário nos slides 14 e 19. |
+| <kbd>R</kbd> | Mostrar todas as etapas do slide 18 ou reiniciar o diagrama. |
 | <kbd>F</kbd> | Entrar em tela cheia. |
 
 <details>
@@ -150,7 +151,7 @@ Para embutir suas próprias notas, execute `npm run build:palco -- /caminho/exte
 <details>
 <summary><strong>Reproduzir a decisão do pedido 42 no terminal</strong></summary>
 
-Na raiz do projeto, execute o mesmo código usado na demonstração do slide 13.
+Na raiz do projeto, execute o mesmo código usado na demonstração do slide 14.
 
 ```sh
 node -e "const {cenarios, decidir, contexto} = require('./js/decisao.js')
@@ -200,7 +201,7 @@ npm run qa -- http://127.0.0.1:4173/ --screenshots local/quadros --out local/qa.
 
 O [verificador visual](scripts/qa.py) percorre os slides, os destaques e as duas demonstrações. Confere margens, contraste, largura do código e sobreposições entre textos e diagramas. Para rodar sem gravar arquivos, use `npm run qa`.
 
-Confira os movimentos com as setas. No slide 12, o arco acompanha a linha destacada. Nos slides 14 e 15, o número do pedido permanece visível nas duas direções. O mapa e a impressão mostram o estágio final dos diagramas.
+Confira os movimentos com as setas. No slide 13, o arco acompanha a linha destacada. Nos slides 15 e 16, o número do pedido permanece visível nas duas direções. O mapa e a impressão mostram o estágio final dos diagramas.
 
 </details>
 
@@ -225,7 +226,7 @@ O caso do reembolso adapta uma discussão de Frank Coyle, da UC Berkeley, sobre 
 <details>
 <summary><strong>Imagens, identidade visual e licenças</strong></summary>
 
-- A [Qwantyco](https://qwantyco.com/) fornece a marca e as imagens da Olív-IA nos slides 27 e 29. O exemplo de contas a pagar adapta a página [IA corporativa personalizada](https://qwantyco.com/ia-corporativa-personalizada/). O frete da Filial Sul é fictício.
+- A [Qwantyco](https://qwantyco.com/) fornece a marca e as imagens da Olív-IA nos slides 28 e 30. O exemplo de contas a pagar adapta a página [IA corporativa personalizada](https://qwantyco.com/ia-corporativa-personalizada/). O frete da Filial Sul é fictício.
 - Os retratos vêm dos perfis de [Glaucia Lemos](https://www.linkedin.com/in/glaucialemos/) e [Alexandre Nascimento](https://www.linkedin.com/in/nascimento-alexandre/). O fone é uma ilustração gerada para o pedido 42. As marcas e os retratos pertencem a seus titulares.
 - [Reveal.js 6.0.2](https://github.com/hakimel/reveal.js/releases/tag/6.0.2) · [Licença MIT](vendor/reveal/LICENSE). As transições usam `data-auto-animate` e `data-id`. Nas aberturas dos palestrantes, o CSS anima os contornos em SVG projetados com Three.js. A [entrada da Olív-IA](js/abertura.js) usa Three.js.
 - [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt), [IBM Plex Sans](assets/fonts/IBMPlexSans-OFL.txt) e [JetBrains Mono](assets/fonts/JetBrainsMono-OFL.txt) · SIL Open Font License.

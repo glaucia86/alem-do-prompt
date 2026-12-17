@@ -8,8 +8,8 @@ const html = readFileSync(join(root, 'index.html'), 'utf8');
 const slides = [...html.matchAll(/<section id="([^"]+)" data-seconds="(\d+)"[^>]*>([\s\S]*?)<\/section>/g)]
   .map(([,id,duration,content]) => ({id, seconds:Number(duration), content}));
 
-test('Cada fase tem uma abertura e o fechamento começa aos 35 minutos', () => {
-  assert.equal(slides.length, 30);
+test('Cada fase tem uma abertura e o fechamento começa aos 35min40s', () => {
+  assert.equal(slides.length, 31);
   assert.equal(new Set(slides.map(s => s.id)).size, slides.length);
   let clock = 0;
   const starts = new Map();
@@ -17,13 +17,13 @@ test('Cada fase tem uma abertura e o fechamento começa aos 35 minutos', () => {
     starts.set(s.id, clock);
     clock += s.seconds;
   }
-  for(const [id,time,name] of [['conceito',30,'Glaucia Lemos'],['abordagem',840,'Pedro Mello'],['conclusao',1560,'Alexandre Nascimento']]){
+  for(const [id,time,name] of [['conceito',30,'Glaucia Lemos'],['abordagem',880,'Pedro Mello'],['conclusao',1600,'Alexandre Nascimento']]){
     assert.equal(starts.get(id), time);
     const {content} = slides.find(s => s.id === id);
     assert.ok(content.includes(name) && content.includes('data-photo='));
   }
-  assert.equal(starts.get('modelo'), 35*60);
-  assert.equal(clock, 40*60);
+  assert.equal(starts.get('modelo'), 35*60+40);
+  assert.equal(clock, 40*60+40);
 });
 
 test('Os diagramas vetoriais têm descrição, sem depender de imagens rasterizadas', () => {
@@ -73,9 +73,9 @@ test('O HTML dos slides fica sem texto de ensaio ou notas embutidas do Reveal', 
 
 test('O mapa usa a duração dos próprios slides e mantém os três apresentadores',()=>{
   const speakers=['Glaucia Lemos','Pedro Mello','Alexandre Nascimento'];
-  const times=[[0,10],[10,19],[19,30]].map(([start,end])=>
+  const times=[[0,11],[11,20],[20,31]].map(([start,end])=>
     slides.slice(start,end).reduce((t,s)=>t+s.seconds,0));
-  assert.deepEqual(times,[14*60,12*60,14*60]);
+  assert.deepEqual(times,[14*60+40,12*60,14*60]);
   for (const id of ['referencias','obrigado']) {
     const {content}=slides.find(slide=>slide.id===id);
     for (const name of speakers) assert.ok(content.includes(name));
@@ -87,14 +87,14 @@ const publicNotes = require('../js/falas.js');
 test('A página carrega o roteiro aprovado antes do leitor de palco', () => {
   const src = html.indexOf('<script src="js/falas.js');
   assert.ok(src >= 0 && src < html.indexOf('<script src="js/palco.js'));
-  assert.deepEqual(publicNotes.slice(25).map(s=>s.id),['modelo','olivia','diagnostico','contato','obrigado']);
+  assert.deepEqual(publicNotes.slice(26).map(s=>s.id),['modelo','olivia','diagnostico','contato','obrigado']);
   assert.equal(publicNotes.at(-1).body.length,1);
   assert.match(publicNotes.at(-1).next,/obrigado, Tech Leads Club/);
   assert.equal(publicNotes.at(-1).questions.length,22);
   assert.doesNotMatch(html,/Exercício final|10 min de exercício/i);
-  assert.ok(publicNotes.slice(0,10).every(n=>n.speaker==='Glaucia Lemos'));
-  assert.ok(publicNotes.slice(10,19).every(n=>n.speaker==='Pedro Mello'));
-  assert.ok(publicNotes.slice(19,30).every(n=>n.speaker==='Alexandre Nascimento'));
+  assert.ok(publicNotes.slice(0,11).every(n=>n.speaker==='Glaucia Lemos'));
+  assert.ok(publicNotes.slice(11,20).every(n=>n.speaker==='Pedro Mello'));
+  assert.ok(publicNotes.slice(20,31).every(n=>n.speaker==='Alexandre Nascimento'));
 });
 function checkTimings(notes) {
   assert.deepEqual(notes.map(n=>n.id), slides.map(s=>s.id));
@@ -136,11 +136,23 @@ test('As três aberturas mantêm a identidade azul e o retrato de cada pessoa', 
   }
 });
 
-test('O fone mantém o mesmo PNG com canal alfa nas três aparições', () => {
+test('O fone mantém o mesmo PNG com canal alfa nas quatro aparições', () => {
   const path = 'assets/images/foneprata.png';
   const png = readFileSync(join(root, path));
   assert.equal(png.toString('ascii', 1, 4), 'PNG');
   assert.equal(png[25], 6, 'RGBA');
   assert.deepEqual(slides.filter(s => s.content.includes(path)).map(s => s.id),
-    ['chamada', 'busca', 'revisao']);
+    ['chamada', 'busca', 'exemplo-sql', 'revisao']);
+});
+
+test('A compra didática vem antes dos onze modelos, com uma fala por etapa',()=>{
+  const s=slides[5], n=publicNotes[5];
+  assert.equal(s.id,'exemplo-sql');
+  assert.deepEqual(n.sync,[0,1,2,3,4,5,6]);
+  assert.equal(n.actions.length,n.sync.length);
+  assert.match(s.content,/R\$ 120[\s\S]+WHERE produto = 'cabo'[\s\S]+R\$ 20[\s\S]+WHERE produto = 'fone'[\s\S]+R\$ 100[\s\S]+11<\/div>/);
+  assert.ok(n.body[3].includes('in-context learning'));
+  for (const [i,entry] of publicNotes.slice(0,-1).entries()) {
+    assert.equal(entry.actions.at(-1).slide,i+2,entry.id);
+  }
 });

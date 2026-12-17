@@ -73,7 +73,7 @@ function mostrarMapa({slides,notes,plan,asClock,pad,esc,formatParagraph}) {
       .mapa summary{break-after:avoid}
     }`;
   document.head.append(css);
-  const schedule=[[0,5,'Glaucia Lemos','O erro semântico'],[5,10,'Glaucia Lemos','Da loja ao contrato'],[10,19,'Pedro Mello','Engenharia do agente'],[19,25,'Alexandre Nascimento','Arquitetura e adoção'],[25,30,'Alexandre Nascimento','Olív-IA e encerramento']];
+  const schedule=[[0,6,'Glaucia Lemos','O erro semântico'],[6,11,'Glaucia Lemos','Da loja ao contrato'],[11,20,'Pedro Mello','Engenharia do agente'],[20,26,'Alexandre Nascimento','Arquitetura e adoção'],[26,31,'Alexandre Nascimento','Olív-IA e encerramento']];
   if(!ensaio){
     for(const [first,last,speaker] of schedule){
       for(let i=first;i<last;i++)notes[i].speaker=speaker;
@@ -92,7 +92,7 @@ function mostrarMapa({slides,notes,plan,asClock,pad,esc,formatParagraph}) {
   const logo=slides[0].querySelector('.brand').src;
   document.body.innerHTML='<header class="bar"><div class="book"><img alt="Qwantyco" src="'+esc(logo)+'"><div class="controls"><select aria-label="Ir para um slide"><option value="">Ir para um slide</option></select><button type="button">Imprimir</button><a href="'+esc(url.href)+'">Palco</a></div></div></header>'+
     '<main class="book"><div class="opening"><span class="kicker">TECH LEADS CLUB &nbsp; / &nbsp; 17 DEZ 2026</span><h1>Além do Prompt</h1><p>Como Ontologias, Contexto e Processos Transformam LLMs em IA Corporativa</p>'+
-    '<h2 class="heading">Mapa da palestra &nbsp; · &nbsp; '+slides.length+' slides &nbsp; · &nbsp; 40 min de fala</h2><nav class="schedule">'+entries+'</nav></div></main>';
+    '<h2 class="heading">Mapa da palestra &nbsp; · &nbsp; '+slides.length+' slides &nbsp; · &nbsp; 40 min 40 s de fala</h2><nav class="schedule">'+entries+'</nav></div></main>';
   const book=document.querySelector('main.book'), picker=document.querySelector('.controls select');
   slides.forEach((s,i)=>{
     const n=notes[i], article=document.createElement('article');
