@@ -67,7 +67,7 @@ const falasDoPalco = [
       "[01:09 · O pedido do agente] Aqui no método reembolsar, o agente informou o pedido 42, colocou o Bruno como destinatário e passou dez mil centavos. Por que dez mil? Porque a função recebe o valor em centavos. São os nossos cem reais.",
       "[01:27 · A pergunta que muda tudo] Se eu executar essa chamada, quem recebe? O Bruno. Agora vou mudar um pouquinho a pergunta. Quem comprou o fone? Olhem o nome desse campo. Destinatário. Ele diz pra quem o dinheiro vai. Pra descobrir quem comprou, nós precisamos consultar a venda.",
       "[01:48 · O que a venda mostra] Olha só. Quem comprou foi a Ana. O Bruno atendeu a Ana e registrou a devolução. Imagina a Ana atualizando o aplicativo e o dinheiro caindo na carteira do atendente.",
-      "[02:03 · Tipos válidos] E os tipos válidos ali na tela? “Bruno” é um texto válido. Mesmo conferindo o cadastro, eu só descobriria que ele existe. O serviço compara o destinatário com a compradora do pedido 42. Como são pessoas diferentes, bloqueia o crédito."
+      "[02:03 · Tipos válidos] E os tipos válidos ali na tela? “Bruno” é um texto válido. Mesmo conferindo o cadastro, eu só descobriria que ele existe. O serviço compara o destinatário com a compradora do pedido 42. Como são pessoas diferentes, bloqueia o crédito. Agora, se eu usar Zod ou Pydantic, será que esse erro passa? Se eu só validar o formato, passa. Essa é a validação estrutural. A pergunta semântica é “quem comprou?”. No teste de ponta a ponta, eu confiro se o Bruno recebeu algum crédito indevido."
     ],
     "cue": "Comece pelo fone, leia o valor em centavos e compare as duas perguntas.",
     "next": "Vamos descobrir de onde veio esse nome.",
@@ -159,7 +159,7 @@ const falasDoPalco = [
     "body": [
       "[04:41 · A compra da Ana] Vamos voltar ao dia da compra, antes da devolução. A Ana mora no Rio de Janeiro e pediu pra entregar o fone em São Paulo. Aí eu pergunto pro agente “quanto a loja vendeu por cidade?” Parece simples, né? Mas de qual cidade eu estou falando?",
       "[05:03 · Onde a compradora mora] Se eu trabalho no Marketing e quero saber onde moram os compradores, eu uso a cidade do cadastro. Nesse relatório, os cem reais da Ana entram no Rio de Janeiro. Agora vou fazer a mesma pergunta do ponto de vista da Logística.",
-      "[05:24 · Onde o fone foi entregue] A Logística quer saber pra onde a loja enviou o fone. Aí os cem reais entram em São Paulo. Olhem o GROUP BY, a parte do SQL que agrupa as vendas. Mudei só a coluna. Se o teste olhar o total, cem reais, vai passar nos dois casos. Eu preciso testar se esses cem reais entraram em São Paulo.",
+      "[05:24 · Onde o fone foi entregue] A Logística quer saber pra onde a loja enviou o fone. Aí os cem reais entram em São Paulo. Quem aqui já trabalhou com DDD? Lembram do Bounded Context? Olhem como o contexto muda o sentido de “cidade”. Pro Marketing, onde a Ana mora. Pra Logística, onde ela recebe o fone. Olhem o GROUP BY, a parte do SQL que agrupa as vendas. Mudei só a coluna. Se o teste olhar o total, cem reais, vai passar nos dois casos. Eu preciso testar se esses cem reais entraram em São Paulo.",
       "[05:53 · O experimento] O caso da Ana foi um exemplo nosso. Já o Syed Humair fez um experimento com onze modelos de IA. Pediu que transformassem uma pergunta sobre receita por cidade em uma consulta SQL. Foram três tentativas por modelo. Primeiro, sem fornecer uma consulta de exemplo.",
       "[06:15 · Sem exemplo] Sem essa referência, quase todos os onze modelos erraram. Na segunda rodada, o autor incluiu uma consulta de exemplo.",
       "[06:24 · Com exemplo] Com a consulta de exemplo, quase todos os modelos acertaram aquela tarefa. O que eu levaria desse teste pro relatório da Logística? Eu mostraria um SQL que agrupa pela cidade de entrega."
@@ -426,7 +426,7 @@ const falasDoPalco = [
       "[12:58 · Busca] Vamos acompanhar o caminho na tela. O RAG ajuda a localizar a cláusula em vigor. Ela fala em mais de dez dias. Mas como nós contamos esses dias?",
       "[13:11 · Semântica] Neste contrato são dias corridos. A entrega estava prometida pro dia primeiro e chegou no dia treze. São doze dias de atraso. Passou do limite.",
       "[13:23 · Grafo] O grafo mostra qual filial o contrato cobre. É a Filial Sul.",
-      "[13:29 · Processo] O serviço confere as permissões e a situação da operação. Sem a confirmação da assinatura, o crédito continua em revisão. Pra chegar a essa decisão, o serviço pode consultar o contrato e devolver ao agente só o resultado que ele tem permissão pra ver."
+      "[13:29 · Processo] O serviço confere as permissões e a situação da operação. Sem a confirmação da assinatura, o crédito continua em revisão. Pra chegar a essa decisão, o serviço pode consultar o contrato e devolver ao agente só o resultado que ele tem permissão pra ver. E se o processo mudar amanhã? Eu pergunto pro time de Contratos “mudou só a tela de assinatura ou mudou o que vale como dispensa?”. Isso é governança. Se a definição mudou, a gente revisa a ontologia, ajusta a regra e testa de novo."
     ],
     "cue": "Feche o caso do contrato. Anuncie a volta à compra da Ana com o Pedro.",
     "next": "Agora o Pedro vai voltar ao reembolso da Ana e mostrar onde o código bloqueia um crédito indevido. Com vocês, Pedro Mello.",
