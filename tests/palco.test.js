@@ -189,3 +189,29 @@ test('No caso Ipê, cada pista tem sua fala e o contrato aparece por último',()
   assert.equal(note.actions.length,note.sync.length);
   note.actions.forEach((a,i)=>assert.ok((a.slide?note.next:note.body[note.sync[i]]).endsWith(a.after),a.after));
 });
+
+test('Cada tecla acompanha as últimas palavras da etapa falada', () => {
+  for(const [i,n] of publicNotes.entries()){
+    const steps=n.sync||[0];
+    assert.equal(n.actions.length,steps.length,n.id);
+    n.actions.forEach((a,k)=>{
+      const end=k===steps.length-1;
+      const spoken=end?n.next:n.body[steps[k+1]-1];
+      assert.ok(a.after && spoken.endsWith(a.after),n.id+' · '+a.after);
+      if(end && i<publicNotes.length-1)assert.equal(a.slide,i+2);
+      if(!end)assert.equal(a.key,['simulacao','resposta'].includes(n.id)?'D':'→');
+    });
+  }
+});
+
+test('O roteiro publicado permite leitura como JSON e tem versão atualizada no HTML',()=>{
+  const {createHash}=require('node:crypto');
+  const script=readFileSync(join(root,'js/falas.js'),'utf8');
+  const json=/const falasDoPalco\s*=\s*(\[[\s\S]*\])\s*;/.exec(script);
+  assert.ok(json);
+  assert.deepEqual(JSON.parse(json[1]),publicNotes);
+  for(const file of ['js/falas.js','js/palco.js']){
+    const hash=createHash('sha256').update(readFileSync(join(root,file))).digest('hex').slice(0,10);
+    assert.ok(html.includes(file+'?v='+hash),file);
+  }
+});

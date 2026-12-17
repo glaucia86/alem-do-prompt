@@ -105,7 +105,7 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 | Tecla | Ação |
 | --- | --- |
 | <kbd>←</kbd> <kbd>→</kbd> | Voltar ou avançar uma etapa ou um slide. |
-| <kbd>S</kbd> | Abrir o painel de falas. |
+| <kbd>S</kbd> | Abrir o painel de falas e conferir se há uma nova versão do roteiro. |
 | <kbd>M</kbd> | Escolher um capítulo. |
 | <kbd>D</kbd> | Trocar de cenário nos slides 14 e 19. |
 | <kbd>R</kbd> | Mostrar todas as etapas do slide 18 ou reiniciar o diagrama. |
@@ -116,6 +116,7 @@ Os dois casos usam dados fictícios e rodam sem chamar uma LLM ou movimentar din
 
 - Se o painel não abrir, permita pop-ups para o site e pressione <kbd>S</kbd> novamente. O roteiro é público. As falas aparecem na janela do apresentador e ficam fora da projeção e do mapa.
 - No painel, <kbd>↑</kbd> e <kbd>↓</kbd> rolam o texto. **A−** e **A+** ajustam a fonte. **Fala completa** mostra as demais etapas do slide. O cronômetro fica âmbar ao atingir o horário previsto para a troca.
+- No site, pressione <kbd>S</kbd> de novo ou clique em **Atualizar roteiro** depois da publicação. O painel busca as falas sem usar o cache do navegador e mostra o horário da conferência. O slide, a etapa e o cronômetro continuam no mesmo ponto. Se a conexão cair, as falas atuais ficam disponíveis. As notas pessoais e as cópias offline não são substituídas. Para mudanças no código ou nos slides, reabra a apresentação.
 - As passagens para Pedro e Alexandre acompanham o avanço dos slides. Para exibir uma vinheta, use <kbd>1</kbd> Glaucia, <kbd>2</kbd> Pedro ou <kbd>3</kbd> Alexandre. <kbd>0</kbd> oculta a vinheta.
 - **Configurar** permite importar notas em JSON, escolher um retrato local e associar uma entrada a um slide. As escolhas valem para a sessão atual.
 - <kbd>Esc</kbd> mostra a visão geral. <kbd>Shift</kbd> + <kbd>S</kbd> abre o painel nativo do Reveal.js quando a apresentação é servida por HTTP ou HTTPS.

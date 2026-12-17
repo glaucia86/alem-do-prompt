@@ -468,8 +468,59 @@
     else if(k==='end')action=()=>Reveal.slide(slides.length-1);
     if(action){event.preventDefault();event.stopImmediatePropagation();if(!event.repeat||k.startsWith('arrow'))action()}
   }
+  // Atualize apenas as falas públicas. Uma importação local sempre tem prioridade.
+  const publicScript=$('script[src^="js/falas.js"]');
+  let personalNotes=!!$('#roteiro');
+  let pendingNotes;
+  async function updateReader(doc){
+    const status=$('#notesStatus',doc), button=$('#updateNotes',doc);
+    button.hidden=personalNotes||!hasHTTP||!publicScript;
+    if(button.hidden){
+      status.textContent=personalNotes?'Notas pessoais':'Roteiro local';
+      return;
+    }
+    pendingNotes?.abort();
+    const request=pendingNotes=new AbortController();
+    const limit=setTimeout(()=>request.abort(),8000);
+    const current=()=>pendingNotes===request && !personalNotes && panel && !panel.closed && panel.document===doc;
+    button.disabled=true;
+    status.textContent='Conferindo roteiro…';
+    try{
+      const url=new URL(publicScript.src);
+      url.searchParams.set('v',String(Date.now()));
+      const response=await fetch(url,{cache:'no-store',signal:request.signal});
+      if(!response.ok)throw Error();
+      // O mesmo arquivo funciona offline. Leia só o array JSON, sem executar o script recebido.
+      const source=await response.text();
+      if(!current())return;
+      const match=/const falasDoPalco\s*=\s*(\[[\s\S]*\])\s*;/.exec(source);
+      const fresh=checkNotes(JSON.parse(match?.[1]||''));
+      const compatible=fresh.every((n,i)=>{
+        const old=notes[i];
+        return n.seconds===plan[i].end-plan[i].start && Array.isArray(n.actions) &&
+          n.actions.length===(n.sync?.length||1) &&
+          n.actions.every((a,k)=>a && typeof a.after==='string' && typeof a.effect==='string' &&
+            (!old || a.key===old.actions?.[k]?.key)) &&
+          (!old || n.actions.length===old.actions.length) &&
+          (n.questions===undefined||Array.isArray(n.questions));
+      });
+      if(!compatible)throw new RangeError();
+      const changed=JSON.stringify(fresh)!==JSON.stringify(notes);
+      if(changed){
+        notes=fresh;
+        refresh(true);
+        $('#save',doc).disabled=false;
+      }
+      status.textContent=(changed?'Roteiro atualizado':'Roteiro em dia')+' · '+new Date().toLocaleTimeString('pt-BR');
+    }catch(err){
+      if(current())status.textContent=err instanceof RangeError?'Os slides mudaram. Reabra a apresentação.':'Falha ao conferir. Roteiro mantido.';
+    }finally{
+      clearTimeout(limit);
+      if(current())button.disabled=false;
+    }
+  }
   function openReader(){
-    if(panel&&!panel.closed){panel.focus();refresh(true);return}
+    if(panel&&!panel.closed){panel.focus();updateReader(panel.document);return}
     panel=window.open('','_blank','width=1120,height=880,scrollbars=yes,resizable=yes');
     if(!panel){message('Permita janelas pop-up e pressione S outra vez.');return}
     // Ative o texto público só no leitor. O mapa e a tela projetada ficam sem as falas.
@@ -546,7 +597,8 @@
     @media(max-width:610px){#how{font-size:11px}#readMore{font-size:12px}}
     </style>
     <body><header><div class="bar"><span id="mode"></span><span id="position"></span><span id="duration"></span><div class="spacer"></div><span id="chrono">00:00</span>
-    <button id="toggle">Iniciar</button><button id="reset">Zerar</button><button id="less">A−</button><button id="more">A+</button></div><h1 id="title"></h1></header>
+    <button id="toggle">Iniciar</button><button id="reset">Zerar</button><button id="less">A−</button><button id="more">A+</button></div>
+    <div class="bar"><h1 id="title"></h1><span class="spacer"></span><small id="notesStatus" role="status"></small><button id="updateNotes" hidden>Atualizar roteiro</button></div></header>
     <main id="body"></main>
     <footer>
       <div id="command" aria-live="polite" aria-atomic="true" hidden>
@@ -583,6 +635,7 @@
       else{savedScroll=root.scrollTop;faq.open=true;root.scrollTop+=faq.getBoundingClientRect().top-root.getBoundingClientRect().top-15;d('#faq').textContent='Voltar à conversa'}
     });
     bind('#demo',cycleDemo);
+    bind('#updateNotes',()=>updateReader(doc));
     slides.forEach((s,i)=>d('#jump').add(new panel.Option(pad(i+1)+'  '+s.dataset.title,i)));
     d('#jump').onchange=e=>{Reveal.slide(+e.target.value);refresh(true)};
     d('#map').onchange=e=>{scheduled[Reveal.getCurrentSlide().id]=e.target.value};
@@ -616,6 +669,9 @@
       if(!e.target.files[0])return;
       try{
         notes=checkNotes(JSON.parse(await e.target.files[0].text()));
+        personalNotes=true;
+        pendingNotes?.abort();
+        updateReader(doc);
         loadNotes();refresh(true);
         d('#msg').textContent='Notas carregadas para esta sessão.';
         d('#save').disabled=false;
@@ -627,6 +683,7 @@
     panel.addEventListener('keydown',e=>{if(!d('#setup').open)key(e)},true);
     d('#toggle').textContent=started?'Pausar':'Iniciar';clock();clearInterval(ticker);ticker=setInterval(clock,500);
     refresh(true);
+    updateReader(doc);
   }
   swap(0,false);showReturn(0);
   if(!isReceiver && new URLSearchParams(location.search).get('mapa')==='1' && typeof mostrarMapa==='function'){
