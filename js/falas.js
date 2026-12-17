@@ -388,10 +388,10 @@ const falasDoPalco = [
     "body": [
       "[10:32 · Os nós e as arestas] Agora nós temos um grafo de conhecimento. O que é isso? É uma rede de fatos sobre entidades e as relações entre elas. Os pontos são os nós, os nodes. As ligações são as arestas. Vamos ler de cima pra baixo. O Grupo Ipê inclui a Filial Sul.",
       "[10:56 · Quem representa a filial] A Luísa representa a Filial Sul. Duas setas chegam à mesma filial. Aqui vocês leem o nome. Por baixo, o sistema usa um identificador pra distinguir filiais com nomes parecidos. Falta uma relação. Quem cobre essa filial?",
-      "[11:14 · A tripla] O contrato cobre a Filial Sul. Parece aula de português, né? Em RDF, um padrão pra representar dados em grafos, nós escrevemos esse fato como uma tripla. O contrato é o sujeito, “cobre” é o predicado e a Filial Sul é o objeto.",
-      "[11:35 · Da regra ao fato] Nós podemos desenhar tanto a ontologia quanto os fatos como um grafo. A ontologia definiu o que “cobre” significa. Aqui nós registramos qual filial o contrato cobre. A beneficiária é a Filial Sul."
+      "[11:14 · A tripla] O contrato cobre a Filial Sul. Parece aula de português, né? Em RDF, esse fato é uma tripla. O contrato é o sujeito, “cobre” é o predicado e a Filial Sul é o objeto.",
+      "[11:30 · Três fatos, um pedido] Reparem que as três setas apontam pra Filial Sul. São três fatos distintos que o agente usa pra analisar um único pedido de compensação. Se a Luísa nunca tivesse aberto o chamado, o contrato ainda cobriria a filial? Sim. Pela regra da nossa ontologia, é essa cobertura que faz da Filial Sul a beneficiária."
     ],
-    "cue": "Leia os nomes e siga os verbos. A última relação vira uma frase em três partes.",
+    "cue": "Leia cada seta como uma frase. Quando as três aparecerem, aponte para a Filial Sul. Dê tempo pra plateia responder à pergunta sobre o chamado da Luísa.",
     "next": "Mas será que a multa é devida?",
     "refs": [
       "kg",
